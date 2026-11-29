@@ -87,6 +87,7 @@ public class VocabList extends AppCompatActivity {
     private void setupRecyclerView() {
         // Cài đặt bố cục danh sách dọc (LinearLayoutManager)
         rvVocabulary.setLayoutManager(new LinearLayoutManager(this));
+        rvVocabulary.setNestedScrollingEnabled(false);
 
         // Khởi tạo Adapter và lắng nghe sự kiện bấm nút phát âm
         vocabAdapter = new VocabAdapter(this, listWords, word -> speakWord(word));
