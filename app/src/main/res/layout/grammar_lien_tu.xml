@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8FD"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_blue_gradient"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Grammar Lesson"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="1dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLessonName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Liên từ"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Học ngữ pháp từng bước"
+                android:textColor="#E3F0FF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lesson Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Định nghĩa"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="liên từ là các từ nối có nhiệm vụ chính là liên kết hai phần khác biệt của một câu."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. Các loại liên từ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Liên từ kết hợp"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvAffirmative"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="_ Gồm có các liên từ: for, and, nor, but, or, yet, so
+&#10;• Ví dụ: He is intelligent but very lazy.
+&#10;* Lưu ý: khi dùng liên từ kết hợp để nối hai mệnh đề, chúng ta thêm dấu phẩy sau mệnh đề thứ nhất trước liên từ
+&#10;• Ví dụ: He will surely succeed, for he works hard."
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Liên từ tương hỗ"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="_ Gồm có các liên từ:
+&#10;   + both...and...: vừa...vừa...
+&#10;   + not only... but also...: không chỉ...mà còn...
+&#10;   + not...but, either... or: hoặc...hoặc...
+&#10;   + neither...nor: không...cũng không...
+&#10;   + whether...or: liệu...hay...
+&#10;   + as...as: vừa...vừa...
+&#10;   + no sooner....than...: vừa mới....thì...
+&#10;• Ví dụ: He drinks neither wine nor beer."
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Liên từ phụ thuộc"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="_ Gồm có các liên từ:
+&#10;   + as: bởi vì,khi
+&#10;   + after: sau đó
+&#10;   + although/though/even though: mặc dù
+&#10;   + before: trước khi
+&#10;   + because: bởi vì
+&#10;   + for: bởi vì
+&#10;   + if: nếu, giá như
+&#10;   + lest: sợ rằng
+&#10;   + providing/provided: với điều kiện
+&#10;   + since: từ khi, bởi vì
+&#10;   + so that/in order that: để mà
+&#10;   + supposing: giả như
+&#10;   + than: so với
+&#10;   + unless: trừ khi
+&#10;   + until/till: cho đến khi
+&#10;   + whereas: bởi vì, trong khi đó
+&#10;   + whether: liệu rằng
+&#10;   + while: khi, trong khi đó, mặc dù
+&#10;   + as if/as though: giống như vậy
+&#10;   + as long as: miễn là
+&#10;   + as soon as: ngay khi
+&#10;   + in case: trong trường hợp
+&#10;   + or else/otherwise: nếu không thì
+&#10;   + so as to/in order to: để
+&#10;• Ví dụ: Since you are here, you can help me
+&#10;* Lưu ý: Ngoài liên từ, chúng ta có thể sử dụng các trạng từ liên kết như therefore,
+otherwise, nevertheless, thus, hence, furthermore, consequently...
+&#10;• Ví dụ:I was nervous; therefore, I could not do my best."
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Ví dụ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvExample"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#F5F8FD"
+                android:padding="14dp"
+                android:text="• She works in an office.&#10;• They don't like coffee.&#10;• Does he speak English?"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="6dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4. Dấu hiệu nhận biết"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTimeExpressions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="• Always&#10;• Usually&#10;• Often&#10;• Sometimes&#10;• Every day"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="6dp" />
+
+        </LinearLayout>
+
+        <!-- Navigation Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnPrevious"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input"
+                android:backgroundTint="@null"
+                android:text="Bài trước"
+                android:textColor="@color/primary_blue" />
+
+            <Button
+                android:id="@+id/btnNext"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_primary_button"
+                android:backgroundTint="@null"
+                android:text="Bài tiếp"
+                android:textColor="@color/white" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnPractice"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null"
+            android:text="Luyện tập ngay"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</ScrollView>

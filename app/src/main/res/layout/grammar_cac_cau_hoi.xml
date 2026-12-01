@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8FD"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_blue_gradient"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Grammar Lesson"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="1dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLessonName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Các loại câu hỏi"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Học ngữ pháp từng bước"
+                android:textColor="#E3F0FF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lesson Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!--<TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Định nghĩa"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Dùng để diễn tả thói quen, hành động lặp đi lặp lại, chân lý hiển nhiên, lịch trình có sẵn hoặc dùng trong câu điều kiện loại 1."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />-->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Câu hỏi Yes/ No"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <!--<TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Trợ động từ (be / do, does, did) + chủ ngữ (S) + động từ + ....?
+&#10; - Yes, S + trợ động từ/ to be
+&#10; - No, S + trợ động từ/ to be + not."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />-->
+
+            <TextView
+                android:id="@+id/tvAffirmative"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Công thức: Trợ động từ (be / do, does, did) + chủ ngữ (S) + động từ + ....?
+&#10;      - Yes, S + trợ động từ/ to be
+&#10;      - No, S + trợ động từ/ to be + not.
+&#10;• Ví dụ: Was Tu sick yesterday? -> No, he was not."
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!--<TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Phủ định (-)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="S + do/does + not + V"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Nghi vấn (?)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Do/Does + S + V?"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />-->
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. Câu hỏi lấy thông tin"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2.1. Who hoặc What: câu hỏi chủ ngữ (Dùng hỏi khi muốn biết chủ ngữ hay chủ thể của hành động.)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Công thức: Who/ What + động từ (V) + ...?
+&#10;• Ví dụ: What happened last night?"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2.2. Whom hoặc What: câu hỏi tân ngữ(dùng khi muốn biết tân ngữ hay đối tượng tác động của hành động)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Công thức: Whom/ What + trợ động từ (do/ did/ does) + S + V + .....?
+&#10;• Ví dụ: What did George buy at the store?"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2.3 When, Where, How và Why: Câu hỏi bổ ngữ (Dùng khi muốn biết nơi chốn, thời gian, lý do, cách thức của hành động.)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Công thức: When/ where/ why/ how + trợ động từ (be, do, does, did) + S + V + bổ ngữ (+ tân ngữ)?
+&#10;• Ví dụ: How did Maria get to school today?"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Câu hỏi phức"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <!--<TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Trợ động từ (be / do, does, did) + chủ ngữ (S) + động từ + ....?
+&#10; - Yes, S + trợ động từ/ to be
+&#10; - No, S + trợ động từ/ to be + not."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />-->
+
+            <TextView
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Công thức: Trợ động từ + S + V + question word + S + V?
+&#10;* Lưu ý: Question word có thể là một từ, cũng có thể là một cụm từ như: whose + noun,
+how many, how much, how long, how often, what time, what kind.
+&#10;Ví dụ: - Do you know where he went?
+&#10;            - Do you know how often the bus runs at &#10;               night?"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4. Câu hỏi đuôi"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <!--<TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Trợ động từ (be / do, does, did) + chủ ngữ (S) + động từ + ....?
+&#10; - Yes, S + trợ động từ/ to be
+&#10; - No, S + trợ động từ/ to be + not."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />-->
+
+            <TextView
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="* Được dùng để kiểm chứng về 1 mệnh đề đã được đưa ra
+&#10;* Câu hỏi đuôi chia làm hai thành phần tách biệt nhau bởi dấu phẩy theo quy tắc sau:
+&#10;• Sử dụng trợ động từ giống như ở mệnh đề chính để làm phần đuôi câu hỏi. Nếu
+không có trợ động từ thì dùng do, does, did để thay thế.
+&#10;    - You and I talked with the professor yesterday, didn’t we?
+&#10;• Nếu mệnh đề chính ở thể khẳng định thì phần đuôi ở thể phủ định và ngược lại.
+&#10;    - It’s raining now, isn’t it?
+&#10;• Thời của động từ ở đuôi phải theo thời của động từ ở mệnh đề chính.
+&#10;    - You won’t be leaving for now, will you?
+&#10;• Chủ ngữ của mệnh đề chính và của phần đuôi là giống nhau. Đại từ ở phần đuôi
+luôn phải để ở dạng chủ ngữ.
+&#10;    - He should stay in bed, shouldn’t he?
+&#10;• Phần đuôi nếu ở dạng phủ định thì thường được rút gọn (n’t). Nếu không rút gọn
+thì phải theo thứ tự: trợ động từ + S + not?
+&#10;    - He saw it yesterday, did he not?
+&#10;• Khi Have là động từ chính của mệnh đề trong tiếng Anh Mỹ thì phần đuôi phải dùng trợ động
+từ do, does hoặc did. Tuy nhiên, trong tiếng Anh Anh thì bạn có thể dùng chính
+“have” như một trợ động từ
+&#10;    - You have got two children, haven’t you?"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="6dp"/>
+
+
+
+            <!--<TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Ví dụ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvExample"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#F5F8FD"
+                android:padding="14dp"
+                android:text="• She works in an office.&#10;• They don't like coffee.&#10;• Does he speak English?"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="6dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4. Dấu hiệu nhận biết"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTimeExpressions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="• Always&#10;• Usually&#10;• Often&#10;• Sometimes&#10;• Every day"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="6dp" />-->
+
+        </LinearLayout>
+
+        <!-- Navigation Buttons -->
+
+
+        <Button
+            android:id="@+id/btnPractice"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null"
+            android:text="Luyện tập ngay"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8FD"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_blue_gradient"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Grammar Lesson"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="1dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLessonName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Mạo từ"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Học ngữ pháp từng bước"
+                android:textColor="#E3F0FF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lesson Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Định nghĩa"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Mạo từ dùng để giới thiệu một danh từ. Trong tiếng Anh có 2 loại mạo từ chính. Trong đó, “a, an” là mạo từ không xác định; “the” là mạo từ xác định."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. Cách dùng mạo từ không xác 'a' và 'an'"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Mạo từ a"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvAffirmative"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• Các từ bắt đầu bằng một phụ âm: a house, a university, a home party, a heavy load&#10;• Đứng trước một danh từ mở đầu bằng “uni...” và ” eu”: a university, a uniform, a universal, a Europe, a eucalyptus&#10;• Dùng trong các thành ngữ chỉ số lượng nhất định như: a lot of/a great deal of/a
+couple of/a dozen of.
+&#10;• Dùng trước những số đếm nhất định thường là hàng ngàn, hàng trăm như: a hundred, a thousand.
+&#10;• Dùng với các đơn vị phân số như: 1/3 (a third), 1/5 (a fifth).
+&#10;• Dùng trong các thành ngữ chỉ giá cả, tốc độ, tỉ lệ: a dollar, a kilometer"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Mạo từ an"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• Các từ bắt đầu bằng các nguyên âm “a, e, i, o”: an aircraft, an empty glass, an object
+&#10;• Một số từ bắt đầu bằng “u”: an uncle, an umbrella
+&#10;• Một số từ bắt đầu bằng “h” câm: an heir, half an hour
+&#10;• Các từ mở đầu bằng một chữ viết tắt: an S.O.S/ an M.P"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Cách dùng mạo từ xác định 'the'"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Mạo từ the"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Dùng “the” trước một danh từ đã được xác định cụ thể về mặt tính chất, đặc điểm,
+vị trí hoặc đã được đề cập đến trước đó, hoặc những khái niệm phổ thông, ai cũng biết.
+&#10;• Ví dụ:  The earth is round. (Chỉ có một trái đất, ai cũng biết)
+&#10;                The man to whom you have just spoken is the chairman. (Người đàn ông bạn vừa
+nói chuyện là giám đốc)."
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Với danh từ không đếm được, dùng “the” nếu nói đến một vật cụ thể
+&#10;• Ví dụ:  The sugar on the table is from Cuba. (Cụ thể là đường ở trên bàn)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Dùng trước những tính từ so sánh bậc nhất hoặc only
+&#10;• Ví dụ:  The only way (cách duy nhất)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Dùng cho những khoảng thời gian xác định (thập niên)
+&#10;• Ví dụ:  In the 1990s (những năm 1990)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="The + danh từ số ít tượng trưng cho một nhóm thú vật hoặc đồ vật
+&#10;• Ví dụ:  The whale = whales (loài cá voi)
+&#10;                The deep-freeze (thức ăn đông lạnh)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Dùng trước một danh từ số ít/ tính từ để chỉ một nhóm, một hạng người nhất định trong xã hội
+&#10;• Ví dụ:  The small shopkeeper (Giới chủ tiệm nhỏ)
+&#10;                The old = The old people"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="The + tên gọi các đội hợp xướng/ dàn nhạc cổ điển/ ban nhạc phổ thông, tên các tài liệu hoặc sự kiện lịch sử, tên các môn học cụ thể, tên gọi các tờ báo, tàu biển, khinh khí cầu, họ của một gia đình ở số nhiều, tên các đại dương, sông ngòi,
+biển, vịnh và các cụm hồ (số nhiều), các dãy núi, tên nước có nhiều từ , nước được coi là quần đảo, Trước tên các nhạc cụ khi đề cập đến các nhạc cụ đó nói chung hoặc khi chơi các nhạc cụ đó, tên các nhóm dân tộc thiểu số.
+&#10;• Ví dụ:  The Back Choir
+&#10;                The Times
+&#10;                The Smiths = Mr. Smith
+&#10;                The Red Sea, the Atlantic Ocean, the Great Lakes, The Rocky Mountains
+&#10;                The United States, The Philippines
+&#10;                The Constitution, The Magna Carta
+&#10;                The Solid matter Physics
+&#10;                The violin is difficult to play
+&#10;                The Indians"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Không dùng the trước danh từ không đếm được/số nhiều nói chung/ từ đi cùng với một số đếm, tên môn học/thể thao/ngày lễ, bữa ăn nói chung, tên 1 hồ/1 núi, hoặc danh từ chỉ nơi chốn khi đi đúng mục đích chính, tên các hành tinh hoặc các chòm sao, tên các nước chỉ có một từ/ mở đầu bằng New/ một tính từ chỉ hướng, tên các lục địa/ tỉnh/ tiểu bang/ thành phố/ quận/ huyện, Trước tên các loại hình nhạc cụ trong các hình thức âm nhạc cụ thể.
+&#10;• Ví dụ:  Lake Geneva
+&#10;                Mount Vesuvius
+&#10;                Venus, Mars
+&#10;                Stetson University
+&#10;                Chapter three, Word War One
+&#10;                China, France, Venezuela, Vietnam, New Zealand, North Korean
+&#10;                Europe, Florida
+&#10;                baseball, basketball
+&#10;                Mathematics
+&#10;                Christmas, Thanksgiving
+&#10;                To perform jazz on trumpet and piano"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!--<TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Ví dụ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvExample"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#F5F8FD"
+                android:padding="14dp"
+                android:text="• She works in an office.&#10;• They don't like coffee.&#10;• Does he speak English?"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="6dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4. Dấu hiệu nhận biết"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTimeExpressions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="• Always&#10;• Usually&#10;• Often&#10;• Sometimes&#10;• Every day"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="6dp" /> -->
+
+        </LinearLayout>
+
+        <!-- Navigation Buttons -->
+
+
+        <Button
+            android:id="@+id/btnPractice"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null"
+            android:text="Luyện tập ngay"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</ScrollView>

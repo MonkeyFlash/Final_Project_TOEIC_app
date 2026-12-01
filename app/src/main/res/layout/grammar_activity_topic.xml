@@ -106,28 +106,28 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Tenses"
+                        android:text="Các thì trong Tiếng Anh"
                         android:textColor="#101B42"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <TextView
+                    <!--<TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="12 lessons"
                         android:textColor="#596783"
-                        android:textSize="13sp" />
+                        android:textSize="13sp" />-->
 
                 </LinearLayout>
 
-                <TextView
+                <!--<TextView
                     android:layout_width="35dp"
                     android:layout_height="35dp"
                     android:background="@drawable/bg_card_green"
                     android:gravity="center"
                     android:text="✓"
                     android:textColor="#FFFFFF"
-                    android:textSize="20sp" />
+                    android:textSize="20sp" />-->
 
                 <TextView
                     android:layout_width="20dp"
@@ -170,28 +170,28 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Passive Voice"
+                        android:text="Câu bị động"
                         android:textColor="#101B42"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <TextView
+                    <!--<TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="6 lessons"
                         android:textColor="#596783"
-                        android:textSize="13sp" />
+                        android:textSize="13sp" />-->
 
                 </LinearLayout>
 
-                <TextView
+                <!--<TextView
                     android:layout_width="35dp"
                     android:layout_height="35dp"
                     android:background="@drawable/bg_card_blue"
                     android:gravity="center"
                     android:text="◯"
                     android:textColor="#2585F7"
-                    android:textSize="21sp" />
+                    android:textSize="21sp" />-->
 
                 <TextView
                     android:layout_width="20dp"
@@ -234,27 +234,27 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Conditionals"
+                        android:text="Câu điều kiện"
                         android:textColor="#101B42"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <TextView
+                    <!--<TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="5 lessons"
                         android:textColor="#596783"
-                        android:textSize="13sp" />
+                        android:textSize="13sp" />-->
 
                 </LinearLayout>
 
-                <TextView
+                <!--<TextView
                     android:layout_width="35dp"
                     android:layout_height="35dp"
                     android:gravity="center"
                     android:text="◯"
                     android:textColor="#DCE5F2"
-                    android:textSize="25sp" />
+                    android:textSize="25sp" />-->
 
                 <TextView
                     android:layout_width="20dp"
@@ -297,28 +297,28 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Relative Clauses"
+                        android:text="Mệnh đề quan hệ"
                         android:textColor="#101B42"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <TextView
+                    <!--<TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="7 lessons"
                         android:textColor="#596783"
-                        android:textSize="13sp" />
+                        android:textSize="13sp" />-->
 
                 </LinearLayout>
 
-                <TextView
+                <!--<TextView
                     android:layout_width="35dp"
                     android:layout_height="35dp"
                     android:background="@drawable/bg_card_blue"
                     android:gravity="center"
                     android:text="◯"
                     android:textColor="#2585F7"
-                    android:textSize="21sp" />
+                    android:textSize="21sp" />-->
 
                 <TextView
                     android:layout_width="20dp"
@@ -361,27 +361,27 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Prepositions"
+                        android:text="Giới từ"
                         android:textColor="#101B42"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <TextView
+                    <!--<TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="8 lessons"
                         android:textColor="#596783"
-                        android:textSize="13sp" />
+                        android:textSize="13sp" />-->
 
                 </LinearLayout>
 
-                <TextView
+                <!--<TextView
                     android:layout_width="35dp"
                     android:layout_height="35dp"
                     android:gravity="center"
                     android:text="◯"
                     android:textColor="#DCE5F2"
-                    android:textSize="25sp" />
+                    android:textSize="25sp" />-->
 
                 <TextView
                     android:layout_width="20dp"
@@ -424,28 +424,28 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Word Forms"
+                        android:text="Các loại từ trong Tiếng Anh"
                         android:textColor="#101B42"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <TextView
+                    <!--<TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="10 lessons"
                         android:textColor="#596783"
-                        android:textSize="13sp" />
+                        android:textSize="13sp" />-->
 
                 </LinearLayout>
 
-                <TextView
+               <!-- <TextView
                     android:layout_width="35dp"
                     android:layout_height="35dp"
                     android:background="@drawable/bg_card_blue"
                     android:gravity="center"
                     android:text="✓"
                     android:textColor="#24B58A"
-                    android:textSize="20sp" />
+                    android:textSize="20sp" />-->
 
                 <TextView
                     android:layout_width="20dp"
@@ -456,6 +456,649 @@
                     android:gravity="center" />
 
             </LinearLayout>
+
+            <!-- Articles -->
+            <LinearLayout
+                android:id="@+id/topicArticles"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="7"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mạo từ"
+                        android:textColor="#101B42"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!--<TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10 lessons"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />-->
+
+                </LinearLayout>
+
+                <!--<TextView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="✓"
+                    android:textColor="#24B58A"
+                    android:textSize="20sp" />-->
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#8798B5"
+                    android:textSize="25sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- Pronouns -->
+            <LinearLayout
+                android:id="@+id/topicPronouns"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="8"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Đại từ"
+                        android:textColor="#101B42"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!--<TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10 lessons"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />-->
+
+                </LinearLayout>
+
+                <!--<TextView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="✓"
+                    android:textColor="#24B58A"
+                    android:textSize="20sp" />-->
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#8798B5"
+                    android:textSize="25sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- Types of Question -->
+            <LinearLayout
+                android:id="@+id/topicTypesOfQuestion"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="9"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Các loại câu hỏi"
+                        android:textColor="#101B42"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!--<TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10 lessons"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />-->
+
+                </LinearLayout>
+
+                <!--<TextView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="✓"
+                    android:textColor="#24B58A"
+                    android:textSize="20sp" />-->
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#8798B5"
+                    android:textSize="25sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- Comparisons -->
+            <LinearLayout
+                android:id="@+id/topicComparisons"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="10"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="So sánh"
+                        android:textColor="#101B42"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!--<TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10 lessons"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />-->
+
+                </LinearLayout>
+
+                <!--<TextView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="✓"
+                    android:textColor="#24B58A"
+                    android:textSize="20sp" />-->
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#8798B5"
+                    android:textSize="25sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- Subject-Verb Agreement -->
+            <LinearLayout
+                android:id="@+id/topicSubjectVerbAgreement"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="11"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Hòa hợp chủ ngữ và động từ"
+                        android:textColor="#101B42"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!--<TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10 lessons"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />-->
+
+                </LinearLayout>
+
+                <!--<TextView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="✓"
+                    android:textColor="#24B58A"
+                    android:textSize="20sp" />-->
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#8798B5"
+                    android:textSize="25sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- Noun Clauses -->
+            <LinearLayout
+                android:id="@+id/topicNounClauses"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="12"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mệnh đề danh ngữ"
+                        android:textColor="#101B42"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!--<TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10 lessons"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />-->
+
+                </LinearLayout>
+
+                <!--<TextView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="✓"
+                    android:textColor="#24B58A"
+                    android:textSize="20sp" />-->
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#8798B5"
+                    android:textSize="25sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- Adverbial Clauses -->
+            <LinearLayout
+                android:id="@+id/topicAdverbialClauses"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="13"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mệnh đề trạng ngữ"
+                        android:textColor="#101B42"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!--<TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10 lessons"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />-->
+
+                </LinearLayout>
+
+                <!--<TextView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="✓"
+                    android:textColor="#24B58A"
+                    android:textSize="20sp" />-->
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#8798B5"
+                    android:textSize="25sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- Conjunctions -->
+            <LinearLayout
+                android:id="@+id/topicConjunctions"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="14"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Liên từ"
+                        android:textColor="#101B42"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!--<TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10 lessons"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />-->
+
+                </LinearLayout>
+
+                <!--<TextView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="✓"
+                    android:textColor="#24B58A"
+                    android:textSize="20sp" />-->
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#8798B5"
+                    android:textSize="25sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- Past Participles - Present Participles -->
+            <LinearLayout
+                android:id="@+id/topicPastParticiplesPresentParticiples"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="15"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Quá khứ phân từ - Hiện tại phân từ"
+                        android:textColor="#101B42"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!--<TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10 lessons"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />-->
+
+                </LinearLayout>
+
+                <!--<TextView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="✓"
+                    android:textColor="#24B58A"
+                    android:textSize="20sp" />-->
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#8798B5"
+                    android:textSize="25sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- subjunctive Mood -->
+            <LinearLayout
+                android:id="@+id/topicsubjunctiveMood"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="16"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Câu giả định"
+                        android:textColor="#101B42"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!--<TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10 lessons"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />-->
+
+                </LinearLayout>
+
+                <!--<TextView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:background="@drawable/bg_card_blue"
+                    android:gravity="center"
+                    android:text="✓"
+                    android:textColor="#24B58A"
+                    android:textSize="20sp" />-->
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#8798B5"
+                    android:textSize="25sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+
+
 
         </LinearLayout>
 

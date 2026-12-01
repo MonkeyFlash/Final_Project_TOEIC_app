@@ -56,7 +56,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Present Simple Tense"
+                android:text="Thì Hiện tại Đơn"
                 android:textColor="#FFFFFF"
                 android:textSize="25sp"
                 android:textStyle="bold" />
@@ -65,7 +65,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Learn grammar step by step"
+                android:text="Học ngữ pháp từng bước"
                 android:textColor="#E3F0FF"
                 android:textSize="14sp" />
         </LinearLayout>
@@ -83,7 +83,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="1. Definition"
+                android:text="1. Định nghĩa"
                 android:textColor="@color/primary_blue"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -93,7 +93,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="The Present Simple is used to describe habits, routines and general truths."
+                android:text="Dùng để diễn tả thói quen, hành động lặp đi lặp lại, chân lý hiển nhiên, lịch trình có sẵn hoặc dùng trong câu điều kiện loại 1."
                 android:textColor="@color/text_dark"
                 android:textSize="15sp"
                 android:lineSpacingExtra="5dp" />
@@ -107,7 +107,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="2. Structure"
+                android:text="2. Cấu trúc"
                 android:textColor="@color/primary_blue"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -116,7 +116,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Affirmative (+)"
+                android:text="Khẳng định (+)"
                 android:textColor="@color/text_dark"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -137,7 +137,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Negative (-)"
+                android:text="Phủ định (-)"
                 android:textColor="@color/text_dark"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -157,7 +157,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Question (?)"
+                android:text="Nghi vấn (?)"
                 android:textColor="@color/text_dark"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -182,7 +182,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="3. Examples"
+                android:text="3. Ví dụ"
                 android:textColor="@color/primary_blue"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -208,7 +208,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="4. Common Time Expressions"
+                android:text="4. Dấu hiệu nhận biết"
                 android:textColor="@color/primary_blue"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -240,7 +240,7 @@
                 android:layout_weight="1"
                 android:background="@drawable/bg_input"
                 android:backgroundTint="@null"
-                android:text="Previous"
+                android:text="Bài trước"
                 android:textColor="@color/primary_blue" />
 
             <Button
@@ -251,7 +251,7 @@
                 android:layout_weight="1"
                 android:background="@drawable/bg_primary_button"
                 android:backgroundTint="@null"
-                android:text="Next"
+                android:text="Bài tiếp"
                 android:textColor="@color/white" />
 
         </LinearLayout>
@@ -264,7 +264,7 @@
             android:layout_marginBottom="20dp"
             android:background="@drawable/bg_primary_button"
             android:backgroundTint="@null"
-            android:text="Practice Now"
+            android:text="Luyện tập ngay"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold" />
