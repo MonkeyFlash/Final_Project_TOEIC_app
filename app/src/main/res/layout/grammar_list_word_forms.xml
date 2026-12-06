@@ -34,7 +34,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="Grammar"
+                android:text="Ngữ pháp"
                 android:textColor="#FFFFFF"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -46,7 +46,7 @@
         </LinearLayout>
 
         <!-- SEARCH -->
-        <EditText
+        <!--<EditText
             android:id="@+id/edtSearchGrammar"
             android:layout_width="match_parent"
             android:layout_height="48dp"
@@ -57,11 +57,11 @@
             android:textColor="#101B42"
             android:textColorHint="#E4DDDD"
             android:textSize="14sp"
-            android:singleLine="true" />
+            android:singleLine="true" />-->
 
     </LinearLayout>
 
-    <!-- GRAMMAR TOPICS LIST -->
+    <!-- DANH SÁCH CÁC BÀI HỌC -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -75,7 +75,7 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- TENSES -->
+            <!-- DANH TỪ -->
             <LinearLayout
                 android:id="@+id/Noun"
                 android:layout_width="match_parent"
@@ -111,23 +111,11 @@
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="12 lessons"
-                        android:textColor="#596783"
-                        android:textSize="13sp" />
+
 
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:background="@drawable/bg_card_green"
-                    android:gravity="center"
-                    android:text="✓"
-                    android:textColor="#FFFFFF"
-                    android:textSize="20sp" />
+
 
                 <TextView
                     android:layout_width="20dp"
@@ -139,7 +127,7 @@
 
             </LinearLayout>
 
-            <!-- PASSIVE VOICE -->
+            <!-- ĐỘNG TỪ TO V, V-ING -->
             <LinearLayout
                 android:id="@+id/Verb"
                 android:layout_width="match_parent"
@@ -175,23 +163,11 @@
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="6 lessons"
-                        android:textColor="#596783"
-                        android:textSize="13sp" />
+
 
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:background="@drawable/bg_card_blue"
-                    android:gravity="center"
-                    android:text="◯"
-                    android:textColor="#2585F7"
-                    android:textSize="21sp" />
+
 
                 <TextView
                     android:layout_width="20dp"
@@ -203,7 +179,7 @@
 
             </LinearLayout>
 
-            <!-- CONDITIONALS -->
+            <!-- ĐỘNG TỪ KHUYẾT THIẾU -->
             <LinearLayout
                 android:id="@+id/ModalVerbs"
                 android:layout_width="match_parent"
@@ -239,22 +215,11 @@
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="5 lessons"
-                        android:textColor="#596783"
-                        android:textSize="13sp" />
+
 
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:gravity="center"
-                    android:text="◯"
-                    android:textColor="#DCE5F2"
-                    android:textSize="25sp" />
+
 
                 <TextView
                     android:layout_width="20dp"
@@ -266,7 +231,7 @@
 
             </LinearLayout>
 
-            <!-- RELATIVE CLAUSES -->
+            <!-- TÍNH TỪ -->
             <LinearLayout
                 android:id="@+id/Adjective"
                 android:layout_width="match_parent"
@@ -302,23 +267,11 @@
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="7 lessons"
-                        android:textColor="#596783"
-                        android:textSize="13sp" />
+
 
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:background="@drawable/bg_card_blue"
-                    android:gravity="center"
-                    android:text="◯"
-                    android:textColor="#2585F7"
-                    android:textSize="21sp" />
+
 
                 <TextView
                     android:layout_width="20dp"
@@ -330,7 +283,7 @@
 
             </LinearLayout>
 
-            <!-- PREPOSITIONS -->
+            <!-- TRẠNG TỪ -->
             <LinearLayout
                 android:id="@+id/Adverb"
                 android:layout_width="match_parent"
@@ -366,22 +319,11 @@
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="8 lessons"
-                        android:textColor="#596783"
-                        android:textSize="13sp" />
+
 
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:gravity="center"
-                    android:text="◯"
-                    android:textColor="#DCE5F2"
-                    android:textSize="25sp" />
+
 
                 <TextView
                     android:layout_width="20dp"

@@ -87,10 +87,10 @@
             android:name=".Stats"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Part"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+<!--        <activity-->
+<!--            android:name=".Part"-->
+<!--            android:exported="false"-->
+<!--            android:windowSoftInputMode="adjustResize" />-->
         <activity
             android:name=".Part5"
             android:exported="false"
@@ -120,6 +120,14 @@
             android:name=".GrammarLessonDetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Grammar_Question"
+            android:exported="false" />
+
+        <activity
+            android:name=".Grammar_Result"
+            android:exported="false" />
     </application>
 
 </manifest>

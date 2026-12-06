@@ -40,7 +40,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="Grammar Lesson"
+                    android:text="Ngữ pháp"
                     android:textColor="#FFFFFF"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -80,34 +80,12 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="1. Định nghĩa"
-                android:textColor="@color/primary_blue"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
+            <!-- Definition -->
             <TextView
                 android:id="@+id/tvDefinition"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Câu giả định hay còn gọi là câu cầu khiến là loại câu đối tượng thứ nhất muốn đối tượng thứ hai làm một việc gì."
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:lineSpacingExtra="5dp" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="18dp"
-                android:background="#E5EAF2" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="2. Câu giả định dùng would rather và that"
+                android:text="1. Khái niệm câu giả định"
                 android:textColor="@color/primary_blue"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -115,69 +93,11 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Diễn tả sự việc ở hiện tại"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Câu giả định hay còn gọi là câu cầu khiến, là loại câu trong đó đối tượng thứ nhất muốn đối tượng thứ hai làm một việc gì. Câu giả định có tính chất cầu khiến chứ không mang tính ép buộc như câu mệnh lệnh.\n\nTrong câu giả định, người ta dùng dạng nguyên thể không có to của động từ sau một số động từ chính mang tính cầu khiến. Thường có that trong câu giả định, trừ một số trường hợp đặc biệt."
                 android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvAffirmative"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_Công thức: S1 + would rather(that) + S2 + (not) + V(nguyên mẫu)
-&#10;• Ví dụ 1: I would rather that you call me tomorrow
-&#10;• Ví dụ 2: He would rather that I not take this train."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Diễn tả sự việc đối lập với thực tế ở hiện tại"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_Công thức: S1 + would rather(that) + S2 + (did/were + not) + V(quá khứ)
-&#10;• Ví dụ 1: Jane would rather that it were winter now.
-&#10;• Ví dụ 2: Jane would rather that it were not winter now."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Diễn tả điều trái với thực tế trong quá khứ"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_Công thức: S1 + would rather(that) + S2 + had + (not) + V3
-&#10;• Ví dụ 1: Bob would rather that Jill had gone to class yesterday.
-&#10;• Ví dụ 2: Bill would rather that his wife hadn't divorced him."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textSize="15sp" />
 
             <View
                 android:layout_width="match_parent"
@@ -185,112 +105,21 @@
                 android:layout_marginVertical="18dp"
                 android:background="#E5EAF2" />
 
+            <!-- Would rather -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="3. Câu giả định với các động từ yêu cầu, đề nghị"
+                android:text="2. Câu giả định dùng với would rather và that"
                 android:textColor="@color/primary_blue"
                 android:textSize="19sp"
                 android:textStyle="bold" />
 
-            <!--<TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Diễn tả sự việc ở hiện tại"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />-->
-
-            <TextView
-
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_ Các từ thường gặp: advise, ask, demand, insist, recommend, suggest, require, request, urge, propose, command, order, prefer...
-&#10;_Công thức: S1 + V + S2 + (not) + V(nguyên mẫu)
-&#10;• Ví dụ: We urge that he leave now.
-&#10;* Lưu ý:
-&#10;  - Trong câu nhất định phải có that.
-&#10;  - Anh Mỹ: dùng V(nguyên mẫu)
-&#10;  - Anh Anh: có thể dùng should + V.
-&#10;• Ví dụ: We urge that he leave now."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="18dp"
-                android:background="#E5EAF2" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="4. Câu giả định với tính từ"
-                android:textColor="@color/primary_blue"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <!--<TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Diễn tả sự việc ở hiện tại"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />-->
-
-            <TextView
-
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_Công thức: It + be + adj/N + that + S + V(nguyên mẫu)
-&#10;• Ví dụ 1: It is necessary that he find the books.
-&#10;• Ví dụ 2: It is a recommendation from a doctor that the patient stop smoking."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="18dp"
-                android:background="#E5EAF2" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="5. Một số trường hợp giả định đặc biệt"
-                android:textColor="@color/primary_blue"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
+            <!-- Present subjunctive -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Câu cảm thán"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_Thường dùng để cầu chúc, nguyền rủa hoặc mong muốn.
-&#10;• Ví dụ 1: God save the Queen!
-&#10;• Ví dụ 2: God be with you!"
+                android:text="2.1. Diễn tả sự việc ở hiện tại"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -298,96 +127,160 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Một số thành ngữ"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="18dp"
-                android:background="#E5EAF2" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="6. Câu giả định với It is time"
-                android:textColor="@color/primary_blue"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Diễn tả đã đến lúc làm gì"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Dùng khi người thứ nhất muốn người thứ hai làm một việc gì, nhưng việc đó có được thực hiện hay không còn phụ thuộc vào người thứ hai. Động từ trong mệnh đề thứ hai ở dạng nguyên thể bỏ to. Nếu phủ định, đặt not trước động từ nguyên thể."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="_Công thức: It + be + time + (for someone) + to V
-&#10;• Ví dụ: It is time for me to get to the airport."
+                android:text="S1 + would rather that + S2 + V (nguyên thể không to)"
                 android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Nhấn mạnh đã đến lúc phải làm gì (thường mang ý nghĩa đáng lẽ nên làm sớm hơn)"
-                android:textColor="@color/text_dark"
                 android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:gravity="center" />
 
             <TextView
-
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_Công thức: It + be + high/about time + S + V
-&#10;• Ví dụ 1: It's high time I left for the airport.
-&#10;• Ví dụ 2: It's about time you studied harder."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="18dp"
-                android:background="#E5EAF2" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="3. Ví dụ"
-                android:textColor="@color/primary_blue"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvExample"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:background="#F5F8FD"
-                android:padding="14dp"
-                android:text="• She works in an office.&#10;• They don't like coffee.&#10;• Does he speak English?"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n\n• I would rather that you call me tomorrow.\n(Tôi muốn bạn gọi cho tôi vào ngày mai.)\n\n• He would rather that I not take this train.\n(Anh ấy muốn tôi không đi chuyến tàu này.)"
                 android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Lưu ý: Ngữ pháp hiện đại, đặc biệt là ngữ pháp Mỹ, cho phép bỏ that trong cấu trúc này mà vẫn giữ nguyên hình thức giả định."
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp" />
+
+            <!-- Present unreal -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="2.2. Diễn tả sự việc đối lập với thực tế ở hiện tại"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Động từ sau chủ ngữ thứ hai chia ở thì quá khứ đơn. Động từ to be phải chia là were ở tất cả các ngôi."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="S1 + would rather that + S2 + V (quá khứ đơn)"
+                android:textColor="@color/primary_blue"
                 android:textSize="15sp"
-                android:lineSpacingExtra="6dp" />
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n\n• Henry would rather that his girlfriend worked in the same department as he does.\n(Henry muốn bạn gái làm cùng phòng ban với anh ấy.)\nThực tế: Bạn gái anh ấy không làm cùng phòng ban.\n\n• Jane would rather that it were winter now.\n(Jane muốn bây giờ là mùa đông.)\nThực tế: Hiện tại không phải mùa đông."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Lưu ý ở câu phủ định:\n• Dùng didn’t + V hoặc were not sau chủ ngữ thứ hai."
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n• Henry would rather that his girlfriend didn’t work in the same department as he does.\n• Jane would rather that it were not winter now."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Past unreal -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="2.3. Diễn tả sự việc trái ngược với thực tế ở quá khứ"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Động từ sau chủ ngữ thứ hai chia ở thì quá khứ hoàn thành. Nếu phủ định, dùng hadn’t + P2."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="S1 + would rather that + S2 + had + P2"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n\n• Bob would rather that Jill had gone to class yesterday.\n(Bob muốn Jill đã đến lớp ngày hôm qua.)\nThực tế: Jill đã không đến lớp ngày hôm qua.\n\n• Bill would rather that his wife hadn’t divorced him.\n(Bill mong rằng vợ mình đã không ly hôn anh ấy.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Lưu ý: Ngữ pháp hiện đại cho phép lược bỏ that trong một số câu giả định dùng would rather."
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp" />
 
             <View
                 android:layout_width="match_parent"
@@ -395,57 +288,370 @@
                 android:layout_marginVertical="18dp"
                 android:background="#E5EAF2" />
 
+            <!-- Verbs -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="4. Dấu hiệu nhận biết"
+                android:text="3. Câu giả định dùng với các động từ"
                 android:textColor="@color/primary_blue"
                 android:textSize="19sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvTimeExpressions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Các động từ thường dùng trong cấu trúc này:"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Advise • Ask • Command • Decree\nDemand • Insist • Move • Order\nPrefer • Propose • Recommend • Request\nRequire • Stipulate • Suggest • Urge"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="• Always&#10;• Usually&#10;• Often&#10;• Sometimes&#10;• Every day"
-                android:textColor="@color/text_dark"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Cấu trúc:\nSubject 1 + verb + that + subject 2 + V (nguyên thể không to)"
+                android:textColor="@color/primary_blue"
                 android:textSize="15sp"
-                android:lineSpacingExtra="6dp" />
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n\n• We urge that he leave now.\n(Chúng tôi thúc giục anh ấy rời đi ngay.)\n\n• The judge insisted that the jury return a verdict immediately.\n(Thẩm phán yêu cầu bồi thẩm đoàn đưa ra phán quyết ngay lập tức.)\n\n• The university requires that all its students take this course.\n(Trường đại học yêu cầu tất cả sinh viên tham gia khóa học này.)\n\n• The doctor suggested that his patient stop smoking.\n(Bác sĩ đề nghị bệnh nhân ngừng hút thuốc.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Lưu ý:\n• Trong câu nhất định phải có that.\n• Động từ sau chủ ngữ thứ hai ở dạng nguyên thể bỏ to.\n• Nếu bỏ that, chủ ngữ thứ hai trở thành tân ngữ và động từ chuyển sang dạng nguyên thể có to. Khi đó câu không còn mang ý nghĩa giả định."
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="\n\nVí dụ:\nWe urge him to leave now.\n(Chúng tôi thúc giục anh ấy rời đi ngay.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Phân biệt Anh - Mỹ:\n• Tiếng Anh - Anh (British English): Có thể dùng should trước động từ nguyên thể bỏ to.\n• Tiếng Anh - Mỹ (American English): Thường bỏ should."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- Adjectives -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="4. Câu giả định dùng với tính từ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Các tính từ thường dùng trong câu giả định:"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Advised • Important • Mandatory\nNecessary • Essential • Vital\nObligatory • Proposed • Recommended\nRequired • Suggested • Urgent\nImperative"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Cấu trúc:\nIt + be + adjective + that + subject + V (nguyên thể không to)\n\nĐộng từ to be được chia ở bất cứ thì nào."
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n\n• It is necessary that he find the books.\n(Điều cần thiết là anh ấy phải tìm những quyển sách.)\n\n• It was urgent that she leave at once.\n(Điều cấp thiết là cô ấy phải rời đi ngay.)\n\n• It has been proposed that we change the topic.\n(Đã có đề xuất rằng chúng ta thay đổi chủ đề.)\n\n• It is important that you remember this question.\n(Điều quan trọng là bạn phải nhớ câu hỏi này.)\n\n• It has been suggested that he forget the election.\n(Đã có đề xuất rằng anh ấy quên cuộc bầu cử.)\n\n• It was recommended that we wait for the authorities.\n(Đã có khuyến nghị rằng chúng ta chờ nhà chức trách.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Dùng với danh từ tương ứng"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="It + be + noun + that + subject + V (nguyên thể không to)"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n\n• It is a recommendation from a doctor that the patient stop smoking.\n(Đây là lời khuyên của bác sĩ rằng bệnh nhân nên ngừng hút thuốc.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- Other cases -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="5. Câu giả định trong một số trường hợp khác"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5.1. Trong câu cảm thán"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Câu giả định còn được dùng trong một số câu cảm thán, thường bao hàm các thế lực siêu nhiên."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• God save the queen!\n(Chúa phù hộ cho nữ hoàng!)\n\n• God be with you!\n(Chúa ở cùng bạn! – lời chào khi chia tay.)\n\n• Curse this frog!\n(Chết tiệt con cóc này!)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5.2. Trong một số thành ngữ"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Come what may: Dù có chuyện gì đi nữa.\n\nVí dụ:\nCome what may we will stand by you.\n(Dù có chuyện gì xảy ra, chúng tôi vẫn sẽ sát cánh bên bạn.)\n\nIf need be: Nếu cần.\n\nVí dụ:\nIf need be we can take another road.\n(Nếu cần, chúng ta có thể đi con đường khác.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5.3. Dùng với if this be"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Dùng khi người nói muốn nêu ra một giả định nhưng không thật chắc chắn về khả năng xảy ra."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n\n• If this be proven right, you would be considered innocent.\n(Nếu điều này được chứng minh là đúng, bạn sẽ được xem là vô tội.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- It is time -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="6. Câu giả định dùng với It is time..."
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="6.1. It is time + to V"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Dùng để diễn tả đã đến lúc phải làm việc gì. Đây là trường hợp thời gian vừa vặn, không đưa ra giả định."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="It is time (for somebody) to do something"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n\n• It is time for me to get to the airport.\n(Đã đến lúc tôi phải đến sân bay.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="6.2. It is time / It is high time / It is about time"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="High hoặc about được dùng trước time để nhấn mạnh ý đã đến lúc phải làm gì, thường hàm ý thời gian đã trễ một chút. Động từ theo sau chủ ngữ được chia ở thì quá khứ đơn."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="It is time / It is high time / It is about time + S + V (quá khứ đơn)"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n\n• It’s high time I left for the airport.\n(Đã đến lúc tôi phải rời đi đến sân bay rồi.)\n\nÝ nghĩa: Thời gian đã hơi muộn."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
 
         </LinearLayout>
 
-        <!-- Navigation Buttons -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="20dp"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btnPrevious"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_input"
-                android:backgroundTint="@null"
-                android:text="Bài trước"
-                android:textColor="@color/primary_blue" />
-
-            <Button
-                android:id="@+id/btnNext"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_primary_button"
-                android:backgroundTint="@null"
-                android:text="Bài tiếp"
-                android:textColor="@color/white" />
-
-        </LinearLayout>
-
+        <!-- Practice Button -->
         <Button
             android:id="@+id/btnPractice"
             android:layout_width="match_parent"

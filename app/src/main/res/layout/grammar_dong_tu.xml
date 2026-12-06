@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header -->
+        <!-- Header: giữ nguyên theo mẫu -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -40,7 +40,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="Grammar Lesson"
+                    android:text="Ngữ pháp"
                     android:textColor="#FFFFFF"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -56,7 +56,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="CÁC DẠNG THỨC CỦA ĐỘNG TỪ: TO V, V-ing"
+                android:text="Các dạng thức của động từ: TO V, V-ing"
                 android:textColor="#FFFFFF"
                 android:textSize="25sp"
                 android:textStyle="bold" />
@@ -80,30 +80,6 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!--<TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="1. Định nghĩa"
-                android:textColor="@color/primary_blue"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvDefinition"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Dùng để diễn tả thói quen, hành động lặp đi lặp lại, chân lý hiển nhiên, lịch trình có sẵn hoặc dùng trong câu điều kiện loại 1."
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:lineSpacingExtra="5dp" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="18dp"
-                android:background="#E5EAF2" /> -->
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -113,285 +89,128 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="a. Làm chủ ngữ hoặc bổ ngữ trong câu"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvAffirmative"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="• Dancing bored him. &#10;• Her hobby is painting. &#10;• Seeing is believing. "
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="b. Đứng sau giới từ và cụm động từ + giới từ"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="Một số cụm thường gặp: apologize for, accuse of, insist on, feel
-like, congratulate on, suspect of, look
-forward to, dream of, succeed in, object
-to, approve/disapprove of...&#10;   Ví dụ: He was accused of smuggling."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="c. Đứng sau một số động từ"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="Avoid, mind, enjoy, admit, delay, consider, deny, finish, imagine, keep, miss, postpone, practise, risk, suggest, detest...
-&#10;   Ví dụ: • He admitted taking the money.
-&#10;               • She enjoys reading books."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="d. Đứng sau một số cụm từ cố định"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="• It's no use/no good + V-ing &#10;• There is no point (in) + V-ing &#10;• It's worth + V-ing&#10;• Have difficulty/trouble (in) + V-ing&#10;• It's a waste of time + V-ing&#10;• Spend/waste time + V-ing&#10;• Be busy + V-ing&#10;• Be/get used to + V-ing&#10;• What/How about + V-ing?&#10;• Go + V-ing"
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="18dp"
-                android:background="#E5EAF2" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="2. Cách dùng To V"
-                android:textColor="@color/primary_blue"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="a. Đứng sau một số động từ"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="Các động từ như agree, appear, arrange, attempt, ask, decide, determine, fail, hope, learn, manage, offer, plan, prepare, promise, refuse, seem, tend, threaten, expect, want...
-&#10;    Ví dụ: • She agreed to pay $50.
-&#10;                • He refused to leave. "
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="b. Verb + how/ what/ when/ where/ which + to V"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="Những động từ sử dụng công thức này là:
-ask, decide, discover, find out, forget,
-know, learn, remember, see, show, think,
-understand, want to know, wonder...
-&#10;    Ví dụ: • He discovered how to open the safe.
-&#10;                • She couldn’t think what to say. "
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="c. Verb + Object + to V"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="Những động từ sử dụng công thức này là:
-advise, allow, enable, encourage, forbid,
-force, hear, instruct, invite, order, permit,
-persuade, request, remind, train, urge,
-want, tempt...
-&#10;    Ví dụ: • These glasses will enable you to see in the dark.
-&#10;                • She encouraged me to try again."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="18dp"
-                android:background="#E5EAF2" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="3. Những động từ đi với cả V-ing và To V nhưng khác nghĩa"
-                android:textColor="@color/primary_blue"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="a. Đứng sau một số động từ"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="• Stop V-ing: dừng làm gì (dừng hẳn)
-&#10;   Stop to V: dừng lại để làm việc gì&#10;
-&#10;• Remember/forget/regret to V: nhớ/quên/tiếc sẽ phải &#10;   làm gì (ở hiện tại – tương lai)
-&#10;   Remember/forget/regret V-ing: nhớ/quên/tiếc đã làm &#10;   gì (ở quá khứ)&#10;
-&#10;• Try to V: cố gắng làm gì
-&#10;   Try V-ing: thử làm gì&#10;
-&#10;• Like V-ing: thích làm gì vì nó thú vị, hay, cuốn hút, làm để &#10;   thường thức.
-&#10;   Like to do: làm việc đó vì nó là tốt và cần thiết&#10;
-&#10;• Prefer V-ing to V-ing: thích làm gì hơn
-&#10;   Prefer + to V + rather than (V)&#10;
-&#10;• Mean to V: có ý định làm gì
-&#10;   Mean V-ing: có nghĩa là gì&#10;
-&#10;• Need to V: cần làm gì
-&#10;   Need V-ing: cần được làm gì (= need to be done)&#10;
-&#10;• Used to V: đã từng/thường làm gì trong quá khứ (bây giờ &#10;   không làm nữa)
-&#10;   Be/Get used to V-ing: quen với việc gì (ở hiện tại)&#10;
-&#10;• Advise/allow/permit/recommend + Object + to V: khuyên/&#10;   cho phép/ đề nghị ai làm gì
-&#10;   Advise/allow/permit/recommend + V-ing: khuyên/cho &#10;   phép, đề nghị làm gì&#10;
-&#10;• See/hear/smell/feel/notice/watch + Object + V-ing: được &#10;   sử dụng khi người nói chỉ
-chứng kiến 1 phần của hành &#10;   động
-&#10;   See/hear/smell/feel/notice/watch + Object + V: được sử &#10;   dụng khi người nói chứng
-kiến toàn bộ hành động"
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="b. Ví dụ"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="Stop smoking: Dừng hút thuốc.
-&#10;• Stop to smoke: Dừng lại để hút thuốc.
-&#10;• Remember sending the letter: Nhớ đã gửi thư.
-&#10;• Remember to send the letter: Nhớ phải gửi thư.
-&#10;• Try doing it: Thử làm việc đó.
-&#10;• Try to do it: Cố gắng làm việc đó.
-&#10;• I saw him crossing the road. (Tôi thấy anh ấy đang băng qua &#10;  đường.)
-&#10;• I saw him cross the road. (Tôi thấy anh ấy băng qua đường từ &#10;  đầu đến cuối.)"
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <!--<TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="3. Ví dụ"
-                android:textColor="@color/primary_blue"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvExample"
+                android:id="@+id/tvDefinition"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="#F5F8FD"
-                android:padding="14dp"
-                android:text="• She works in an office.&#10;• They don't like coffee.&#10;• Does he speak English?"
+                android:text="V-ing được sử dụng trong nhiều vị trí và cấu trúc khác nhau trong câu:"
                 android:textColor="@color/text_dark"
                 android:textSize="15sp"
-                android:lineSpacingExtra="6dp" />
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="1. Làm chủ ngữ của câu"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Dancing bored him."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2. Làm bổ ngữ của động từ hoặc bổ ngữ trong câu"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Her hobby is painting.&#10;Seeing is believing."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="3. Đứng sau giới từ và động từ + giới từ"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Một số cụm thường gặp: apologize for, accuse of, insist on, feel like, congratulate on, suspect of, look forward to, dream of, succeed in, object to, approve/disapprove of..."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="He was accused of smuggling."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="4. Đứng sau một số động từ"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="avoid, mind, enjoy, admit, delay, excuse, consider, deny, finish, imagine, forgive, keep, miss, postpone, practise, resist, risk, propose, detest, dread, resent, pardon, fancy..."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• He admitted taking the money.&#10;• Would you consider selling the property?&#10;• He kept complaining."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5. Đứng sau một số cụm từ"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• It's no use / It's no good...&#10;• There's no point (in)...&#10;• It's (not) worth...&#10;• Have difficulty / trouble (in)...&#10;• It's a waste of time / money...&#10;• Spend / waste time / money...&#10;• Be / get used to...&#10;• Be / get accustomed to...&#10;• Do / Would you mind...?&#10;• Be busy&#10;• What about...? / How about...?&#10;• Go + V-ing: go shopping, go swimming..."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
 
             <View
                 android:layout_width="match_parent"
@@ -402,26 +221,376 @@ kiến toàn bộ hành động"
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="4. Dấu hiệu nhận biết"
+                android:text="2. Cách dùng TO V"
                 android:textColor="@color/primary_blue"
                 android:textSize="19sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvTimeExpressions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="• Always&#10;• Usually&#10;• Often&#10;• Sometimes&#10;• Every day"
+                android:layout_marginTop="12dp"
+                android:text="1. Một số động từ được theo sau trực tiếp bởi TO V"
                 android:textColor="@color/text_dark"
                 android:textSize="15sp"
-                android:lineSpacingExtra="6dp" /> -->
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="agree, appear, arrange, attempt, ask, decide, determine, fail, endeavour, happen, hope, learn, manage, offer, plan, prepare, promise, prove, refuse, seem, tend, threaten, volunteer, expect, want..."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• She agreed to pay $50.&#10;• Two men failed to return from the expedition.&#10;• The remnants refused to leave.&#10;• She volunteered to help the disabled.&#10;• He learnt to look after himself."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2. Verb + how / what / when / where / which + TO V"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Các động từ thường dùng: ask, decide, discover, find out, forget, know, learn, remember, see, show, think, understand, want to know, wonder..."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• He discovered how to open the safe.&#10;• I found out where to buy fruit cheaply.&#10;• She couldn't think what to say.&#10;• I showed her which button to press."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="3. Verb + Object + TO V"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Các động từ thường dùng: advise, allow, enable, encourage, forbid, force, hear, instruct, invite, order, permit, persuade, request, remind, train, urge, want, tempt..."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• These glasses will enable you to see in the dark.&#10;• She encouraged me to try again.&#10;• They forbade her to leave the house.&#10;• They persuaded us to go with them."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Phân biệt TO V và V-ing"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="1. Stop"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Stop V-ing: dừng hẳn việc đang làm.&#10;Stop to V: dừng lại để làm một việc khác."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• Stop smoking: dừng hút thuốc.&#10;• Stop to smoke: dừng lại để hút thuốc."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2. Remember / Forget / Regret"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="TO V: nhớ / quên / tiếc sẽ phải làm gì (hiện tại – tương lai).&#10;V-ing: nhớ / quên / tiếc đã làm gì (quá khứ)."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• Remember to send this letter.&#10;• Don't forget to buy flowers.&#10;• I still remember paying her $2.&#10;• She will never forget meeting the Queen."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="3. Try"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Try to V: cố gắng làm gì.&#10;Try V-ing: thử làm gì."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• I try to pass the exam.&#10;• You should try unlocking the door with this key."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="4. Like"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Like V-ing: thích làm gì vì thấy thú vị, hay, cuốn hút.&#10;Like to V: làm việc đó vì thấy tốt và cần thiết."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• I like watching TV.&#10;• I like to learn English."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5. Prefer"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Prefer V-ing to V-ing: thích làm gì hơn.&#10;Prefer to V rather than V: thích làm gì hơn."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• I prefer driving to traveling by train.&#10;• I prefer to drive rather than travel by train."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="6. Mean"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Mean to V: có ý định làm gì.&#10;Mean V-ing: có nghĩa là gì."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• He doesn't mean to prevent you from doing that.&#10;• This sign means not going into."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="7. Need"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Need to V: cần làm gì.&#10;Need V-ing: cần được làm gì (= need to be done)."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• I need to go to school today.&#10;• Your hair needs cutting. (= Your hair needs to be cut.)"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="8. Used to"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Used to V: đã từng / thường làm gì trong quá khứ, hiện tại không còn nữa.&#10;Be / Get used to V-ing: quen với việc gì ở hiện tại."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• I used to get up early when I was young.&#10;• I'm used to getting up early."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="9. Advise / Allow / Permit / Recommend"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Các động từ này có hai cấu trúc:&#10;• Verb + Object + to V: khuyên / cho phép / đề nghị ai làm gì.&#10;• Verb + V-ing: khuyên / cho phép / đề nghị làm gì."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• He advised me to apply at once.&#10;• He advised applying at once."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
 
         </LinearLayout>
 
-        <!-- Navigation Buttons -->
-
-
+        <!-- Practice Button -->
         <Button
             android:id="@+id/btnPractice"
             android:layout_width="match_parent"

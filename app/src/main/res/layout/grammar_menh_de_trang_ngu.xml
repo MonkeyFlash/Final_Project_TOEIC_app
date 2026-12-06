@@ -40,7 +40,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="Grammar Lesson"
+                    android:text="Ngữ pháp"
                     android:textColor="#FFFFFF"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -80,8 +80,10 @@
             android:orientation="vertical"
             android:padding="20dp">
 
+            <!-- Definition -->
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="1. Định nghĩa"
                 android:textColor="@color/primary_blue"
@@ -89,14 +91,13 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvDefinition"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Mệnh đề trạng ngữ là loại mệnh đề có chức năng làm trạng ngữ trong câu."
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Mệnh đề trạng ngữ là loại mệnh đề có chức năng làm trạng ngữ trong câu. Trong tiếng Anh có nhiều loại mệnh đề trạng ngữ như: chỉ thời gian, nơi chốn, cách thức, nguyên nhân, mục đích... Mỗi loại thường được bắt đầu bằng những từ cụ thể."
                 android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:lineSpacingExtra="5dp" />
+                android:textSize="15sp" />
 
             <View
                 android:layout_width="match_parent"
@@ -104,10 +105,11 @@
                 android:layout_marginVertical="18dp"
                 android:background="#E5EAF2" />
 
+            <!-- 2. Time clauses -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="2. Các loại mệnh đề trạng ngữ"
+                android:text="2. Mệnh đề trạng ngữ chỉ thời gian"
                 android:textColor="@color/primary_blue"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -115,31 +117,17 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Mệnh đề trạng ngữ chỉ thời gian"
+                android:layout_marginTop="8dp"
+                android:text="Mệnh đề trạng ngữ chỉ thời gian thường bắt đầu bằng các từ sau:"
                 android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textSize="15sp" />
 
+            <!-- Time connectors -->
             <TextView
-                android:id="@+id/tvAffirmative"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_ Mệnh đề trạng ngữ chỉ thời gian thường bắt đầu bằng các từ sau:
-&#10;   + When: khi mà
-&#10;   + While: trong khi
-&#10;   + Before: trước khi
-&#10;   + After: sau khi
-&#10;   + Since: từ khi
-&#10;   + As: khi mà
-&#10;   + Till/ until: cho đến khi
-&#10;   + As soon as: ngay khi mà
-&#10;   + Just as: ngay khi
-&#10;   + Whenever: bất cứ khi nào
-&#10;• Ví dụ: I am reading book while they are playing."
+                android:layout_marginTop="12dp"
+                android:text="Các từ nối thường gặp"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -147,141 +135,55 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Mệnh đề trạng ngữ chỉ nơi chốn."
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_ Mệnh đề trạng ngữ chỉ nơi chốn thường bắt đầu bằng các từ sau:
-&#10;   + Where: nơi mà
-&#10;   + Whereer: bất cứ nơi nào
-&#10;• Ví dụ: You can find where you live."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Mệnh đề trạng ngữ chỉ nguyên nhân."
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_ Mệnh đề trạng ngữ chỉ nguyên nhân thường bắt đầu bằng các từ sau:because, since, as, seeing, that....(đều có nghĩa là bởi vì)
-&#10;• Ví dụ: Because she is ill, she cannot go to school."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Mệnh đề trạng ngữ chỉ cách thức."
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_ Mệnh đề này thường bắt đầu bằng as hay as if, đều có nghĩa là: như là, như.
-&#10;• Ví dụ: They do as people expect.
-&#10;* Lưu ý: Mệnh đề bắt đầu với as if thường là mệnh đè giả định, diễn tả sự việc không có thật.
-&#10;• Ví dụ: It looks as if it’s going to rain."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Mệnh đề trang ngữ chỉ mục đích."
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_ Mệnh đề này thường bắt đầu bằng so that, in order that, đều có nghĩa là để mà.
-&#10;• Ví dụ: The teacher explains the lesson very clearly so that every student can understand."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Mệnh đề trạng ngữ chỉ sự tương phản."
-                android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#EAF3FF"
-                android:padding="12dp"
-                android:text="_ Mệnh đề này thường bắt đầu bằng các từ như:
-&#10;   + although/ though/ even though: Mặc dù
-&#10;   + but/ yet: Nhưng
-&#10;   + while/ whereas: trong khi/ trái lại
-&#10;• Ví dụ: He loves her but he can’t get married to her."
-                android:textColor="@color/primary_blue"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="18dp"
-                android:background="#E5EAF2" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="3. Ví dụ"
-                android:textColor="@color/primary_blue"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvExample"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:background="#F5F8FD"
-                android:padding="14dp"
-                android:text="• She works in an office.&#10;• They don't like coffee.&#10;• Does he speak English?"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="• When: Khi mà\n• While: Trong khi\n• Before: Trước khi\n• After: Sau khi\n• Since: Từ khi\n• As: Khi mà\n• Till / Until: Cho đến khi\n• As soon as: Ngay khi mà\n• Just as: Ngay khi\n• Whenever: Bất cứ khi nào"
                 android:textColor="@color/text_dark"
-                android:textSize="15sp"
-                android:lineSpacingExtra="6dp" />
+                android:textSize="15sp" />
+
+            <!-- Time examples -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Ví dụ trong sách"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="• When he comes, I will make a cake for him.\n(Khi anh ấy đến, tôi sẽ làm bánh cho anh ấy.)\n\n• I am reading book while they are playing.\n(Tôi đang đọc sách trong khi họ đang chơi.)\n\n• She often watches TV before she goes to bed.\n(Cô ấy thường xem TV trước khi đi ngủ.)\n\n• He went out after he had finished the housework.\n(Anh ấy ra ngoài sau khi đã làm xong việc nhà.)\n\n• I haven’t met them since they left.\n(Tôi chưa gặp họ kể từ khi họ rời đi.)\n\n• I saw her as I was in the supermarket.\n(Tôi nhìn thấy cô ấy khi tôi đang ở siêu thị.)\n\n• I’ll wait until/till he comes back.\n(Tôi sẽ đợi cho đến khi anh ấy quay lại.)\n\n• As soon as Mary knew the truth, she called me.\n(Ngay khi Mary biết sự thật, cô ấy đã gọi cho tôi.)\n\n• Just as the girl entered the room, everyone looked at her.\n(Ngay khi cô gái bước vào phòng, mọi người đều nhìn cô ấy.)\n\n• I’ll come whenever you need me.\n(Tôi sẽ đến bất cứ khi nào bạn cần tôi.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Time note -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Lưu ý quan trọng"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• Since thường được dùng trong thì hiện tại hoàn thành.\n\n• Trong mệnh đề có when, as, while, động từ có thể khác thì tùy ngữ cảnh.\n\n• Mệnh đề trạng ngữ chỉ thời gian không dùng thì tương lai. Nếu mệnh đề chính ở thì tương lai thì mệnh đề trạng ngữ thường dùng thì hiện tại."
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp" />
 
             <View
                 android:layout_width="match_parent"
@@ -289,57 +191,237 @@
                 android:layout_marginVertical="18dp"
                 android:background="#E5EAF2" />
 
+            <!-- 3. Place clauses -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="4. Dấu hiệu nhận biết"
+                android:text="3. Mệnh đề trạng ngữ chỉ nơi chốn"
                 android:textColor="@color/primary_blue"
                 android:textSize="19sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvTimeExpressions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="• Always&#10;• Usually&#10;• Often&#10;• Sometimes&#10;• Every day"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Mệnh đề trạng ngữ chỉ nơi chốn có chức năng làm trạng ngữ chỉ nơi chốn trong câu. Mệnh đề này thường bắt đầu bằng:"
                 android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• Where: Nơi mà\n• Wherever: Bất cứ nơi nào"
+                android:textColor="@color/primary_blue"
                 android:textSize="15sp"
-                android:lineSpacingExtra="6dp" />
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n\n• I will go wherever you go.\n(Tôi sẽ đi bất cứ nơi nào bạn đi.)\n\n• You can find where you live.\n(Bạn có thể tìm thấy nơi bạn sống.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- 4. Cause clauses -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="4. Mệnh đề trạng ngữ chỉ nguyên nhân"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Mệnh đề trạng ngữ chỉ nguyên nhân có vai trò nêu nguyên nhân của sự vật, hiện tượng trong câu. Mệnh đề này thường bắt đầu bằng các từ:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• Because: Bởi vì\n• Since: Bởi vì\n• As: Bởi vì\n• Seeing that: Xét thấy rằng / Bởi vì"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n\n• Because she is ill, she cannot go to school.\n(Bởi vì cô ấy bị ốm nên cô ấy không thể đến trường.)\n\n• Since the boy is too young, he can’t understand the story.\n(Bởi vì cậu bé còn quá nhỏ nên cậu ấy không thể hiểu câu chuyện.)\n\n• Seeing that they were late, they missed the first part of the film.\n(Vì họ đến muộn nên họ đã bỏ lỡ phần đầu của bộ phim.)\n\n• As the essay has a lot of mistakes, the teacher gives him a bad point.\n(Vì bài luận có nhiều lỗi nên giáo viên cho cậu ấy điểm thấp.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- 5. Manner clauses -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="5. Mệnh đề trạng ngữ chỉ cách thức"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Mệnh đề trạng ngữ chỉ cách thức có vai trò làm trạng ngữ chỉ cách thức trong câu. Mệnh đề này thường bắt đầu bằng as hoặc as if."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <!-- As -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5.1. As – Như là"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="They do as people expect.\n(Họ làm như mọi người mong đợi.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- As if -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5.2. As if – Như thể là"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• He looked at me as if I were a ghost.\n(Anh ấy nhìn tôi như thể tôi là một con ma.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Lưu ý về as if"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Mệnh đề bắt đầu bằng as if thường là mệnh đề giả định, diễn tả sự việc không có thật."
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n\n• It looks as if it’s going to rain.\n(Trông như thể trời sắp mưa.)\n\n• He said as if he were my father.\n(Anh ấy nói như thể anh ấy là cha tôi.)\n\n• He looks as if he had known what happened.\n(Anh ấy trông như thể đã biết chuyện gì xảy ra.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- 6. Purpose clauses -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="6. Mệnh đề trạng ngữ chỉ mục đích"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Mệnh đề trạng ngữ chỉ mục đích có vai trò làm trạng ngữ chỉ mục đích trong câu. Mệnh đề này thường bắt đầu bằng:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• So that: Để mà\n• In order that: Để mà"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n\n• The teacher explains the lesson very clearly so that every student can understand.\n(Giáo viên giải thích bài học rất rõ ràng để mọi học sinh đều có thể hiểu.)\n\n• Many students write to the president in order that the black can get the equality.\n(Nhiều sinh viên viết thư cho tổng thống để người da đen có thể đạt được sự bình đẳng.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
 
         </LinearLayout>
 
-        <!-- Navigation Buttons -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="20dp"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btnPrevious"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_input"
-                android:backgroundTint="@null"
-                android:text="Bài trước"
-                android:textColor="@color/primary_blue" />
-
-            <Button
-                android:id="@+id/btnNext"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_primary_button"
-                android:backgroundTint="@null"
-                android:text="Bài tiếp"
-                android:textColor="@color/white" />
-
-        </LinearLayout>
-
+        <!-- Practice Button -->
         <Button
             android:id="@+id/btnPractice"
             android:layout_width="match_parent"

@@ -34,7 +34,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="Grammar"
+                android:text="Ngữ pháp"
                 android:textColor="#FFFFFF"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -46,7 +46,7 @@
         </LinearLayout>
 
         <!-- SEARCH -->
-        <EditText
+        <!--<EditText
             android:id="@+id/edtSearchGrammar"
             android:layout_width="match_parent"
             android:layout_height="48dp"
@@ -57,7 +57,7 @@
             android:textColor="#101B42"
             android:textColorHint="#E4DDDD"
             android:textSize="14sp"
-            android:singleLine="true" />
+            android:singleLine="true" />-->
 
     </LinearLayout>
 
