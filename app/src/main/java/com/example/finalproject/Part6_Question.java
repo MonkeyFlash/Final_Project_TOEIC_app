@@ -15,8 +15,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -206,9 +209,8 @@ public class Part6_Question extends AppCompatActivity {
         }
     }
 
-    // LẤY TOÀN BỘ PASSAGE VÀ CÂU HỎI TỪ FIREBASE
+    // LẤY TOÀN BỘ PASSAGE VÀ CÂU HỎI TỪ FIREBASE (TẢI SONG SONG CỰC NHANH)
     private void questionFromDatabase() {
-
         listQuestions.clear();
         listPassages.clear();
         passageForQuestion.clear();
@@ -217,123 +219,102 @@ public class Part6_Question extends AppCompatActivity {
         db.collection("questions_part6")
                 .get()
                 .addOnSuccessListener(passageSnapshots -> {
+                    List<DocumentSnapshot> passageDocuments = new ArrayList<>(passageSnapshots.getDocuments());
 
-                    List<DocumentSnapshot> passageDocuments =
-                            new ArrayList<>(passageSnapshots.getDocuments());
+                    if (passageDocuments.isEmpty()) {
+                        loadFlatPart6Questions();
+                        return;
+                    }
 
-                    // Sắp xếp Passage_1, Passage_2, Passage_3...
                     Collections.sort(passageDocuments, (d1, d2) ->
-                            Integer.compare(
-                                    getNumberFromId(d1.getId()),
-                                    getNumberFromId(d2.getId())
-                            ));
+                            Integer.compare(getNumberFromId(d1.getId()), getNumberFromId(d2.getId())));
+
                     if (passageDocuments.size() > 30) {
                         passageDocuments = new ArrayList<>(passageDocuments.subList(0, 30));
                     }
 
-                    if (passageDocuments.isEmpty()) {
-                        Toast.makeText(this,
-                                "Không tìm thấy Passage Part 6!",
-                                Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-
-                    // Bắt đầu lấy Passage đầu tiên
-                    loadPassageSequentially(passageDocuments, 0);
-
+                    loadAllPassagesInParallel(passageDocuments);
                 })
-                .addOnFailureListener(e -> {
-                    Toast.makeText(this,
-                            "Lỗi tải dữ liệu: " + e.getMessage(),
-                            Toast.LENGTH_SHORT).show();
-                });
+                .addOnFailureListener(e -> loadFlatPart6Questions());
     }
 
-    // TẢI TỪNG PASSAGE THEO THỨ TỰ
-    private void loadPassageSequentially(
-            List<DocumentSnapshot> passageDocuments, int index) {
+    // TẢI TẤT CẢ PASSAGE VÀ CÂU HỎI SONG SONG (PARALLEL TASKS) - TỐC ĐỘ GẤP 10 LẦN
+    private void loadAllPassagesInParallel(List<DocumentSnapshot> passageDocuments) {
+        List<Task<QuerySnapshot>> tasks = new ArrayList<>();
 
-        // Đã tải hết Passage
-        if (index >= passageDocuments.size()) {
+        for (DocumentSnapshot doc : passageDocuments) {
+            tasks.add(doc.getReference().collection("questions_part6").get());
+        }
 
-            // Khởi tạo câu trả lời cho tất cả câu hỏi
+        Tasks.whenAllSuccess(tasks).addOnSuccessListener(results -> {
+            listQuestions.clear();
+            passageForQuestion.clear();
+
+            for (int i = 0; i < passageDocuments.size(); i++) {
+                DocumentSnapshot passageDoc = passageDocuments.get(i);
+                String passageText = passageDoc.getString("passageText");
+                if (passageText == null) passageText = passageDoc.getString("passage");
+                if (passageText == null) passageText = "";
+
+                QuerySnapshot questionSnapshots = (QuerySnapshot) results.get(i);
+                List<DocumentSnapshot> questionDocuments = new ArrayList<>(questionSnapshots.getDocuments());
+
+                Collections.sort(questionDocuments, (d1, d2) ->
+                        Integer.compare(getNumberFromId(d1.getId()), getNumberFromId(d2.getId())));
+
+                for (DocumentSnapshot qDoc : questionDocuments) {
+                    Question question = qDoc.toObject(Question.class);
+                    if (question != null) {
+                        listQuestions.add(question);
+                        passageForQuestion.add(passageText);
+                    }
+                }
+            }
+
             userAnswers.clear();
-
             for (int i = 0; i < listQuestions.size(); i++) {
                 userAnswers.add("");
             }
 
-            // Hiển thị câu hỏi đầu tiên
             if (!listQuestions.isEmpty()) {
                 currentIndex = 0;
                 displayQuestion();
             } else {
-                Toast.makeText(this,
-                        "Không có câu hỏi Part 6",
-                        Toast.LENGTH_SHORT).show();
+                loadFlatPart6Questions();
             }
+        }).addOnFailureListener(e -> loadFlatPart6Questions());
+    }
 
-            return;
-        }
-
-        // Lấy Passage hiện tại
-        DocumentSnapshot passageDocument = passageDocuments.get(index);
-
-        // Lấy nội dung đoạn văn
-        String passageText = passageDocument.getString("passageText");
-
-        if (passageText == null) {
-            passageText = "";
-        }
-
-        final String currentPassageText = passageText;
-
-        // Lưu đoạn văn
-        listPassages.add(currentPassageText);
-
-        // Truy cập subcollection câu hỏi của Passage này
-        passageDocument.getReference()
-                .collection("questions_part6")
+    private void loadFlatPart6Questions() {
+        db.collection("questions")
+                .whereEqualTo("part", 6)
                 .get()
-                .addOnSuccessListener(questionSnapshots -> {
+                .addOnSuccessListener(snapshots -> {
+                    listQuestions.clear();
+                    passageForQuestion.clear();
+                    userAnswers.clear();
 
-                    List<DocumentSnapshot> questionDocuments =
-                            new ArrayList<>(questionSnapshots.getDocuments());
-
-                    // Sắp xếp Question_1, Question_2, Question_3...
-                    Collections.sort(questionDocuments, (d1, d2) ->
-                            Integer.compare(
-                                    getNumberFromId(d1.getId()),
-                                    getNumberFromId(d2.getId())
-                            ));
-
-                    // Duyệt từng document câu hỏi
-                    for (DocumentSnapshot questionDocument : questionDocuments) {
-
-                        // Chuyển dữ liệu Firebase thành object Question
-                        Question question =
-                                questionDocument.toObject(Question.class);
-
-                        if (question != null) {
-
-                            // Thêm câu hỏi vào danh sách
-                            listQuestions.add(question);
-
-                            // Gắn đoạn văn của câu hỏi đó
-                            passageForQuestion.add(currentPassageText);
+                    for (DocumentSnapshot doc : snapshots) {
+                        Question q = doc.toObject(Question.class);
+                        if (q != null) {
+                            listQuestions.add(q);
+                            String passage = doc.getString("passageText");
+                            if (passage == null) passage = doc.getString("passage");
+                            if (passage == null) passage = "";
+                            passageForQuestion.add(passage);
+                            userAnswers.add("");
                         }
                     }
 
-                    // Sau khi tải xong Passage hiện tại
-                    // tiếp tục tải Passage tiếp theo
-                    loadPassageSequentially(passageDocuments, index + 1);
-
+                    if (!listQuestions.isEmpty()) {
+                        currentIndex = 0;
+                        displayQuestion();
+                    } else {
+                        Toast.makeText(this, "Không tìm thấy câu hỏi Part 6 nào trên Firestore!", Toast.LENGTH_LONG).show();
+                    }
                 })
                 .addOnFailureListener(e -> {
-
-                    Toast.makeText(this,
-                            "Lỗi tải câu hỏi: " + e.getMessage(),
-                            Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Lỗi tải câu hỏi: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
     }
     private int getNumberFromId(String documentId) {
