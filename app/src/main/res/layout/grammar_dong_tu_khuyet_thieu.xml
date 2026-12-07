@@ -1,0 +1,1073 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8FD"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header: giữ nguyên bố cục mẫu -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_blue_gradient"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Ngữ pháp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="1dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLessonName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Động từ khuyết thiếu"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Học ngữ pháp từng bước"
+                android:textColor="#E3F0FF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lesson Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="I. Đặc tính chung của động từ khuyết thiếu (Modal verbs)"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Động từ khuyết thiếu (Modal verbs) là nhóm động từ quen thuộc trong tiếng Anh, thường được dùng để diễn đạt khả năng, sự cho phép, sự bắt buộc, lời khuyên..."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="1. Cấu trúc"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="S + Modal Verbs + V (bare-infinitive: động từ nguyên thể không “to”)&#10;&#10;Ví dụ: They can speak French and English."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2. Không biến đổi dạng thức theo các ngôi"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Ví dụ: He can use our phone. (Không dùng: He cans use your phone.)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="3. Tồn tại ở thì hiện tại và quá khứ đơn"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• She can cook meals.&#10;• She could cook meals when she was twelve."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="II. CAN – COULD"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="A. CAN"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="CAN chỉ có hai thì: hiện tại và quá khứ đơn. Những hình thức khác thường dùng động từ tương đương “be able to”. CAN cũng có thể dùng như một trợ động từ để hình thành một số cách nói riêng."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="1. Diễn tả khả năng (ability): có thể làm gì"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• Can you swim?&#10;• She could ride a bicycle when she was five years old."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2. Diễn tả sự cho phép hoặc cấm đoán"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Trong văn nói, CAN có thể thay MAY để diễn tả sự cho phép; CANNOT diễn tả sự cấm đoán."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="3. Diễn tả khả năng một điều có thể xảy ra (possibility)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• Can it be true?&#10;• It surely can't be four o'clock already!"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="4. CANNOT diễn tả điều khó có thể xảy ra (virtual impossibility)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="He can't have missed the way. I explained the route carefully."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5. CAN với động từ tri giác"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Khi dùng với động từ tri giác (verbs of perception), CAN có ý nghĩa tương đương thì tiếp diễn."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Listen! I think I can hear the sound of the sea. (Không dùng: I am hearing.)"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="B. COULD"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="1. Là thì quá khứ đơn của CAN.&#10;2. Dùng trong câu điều kiện.&#10;3. Trong cách nói thân mật, COULD lịch sự hơn CAN.&#10;4. Diễn tả sự ngờ vực hoặc lời phản kháng nhẹ nhàng."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• She could swim when she was five.&#10;• If you tried, you could do that work.&#10;• Could you tell me the right time, please?&#10;• His story could be true, but I hardly think it is."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5. Phân biệt COULD và WAS / WERE ABLE TO"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• Khi diễn tả khả năng hoặc kiến thức, COULD thường được dùng hơn WAS / WERE ABLE TO.&#10;• Khi hàm ý đã thành công thực hiện hành động (succeeded in doing), dùng WAS / WERE ABLE TO thay vì COULD."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="I finished my work early and so was able to go to the pub with my friends."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="III. MAY – MIGHT"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="MAY và dạng quá khứ MIGHT được dùng trong các trường hợp sau:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="1. Diễn tả sự xin phép, cho phép (permission)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="May I take this book? – Yes, you may.&#10;She asked if she might go to the party."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2. Diễn tả khả năng có thể xảy ra hoặc không thể xảy ra"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• It may rain.&#10;• He admitted that the news might be true."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="3. Dùng trong câu cảm thán để diễn tả lời cầu chúc"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="May all your dreams come true!"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="4. Dùng trong mệnh đề theo sau hope và trust"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="I trust (hope) that you may find this plan to your satisfaction."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5. Thay cho mệnh đề trạng ngữ chỉ sự nhượng bộ"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• He may be poor, but he is honest. (Though he is poor...)&#10;• Try as he may, he will not pass the examination."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="6. Dùng trong mệnh đề trạng ngữ chỉ mục đích"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Trong trường hợp này, CAN / COULD cũng thường được dùng thay cho MAY / MIGHT."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="7. MIGHT dùng để diễn tả lời trách mắng có tính hờn dỗi (petulant reproach)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• You might listen when I am talking to you.&#10;• You might try to be a little more helpful."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="IV. MUST"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="1. MUST có nghĩa là “phải”, diễn tả mệnh lệnh hoặc sự bắt buộc."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="You must drive on the left in London."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2. Dùng trong câu suy luận logic"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="You have worked hard all day; you must be tired."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="3. MUST NOT (MUSTN'T) diễn tả lệnh cấm."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="You mustn't walk on the grass."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="4. NEED NOT (NEEDN'T) dùng để diễn tả sự không cần thiết, thay cho phủ định của MUST với nghĩa này."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Must I do it now? – No, you needn't."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5. Phân biệt MUST và HAVE TO"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• HAVE TO dùng thay MUST trong những hình thức mà MUST không có.&#10;• HAVE TO không thể thay MUST trong câu suy luận logic.&#10;• Cả hai đều diễn tả sự bắt buộc, nhưng MUST thể hiện sự cưỡng bách từ người nói, còn HAVE TO thể hiện sự cưỡng bách từ hoàn cảnh bên ngoài."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• Passengers must cross the line by the bridge. (Mệnh lệnh của Cục Đường Sắt)&#10;• Passengers have to cross the line by the bridge. (Vì không còn đường nào khác)"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="V. SHALL – SHOULD"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="A. SHALL"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="1. Dùng trong cấu trúc thì tương lai đơn ở ngôi thứ nhất.&#10;2. Diễn tả lời hứa (promise), sự quả quyết (determination) hoặc mối đe dọa (threat)."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• I shall do what I like.&#10;• If you work hard, you shall have a holiday on Saturday. (Promise)&#10;• He shall suffer for this. (Threat)"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="B. SHOULD"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="1. Dùng để khuyên ai đó nên làm gì, tương đương với OUGHT TO.&#10;2. Có thể dùng thay MUST khi không muốn diễn tả sự bắt buộc quá mạnh."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• You should do what the teacher tells you.&#10;• Members who want tickets for the dance should apply before September 1st."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="VI. WILL – WOULD"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="A. WILL"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="WILL được dùng ở thì tương lai đơn để diễn tả kế hoạch (plan), sự sẵn lòng (willingness), lời hứa (promise) hoặc sự quả quyết (determination). Ngoài ra, WILL còn được dùng trong câu đề nghị."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• All right; I will pay you at the rate you ask. (Willingness)&#10;• I will send her a present. (Promise)&#10;• Will you shut the door?"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="B. WOULD"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="1. Dùng để hình thành thì tương lai trong quá khứ hoặc các thì trong câu điều kiện.&#10;2. Diễn tả một thói quen trong quá khứ, có thể dùng thay cho USED TO."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• He said he would send it to me, but he didn't.&#10;• If she were here, she would help us.&#10;• Every day he would get up at six o'clock and light the fire."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="VII. OUGHT TO – DARE – NEED"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="A. OUGHT TO"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="1. Có nghĩa là “nên”, gần giống SHOULD và trong hầu hết trường hợp có thể thay thế bằng SHOULD.&#10;2. Diễn tả một sự gần đúng, rất có thể đúng (strong probability).&#10;3. Có thể dùng trong tương lai với các từ chỉ thời gian tương lai như tomorrow, next Tuesday...&#10;4. OUGHT NOT TO HAVE + past participle diễn tả sự không tán đồng về một hành động đã làm trong quá khứ."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• They ought to (should) pay the money.&#10;• Our team ought to win the match tomorrow.&#10;• You ought not to have spent all that money on such a thing."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="B. DARE"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="DARE có nghĩa là “dám, cả gan”. DARE có thể là động từ khuyết thiếu hoặc động từ thường. Khi là động từ khuyết thiếu, nó có đầy đủ đặc tính của nhóm động từ này."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• Dare he go and speak to her? (Động từ khuyết thiếu)&#10;• You daren't climb that tree, dare you? (Động từ khuyết thiếu)&#10;• He doesn't dare to answer my letter. (Động từ thường)&#10;• She didn't dare to say a word, did she? (Động từ thường)"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Thành ngữ I dare say có nghĩa là “có thể, có lẽ”, đồng nghĩa với perhaps hoặc it is probable. Thành ngữ này thường không dùng với chủ từ nào khác ngoài ngôi thứ nhất."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="He is not here yet, but I dare say he will come later."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="C. NEED"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="NEED có hai dạng: động từ thường và động từ khuyết thiếu. Khi là động từ khuyết thiếu, NEED chỉ có hình thức ở hiện tại, có nghĩa là “cần phải”, tương tự HAVE TO. NEEDN'T được xem là một dạng phủ định của MUST."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• Need he work so hard?&#10;• You needn't go yet, need you?"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Lưu ý: NEED khuyết thiếu không dùng ở thể xác định thông thường, chỉ dùng trong câu phủ định và nghi vấn. Khi dùng ở thể xác định, nó phải đi với một từ mang nghĩa phủ định."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• You needn't see him, but I must.&#10;• I hardly need say how much I enjoyed the holiday."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="VIII. USED TO"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="1. USED TO là hình thức động từ đặc biệt, có thể được xem như động từ thường hoặc động từ khuyết thiếu khi hình thành thể phủ định và nghi vấn."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• You used to live in London, usedn't you?&#10;• He usedn't to smoke as much as he does now.&#10;• He didn't use to smoke as much as he does now.&#10;• Did you use to climb the old tree in the garden?"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2. Ngày nay, người ta thường dùng DID và DIDN'T để lập thể nghi vấn và phủ định cho USED TO. Có thể dùng NEVER để hình thành câu phủ định. USEDN'T TO rất hiếm gặp."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="You never used to make that mistake."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="3. USED TO diễn tả một hành động liên tục, kéo dài hoặc lặp đi lặp lại trong quá khứ mà hiện tại không còn nữa."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="People used to think that the earth was flat."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="4. Phân biệt thì Quá khứ đơn và USED TO"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Với thì Quá khứ đơn, người nói chỉ biết hành động đã xảy ra. Với USED TO, người nói thể hiện tính chất kéo dài của hành động ấy."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• He was my classmate. (Không rõ trong thời gian bao lâu.)&#10;• He used to be my classmate. (Trong một thời gian khá lâu.)"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="5. Phân biệt USED TO và các cấu trúc liên quan"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="• USED TO + V nguyên thể: hành động liên tục trong quá khứ.&#10;• GET USED TO + V-ing: làm quen với một việc gì.&#10;• BE USED TO + V-ing: quen với một việc gì."
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Ví dụ:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="It took my brother two weeks to get used to working at night. Now he's used to it.&#10;&#10;He used to work six days a week. (Now he doesn't.)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="5dp" />
+
+        </LinearLayout>
+
+        <!-- Practice Button -->
+        <Button
+            android:id="@+id/btnPractice"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null"
+            android:text="Luyện tập ngay"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</ScrollView>

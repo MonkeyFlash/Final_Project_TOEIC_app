@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8FD"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_blue_gradient"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Ngữ pháp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="1dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLessonName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="So sánh"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Học ngữ pháp từng bước"
+                android:textColor="#E3F0FF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lesson Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="So sánh được dùng để diễn đạt sự giống nhau, khác nhau hoặc mức độ hơn kém giữa các sự vật, sự việc và con người. Các dạng chính gồm: so sánh bằng, so sánh hơn kém, so sánh bội số, so sánh kép và so sánh hơn nhất."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- I. Equal comparison -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="I. SO SÁNH BẰNG"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="So sánh bằng chỉ ra hai thực thể có tính chất hoặc mức độ giống nhau. Nếu dùng cấu trúc phủ định, ý nghĩa sẽ chuyển thành không bằng."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="S + V + as + adj/adv + as + noun/pronoun/S + V"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="• Trong câu phủ định, có thể thay as thứ nhất bằng so.\n• Đại từ sau as dùng dạng tân ngữ.\n• Có thể dùng tính từ hoặc trạng từ trong cấu trúc này."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• He is not so tall as his father.\n• Peter is as tall as me.\n• My book is as interesting as yours. (Tính từ)\n• His car runs as fast as a race car. (Trạng từ)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="1.1. So sánh bằng với danh từ"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Khi dùng danh từ để so sánh, có thể chuyển một số tính từ sang danh từ tương đương:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="heavy / light → weight\nwide / narrow → width\ndeep / shallow → depth\nlong / short → length\nbig / small → size"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Subject + verb + the same + (noun) + as + noun/pronoun"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\nMy house is as high as his.\n= My house is the same height as his.\n\nThe same as: giống với\nDifferent from: khác với\n\nVí dụ:\n• My nationality is different from hers.\n• These trees are the same as those.\n• Their teacher is different from ours."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- II. Comparative -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="II. SO SÁNH HƠN, KÉM"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Tính từ và trạng từ trong so sánh hơn kém được chia thành hai nhóm: ngắn và dài."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Tính từ/trạng từ ngắn:\n• Thường có một âm tiết: nice, great, hot, short, poor, warm, clean, hard...\n• Một số từ hai âm tiết tận cùng bằng -er, -le, -ow, -y cũng được xem là ngắn: clever, gentle, narrow, happy.\n\nTính từ/trạng từ dài:\n• Có từ hai âm tiết trở lên, ngoại trừ các trường hợp ngắn nêu trên.\n• Ví dụ: tired, nervous, crowded, anxious, wonderful, exquisite."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2.1. Quy tắc thành lập"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Tính từ/trạng từ ngắn: adj/adv + -er + than\nTính từ/trạng từ dài: more + adj/adv + than\nSo sánh kém với tính từ/trạng từ dài: less + adj/adv + than"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="• Tính từ tận cùng bằng bán nguyên âm y đổi thành ier.\n• Ví dụ: happy → happier; friendly → friendlier.\n• Ngoại lệ được nêu trong tài liệu: strong → stronger."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• John’s grades are higher than his sister’s.\n• Today is hotter than yesterday.\n• This chair is more comfortable than the other.\n• He speaks Spanish more fluently than I do.\n• He visits his family less frequently than she does.\n• This year’s exhibit is less impressive than last year’s."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2.2. Nhấn mạnh so sánh hơn"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="far / much / even / still / a lot + comparative"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="• Với tính từ/trạng từ ngắn: far/much + adj/adv-er.\n• Với tính từ/trạng từ dài: far/much + more/less + adj/adv.\n\nVí dụ:\n• Harry’s watch is far more expensive than mine.\n• That movie was much less interesting than the one on television.\n• A watermelon is even sweeter than a lemon.\n• His car is far better than yours."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2.3. So sánh hơn kém với danh từ"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="S + V + as + many/much/little/few + noun + as + noun/pronoun\n\nS + V + more/fewer/less + noun + than + noun/pronoun"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Lưu ý:\n• Many, few dùng với danh từ đếm được.\n• Much, little dùng với danh từ không đếm được.\n• More dùng được với cả hai loại.\n• Fewer dùng với danh từ đếm được; less dùng với danh từ không đếm được."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• I have more books than she does.\n• February has fewer days than March.\n• He earns as much money as his brother.\n• They have as few classes as us.\n• Their job allows them less freedom than ours.\n• Before pay-day, I have as little money as my brother."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- III. Special comparisons -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="III. CÁC DẠNG SO SÁNH ĐẶC BIỆT"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Một số tính từ và trạng từ có dạng so sánh đặc biệt cần ghi nhớ:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="far → farther/further → the farthest/the furthest\nlittle → less → the least\nmuch/many → more → the most\ngood/well → better → the best\nbad/badly → worse → the worst"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="5dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Phân biệt farther và further:\n• Farther dùng để chỉ khoảng cách.\n• Further dùng cho thông tin và những vấn đề trừu tượng khác; further cũng có nghĩa là more."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• I feel much better today than I did last week.\n• The university is farther than the mall.\n• He has less time now than he had before.\n• He will come to the US for further education next year."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- IV. Multiplicative comparison -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="IV. SO SÁNH BỘI SỐ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Dùng để diễn đạt gấp rưỡi, gấp đôi, gấp ba... Trong cấu trúc này phải dùng so sánh bằng, không dùng so sánh hơn kém."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="S + V + bội số + as + much/many + noun + as + noun/pronoun"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Lưu ý:\n• Much dùng với danh từ không đếm được.\n• Many dùng với danh từ đếm được.\n• Twice that much/many chỉ dùng trong văn nói, không dùng trong văn viết."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• This encyclopedia costs twice as much as the other one.\n• Fred ate three times as many oysters as Barney.\n• Jerome has half as many records now as I had last year.\n\nVăn nói: twice that many\nVăn viết: twice as many as that number"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- V. Double comparative -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="V. SO SÁNH KÉP (CÀNG... CÀNG...)"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="So sánh kép diễn tả hai sự việc thay đổi tương ứng với nhau. Cấu trúc gồm hai vế, mỗi vế đều bắt đầu bằng dạng so sánh hơn."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="The + comparative + S + V, the + comparative + S + V\n\nThe more + S + V, the + comparative + S + V"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• The hotter it is, the more miserable I feel.\n• The higher we flew, the worse Edna felt.\n• The bigger they are, the harder they fall.\n• The sooner you take your medicine, the better you will feel.\n• The more you study, the smarter you will become.\n• The more he slept, the more irritable he became."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- VI. Superlative -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="VI. SO SÁNH HƠN NHẤT"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="So sánh hơn nhất dùng khi so sánh từ ba thực thể trở lên, để chỉ ra một thực thể trội hơn hoặc kém hơn những thực thể còn lại."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Tính từ/trạng từ ngắn:\nthe + adj/adv + -est\n\nTính từ/trạng từ dài:\nthe most + adj/adv\n\nSo sánh kém nhất:\nthe least + adj/adv dài"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Lưu ý:\n• Sau cấu trúc one of the + so sánh hơn nhất, danh từ phải ở dạng số nhiều và động từ chia ở ngôi số ít.\n• Trạng từ không dùng đuôi -er hoặc -est. Khi so sánh hơn dùng more/less; khi so sánh hơn nhất dùng most/least."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• John is the tallest boy in the family.\n• Deana is the shortest of the three sisters.\n• These shoes are the least expensive of all.\n• Of the three shirts, this one is the prettiest.\n• One of the greatest tennis players in the world is Bjorn Borg.\n\nSo sánh trạng từ:\n• carefully → more carefully → the most carefully\n• cautiously → less cautiously → the least cautiously\n\nVí dụ:\n• Sal drove more cautiously than Bob.\n• That child behaves the most carelessly of all."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnPractice"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null"
+            android:text="Luyện tập ngay"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

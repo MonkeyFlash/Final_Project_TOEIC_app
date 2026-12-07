@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8FD"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_blue_gradient"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Ngữ pháp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="1dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLessonName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Hòa hợp chủ ngữ và động từ"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Học ngữ pháp từng bước"
+                android:textColor="#E3F0FF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lesson Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Trong câu tiếng Anh, chủ ngữ và động từ phải phù hợp với nhau về ngôi và số: chủ ngữ số ít đi với động từ số ít, chủ ngữ số nhiều đi với động từ số nhiều. Tuy nhiên, một số trường hợp cần chia động từ theo ý nghĩa hoặc theo danh từ, đại từ đứng ở vị trí chủ ngữ chính."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- I -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="I. CHỦ NGỮ ĐỨNG TÁCH KHỎI ĐỘNG TỪ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Khi chủ ngữ và động từ không đứng liền nhau, cần xác định đúng chủ ngữ chính. Các cụm giới từ nằm giữa chủ ngữ và động từ không ảnh hưởng đến cách chia động từ."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• The boys in the room are playing chess.\n• The study of languages is very interesting.\n• Several theories on this subject have been proposed.\n• The view of these disciplines varies from time to time.\n• The danger of forest fires is not to be taken lightly."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="1.1. Các cụm từ đi kèm chủ ngữ"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Các cụm từ sau không làm thay đổi cách chia động từ theo chủ ngữ chính:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="together with\nalong with\naccompanied by\nas well as"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• Mary, along with her manager and some friends, is going to a party tonight.\n• Mr. Robbins, accompanied by his wife and children, is arriving tonight."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="1.2. Chủ ngữ nối bằng and hoặc or"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• Hai danh từ nối bằng and nhưng cùng chỉ một đối tượng thì động từ chia số ít.\n• Hai danh từ nối bằng and chỉ hai đối tượng khác nhau thì động từ chia số nhiều.\n• Hai danh từ nối bằng or thì động từ chia theo danh từ đứng gần nó nhất."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• Bread and butter is all he asked for.\n• Mary and her manager are going to a party tonight.\n• Mary or her manager is going to answer the press interview."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- II -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="II. CÁC TỪ LUÔN ĐI VỚI DANH TỪ SỐ ÍT"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Các đại từ phiếm chỉ và những từ đi với danh từ số ít dưới đây thường yêu cầu động từ số ít:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="any + singular noun\nno + singular noun\nsome + singular noun\nevery / each + singular noun\n\nanybody, anyone, anything\nnobody, no one, nothing\nsomebody, someone, something\neverybody, everyone, everything\nneither, either"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Lưu ý:\n• Either và neither là số ít khi không đi với or hoặc nor.\n• Either có nghĩa là một trong hai, chỉ dùng cho hai người hoặc hai vật; từ ba trở lên dùng any.\n• Neither có nghĩa là không một ai trong hai; từ ba người hoặc vật trở lên dùng not any."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• Everybody who wants to buy a ticket should be in this line.\n• Something is in my eye.\n• Anybody who has lost his ticket should report to the desk.\n• Neither of his pens is able to be used.\n• If either of you takes a vacation now, we will not be able to finish the work.\n• Nobody works harder than John does."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- III -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="III. CÁCH SỬ DỤNG NONE VÀ NO"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="None và No đều có thể dùng với danh từ số ít hoặc số nhiều. Cách chia động từ phụ thuộc vào danh từ theo sau."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="None of the + danh từ không đếm được + động từ số ít\n\nNone of the + danh từ đếm được số nhiều + động từ số nhiều\n\nNo + danh từ số ít / không đếm được + động từ số ít\n\nNo + danh từ số nhiều + động từ số nhiều"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• None of the counterfeit money has been found.\n• None of the students have finished the exam yet.\n• No example is relevant to this case.\n• No examples are relevant to this case."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- IV -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="IV. EITHER...OR, NEITHER...NOR, NOT ONLY...BUT ALSO"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Với các cấu trúc này, động từ phải chia theo danh từ đứng gần nó nhất. Nếu danh từ đó số ít thì động từ số ít, nếu số nhiều thì động từ số nhiều. Quy tắc tương tự cũng áp dụng khi or hoặc nor xuất hiện một mình."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• Neither John nor his friends are going to the beach today.\n• Either John or his friends are going to the beach today.\n• Not only the boys but also Carmen has seen this movie before."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- V -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="V. V-ING LÀM CHỦ NGỮ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="1. Khi V-ing làm chủ ngữ, động từ theo sau chia ở ngôi thứ 3 số ít."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• Learning English is not easy.\n• Not studying has caused him many problems.\n• Washing with special cream is recommended for scalp infection.\n• Being cordial is one of his greatest assets.\n• Writing many letters makes her happy."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="2. Phân biệt V-ing và danh từ"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Dùng V-ing khi muốn diễn đạt một hành động cụ thể, nhất thời; dùng danh từ khi muốn diễn đạt bản chất của sự vật, sự việc."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• Dieting is very popular today.\n• Diet is for those who suffer from a certain disease."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="3. Động từ nguyên thể làm chủ ngữ"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Động từ nguyên thể cũng có thể làm chủ ngữ và động từ theo sau chia ở ngôi thứ 3 số ít. Tuy nhiên, thường dùng chủ ngữ giả it để mở đầu câu."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="To find the book is necessary for him.\n= It is necessary for him to find the book."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- VI -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="VI. CÁC DANH TỪ TẬP THỂ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Các danh từ tập thể chỉ một nhóm người hoặc tổ chức. Khi nhóm được xem như một đơn vị thống nhất, động từ và đại từ theo sau chia ở ngôi thứ 3 số ít."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="congress, organization, government\nfamily, team, jury\ngroup, army, majority, minority\ncommittee, club, class, crowd, public"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Nếu các thành viên trong nhóm hoạt động riêng rẽ, động từ có thể chia ở ngôi thứ 3 số nhiều."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• The committee has met, and it has rejected the proposal.\n• The family was elated by the news.\n• The crowd was wild with excitement.\n• Congress are discussing about the bill. (Các thành viên hoạt động riêng rẽ)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="6.1. Một số trường hợp đặc biệt"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• Majority:\nThe majority + động từ số ít.\nThe majority of the + danh từ số nhiều + động từ số nhiều.\n\n• The police, the sheep, the fish: động từ số nhiều.\n\n• A couple: động từ số ít.\nThe couple: động từ số nhiều.\n\n• Các cụm chỉ nhóm động vật: flock of birds/sheep, school of fish, herd of cattle, pride of lions, pack of dogs. Động từ chia theo chủ ngữ chính số ít."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• The majority believes that we are in no danger.\n• The majority of the students believe him to be innocent.\n• The sheep are breaking away.\n• A couple is walking on the path.\n• The couple are racing their horses through the meadow.\n• The flock of birds is circling overhead."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="6.2. Danh từ chỉ thời gian, tiền bạc, số đo"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Các danh từ tập thể chỉ thời gian, tiền bạc, số đo... khi được xem như một thể thống nhất thì được coi là danh từ số ít. Động từ và đại từ theo sau chia ở ngôi thứ 3 số ít."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• Twenty-five dollars is too much for the meal.\n• Fifty minutes isn’t enough time to finish this test.\n• Two miles is too much to run in one day."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- VII -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="VII. A NUMBER OF VÀ THE NUMBER OF"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Hai cấu trúc này đều đi với danh từ số nhiều nhưng cách chia động từ khác nhau."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="A number of + plural noun + plural verb\n\nThe number of + plural noun + singular verb"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="A number of = một số\n• A number of students are going to the class picnic.\n• A number of applicants have already been interviewed.\n\nThe number of = số lượng\n• The number of days in a week is seven.\n• The number of residents who have been questioned on this matter is quite small."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- VIII -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="VIII. CÁC DANH TỪ LUÔN Ở SỐ NHIỀU"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Một số danh từ luôn có hình thái số nhiều vì chúng bao gồm hai phần. Đại từ và động từ đi cùng với chúng cũng phải ở số nhiều."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="scissors, jeans, eyeglasses\nshorts, tongs, pliers\npants, trousers, tweezers"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Nếu muốn diễn đạt một đơn vị, sử dụng a pair of. Khi đó động từ chia theo pair."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• The pants are in the drawer.\n• A pair of pants is in the drawer.\n• These scissors are dull."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <!-- IX -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="IX. CÁCH DÙNG THERE IS VÀ THERE ARE"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="There is và there are dùng để chỉ sự tồn tại của người hoặc vật tại một nơi nào đó. Chủ ngữ thật của câu là danh từ đứng sau động từ. Nếu danh từ số ít thì dùng is; nếu danh từ số nhiều thì dùng are. Các biến đổi về thời và thể được thể hiện ở động từ, còn there giữ nguyên."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• There is a storm approaching.\n• There was an accident last night.\n• There was water on the floor.\n• There have been a number of telephone calls today.\n• There were too many people at the party."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="9.1. Một số cấu trúc với there"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• There is certain / sure / likely / bound to be: chắc chắn hoặc có khả năng sẽ có.\n• Trong tiếng Anh quy chuẩn hoặc văn chương, một số động từ khác ngoài to be cũng có thể dùng với there."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Động từ trạng thái:\nstand, lie, remain, exist, live\n\nĐộng từ chỉ sự đến:\nenter, go, come, follow, develop"
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• There is sure to be trouble when she gets his letter.\n• In a small town in Germany there once lived a poor shoemaker.\n• There remains nothing more to be done.\n• Suddenly there entered a strange figure dressed all in black.\n• There followed an uncomfortable silence.\n\nThere + đại từ chủ ngữ + go / come / be:\n• There he comes.\n• There you are."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnPractice"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null"
+            android:text="Luyện tập ngay"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

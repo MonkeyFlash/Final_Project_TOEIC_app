@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8FD"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_blue_gradient"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Ngữ pháp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="1dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLessonName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Câu bị động"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Học ngữ pháp từng bước"
+                android:textColor="#E3F0FF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lesson Content Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- 1. Định nghĩa -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Định nghĩa:"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Bị / Thụ động cách là cách đặt câu trong đó chủ ngữ đứng vai bị động."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="- Chinese is learnt at school.\n- A book was bought."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Chú ý: Điều kiện để có thể chuyển câu chủ động sang bị động:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• Thứ 1: Câu chủ động phải xác lập có được tân ngữ (object).\n• Thứ 2: Câu chủ động phải có Ngoại động từ (transitive verbs)."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- 2. Qui tắc Câu bị động -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. Qui tắc Câu bị động:"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• Động từ của câu bị động: To be + Past Participle (PII).\n• Tân ngữ của câu chủ động thành chủ ngữ của câu bị động.\n• Chủ ngữ của câu chủ động thành tân ngữ của giới từ 'BY'."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#EAF3FF"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="Chủ động: Subject + Verb + Object\nBị động: Subject + To Be + Past Participle (động từ dạng phân từ quá khứ) + BY + Object"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Ví dụ:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="- The farmer drinks tea everyday. (Active - chủ động)\n= Tea is drunk by the farmer everyday. (Passive - bị động)"
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• Khi một ngoại động từ ở chủ động có hai tân ngữ, một trực tiếp và một gián tiếp (nhóm tặng biếu), có thể chuyển thành hai câu bị động."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="- I gave him an apple.\n= An apple was given to him.\n= He was given an apple."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- 3. Bị động theo các thì & động từ khuyết thiếu -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Công thức bị động theo thì &amp; modal verbs"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Các thì đơn &amp; tiếp diễn biến đổi 'be' theo từng thì:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• Hiện tại đơn: S + am/is/are + PII.\n• Quá khứ đơn: S + was/were + PII.\n• Tương lai đơn: S + will be + PII.\n• Hiện tại tiếp diễn: S + am/is/are + being + PII.\n• Quá khứ tiếp diễn: S + was/were + being + PII."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="• Emails are sent daily.\n• The contract was signed yesterday.\n• The office will be renovated next month.\n• The system is being updated now.\n• The road was being repaired at 8 a.m."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Các thì hoàn thành &amp; động từ khuyết thiếu dùng 'been' hoặc 'be':"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• Hiện tại hoàn thành: S + have/has + been + PII.\n• Quá khứ hoàn thành: S + had + been + PII.\n• Tương lai hoàn thành: S + will have + been + PII.\n• Động từ khuyết thiếu (can, may, must, should...): S + modal + be + PII."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="• The file has been backed up.\n• All tickets had been sold before 9 a.m.\n• The project will have been finished by Friday.\n• Safety gear must be worn in the lab."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- 4. Các trường hợp đặc biệt & mẹo TOEIC -->
+
+            <!-- 4. Một số trường hợp đặc biệt khác -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4. Một số trường hợp đặc biệt khác:"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <!-- Nhóm 1 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="A. Một số động từ đặc biệt:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Một số động từ đặc biệt thường gặp: remember, want, try, like, hate… Khi chuyển sang dạng bị động, cấu trúc phía sau động từ được thay đổi tương ứng."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="6dp"
+                android:padding="12dp"
+                android:text="• Active: I remember them taking me to the zoo.\n• Passive: I remember being taken to the zoo.\n\n• Active: She wants her sister to take some photographs.\n• Passive: She wants some photographs to be taken by her sister.\n\n• Active: She likes her boyfriend telling the truth.\n• Passive: She likes being told the truth by her boyfriend."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <!-- Nhóm 2 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="B. Một số trường hợp đặc biệt với động từ nguyên mẫu có TO:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Các động từ đặc biệt: suppose, believe, make. Khi chuyển sang câu bị động, cần chú ý cấu trúc động từ nguyên mẫu có TO."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="Cấu trúc cần chú ý:\nS + be + supposed + to V"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="6dp"
+                android:padding="12dp"
+                android:text="• Passive: You are supposed to learn English now.\n= It is your duty to learn English now.\n= You should learn English now.\n\n• Active: His father makes him learn hard.\n• Passive: He is made to learn hard.\n\n• Active: You should be working now.\n• Passive: You are supposed to be working now.\n\n• Active: People believed that he was waiting for his friend.\n• Passive: He was believed to have been waiting for his friend."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+
+        </LinearLayout>
+
+        <!-- Practice Button -->
+        <Button
+            android:id="@+id/btnPractice"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null"
+            android:text="Luyện tập ngay"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</ScrollView>

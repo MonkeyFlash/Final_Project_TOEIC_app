@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8FD"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_blue_gradient"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Ngữ pháp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="1dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLessonName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Quá khứ phân từ - Hiện tại phân từ"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Học ngữ pháp từng bước"
+                android:textColor="#E3F0FF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lesson Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Definition -->
+            <TextView
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1. Khái niệm"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Hiện tại phân từ và quá khứ phân từ là hai dạng đặc biệt của động từ trong tiếng Anh. Trong bài thi TOEIC, hai dạng này thường khiến thí sinh nhầm lẫn. Nắm rõ cách thành lập và cách sử dụng sẽ giúp tránh những bẫy thường gặp."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <!-- Present participle definition -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="1.1. Hiện tại phân từ (Present Participle)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Hiện tại phân từ được thành lập bằng cách thêm đuôi -ing vào sau động từ."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <!-- Past participle definition -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="1.2. Quá khứ phân từ (Past Participle)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Quá khứ phân từ còn gọi là phân từ hai của động từ:\n• Động từ có quy tắc: dạng V-ed.\n• Động từ bất quy tắc: dạng ở cột thứ 3 trong bảng động từ bất quy tắc (V3)."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- Usage -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2. Cách dùng"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <!-- Present participle usage -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2.1. Cách dùng của hiện tại phân từ (V-ing)"
+                android:textColor="@color/primary_blue"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <!-- Continuous tenses -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="a. Dùng trong các thì tiếp diễn"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Diễn tả hành động đang xảy ra tại một thời điểm nhất định. Hiện tại phân từ được dùng trong các thì hiện tại tiếp diễn, quá khứ tiếp diễn, tương lai tiếp diễn, hiện tại hoàn thành tiếp diễn, quá khứ hoàn thành tiếp diễn và tương lai hoàn thành tiếp diễn."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n• They are playing football at the moment.\n(Họ đang chơi bóng đá vào lúc này.)\n\n• She has been working in this company for 5 years.\n(Cô ấy đã làm việc ở công ty này được 5 năm.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Subject -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="b. Dùng làm chủ ngữ trong câu"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Hiện tại phân từ có thể làm chủ ngữ trong câu, với vai trò giống như một danh từ."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n• Listening to music is his hobby.\n(Nghe nhạc là sở thích của anh ấy.)\n\n• Going out now may be very dangerous.\n(Ra ngoài lúc này có thể rất nguy hiểm.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Object of verb -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="c. Dùng làm tân ngữ của động từ"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n• I hate being asked a lot of questions about my private life.\n(Tôi ghét bị hỏi quá nhiều câu hỏi về cuộc sống riêng tư.)\n\n• She remembers meeting him somewhere.\n(Cô ấy nhớ đã gặp anh ấy ở đâu đó.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Object of preposition -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="d. Dùng làm tân ngữ của giới từ"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n• Mary is interested in reading books.\n(Mary thích đọc sách.)\n\n• They are keen on living here.\n(Họ thích sống ở đây.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Subject complement -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="e. Dùng như bổ ngữ của chủ ngữ"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• My hobby is playing computer games.\n(Sở thích của tôi là chơi trò chơi điện tử.)\n\n• The main task in this program is teaching English for Children.\n(Nhiệm vụ chính trong chương trình này là dạy tiếng Anh cho trẻ em.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Adjective -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="f. Dùng như tính từ trong câu"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• The smiling girl is my sister.\n(Cô gái đang mỉm cười là em gái tôi.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Reduced relative clause -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="g. Dùng trong mệnh đề quan hệ rút gọn"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n\n• She is the worker having the best quality.\n(Cô ấy là công nhân có chất lượng tốt nhất.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- Past participle usage -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2.2. Cách dùng của quá khứ phân từ (V-ed/V3)"
+                android:textColor="@color/primary_blue"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <!-- Perfect tenses -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="a. Dùng trong các thì hoàn thành"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Quá khứ phân từ được dùng trong các thì hiện tại hoàn thành, quá khứ hoàn thành và tương lai hoàn thành."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ví dụ:\n• He has learned English for 5 years.\n(Anh ấy đã học tiếng Anh được 5 năm.)\n\n• When I came, he had left.\n(Khi tôi đến, anh ấy đã rời đi.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Adjective -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="b. Dùng như tính từ trong câu"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• She lived in an isolated village.\n(Cô ấy sống trong một ngôi làng biệt lập.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Passive voice -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="c. Dùng trong câu bị động"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• The boy is taught how to play the piano.\n(Cậu bé được dạy cách chơi đàn piano.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Reduced relative clause -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="d. Dùng trong mệnh đề quan hệ rút gọn"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Ví dụ:\n• I have read the novel written by O’Henry.\n(Tôi đã đọc cuốn tiểu thuyết được viết bởi O’Henry.)"
+                android:textColor="@color/text_gray"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!-- Practice Button -->
+        <Button
+            android:id="@+id/btnPractice"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null"
+            android:text="Luyện tập ngay"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</ScrollView>
