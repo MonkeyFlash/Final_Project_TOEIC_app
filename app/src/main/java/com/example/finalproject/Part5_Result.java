@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.content.SharedPreferences;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -33,6 +34,24 @@ public class Part5_Result extends AppCompatActivity {
         initViews();
         displayResultData();
         setupEvents();
+
+    }
+    private void saveReadingProgress(int correct, int total) {
+        SharedPreferences pref = getSharedPreferences("ReadingStats", MODE_PRIVATE);
+
+        // Lấy số liệu cũ
+        int oldTotal = pref.getInt("total_questions", 0);
+        int oldCorrect = pref.getInt("total_correct", 0);
+
+        // Cộng dồn kết quả lượt làm vừa rồi
+        int newTotal = oldTotal + total;
+        int newCorrect = oldCorrect + correct;
+
+        // Lưu lại số liệu mới
+        SharedPreferences.Editor editor = pref.edit();
+        editor.putInt("total_questions", newTotal);
+        editor.putInt("total_correct", newCorrect);
+        editor.apply();
     }
 
     private void initViews() {
@@ -63,6 +82,7 @@ public class Part5_Result extends AppCompatActivity {
         int total = bundle.getInt("totalCount");
 
         int percentage = total > 0 ? (correct * 100 / total) : 0;
+        saveReadingProgress(correct, total);
 
         tvScore.setText(correct + "/" + total);
         tvPercentage.setText(percentage + "%");
