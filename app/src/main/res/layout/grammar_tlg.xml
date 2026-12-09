@@ -168,7 +168,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="Am/Is/Are + S + going to + V-inf?"
+                android:text="Am/Is/Are + S + going to + V-inf?\n• Yes, S + am/is/are. / No, S + am not / isn't / aren't."
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />

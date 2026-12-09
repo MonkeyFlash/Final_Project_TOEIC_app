@@ -168,7 +168,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="Was/Were + S + V-ing?"
+                android:text="Was/Were + S + V-ing?\n• Yes, S + was/were. / No, S + was/were + not"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />

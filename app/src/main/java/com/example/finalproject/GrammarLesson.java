@@ -25,7 +25,7 @@ public class GrammarLesson extends AppCompatActivity {
         }
 
         // Khớp với id mới trên grammar_list_tenses.xml
-        ganSuKienTenBai(R.id.tensePresentSimple, R.layout.grammar_activity_lesson, "present_simple"); // Thì hiện tại đơn
+        ganSuKienTenBai(R.id.tensePresentSimple, R.layout.grammar_htd, "present_simple");
         ganSuKienTenBai(R.id.tensePresentContinuous, R.layout.grammar_httd, "present_continuous");
         ganSuKienTenBai(R.id.tensePresentPerfect, R.layout.grammar_htht, "present_perfect");
         ganSuKienTenBai(R.id.tensePresentPerfectContinuous, R.layout.grammar_htht_td, "present_perfect_continuous");

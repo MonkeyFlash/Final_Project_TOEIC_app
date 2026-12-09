@@ -168,7 +168,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="Will/Shall + S + V-inf?"
+                android:text="Will/Shall + S + V-inf?\n• Yes, S + will/shall. / No, S + won't/shan't"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />

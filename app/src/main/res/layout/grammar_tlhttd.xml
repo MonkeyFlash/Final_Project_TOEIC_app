@@ -168,7 +168,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="Will + S + have + been + V-ing?"
+                android:text="Will + S + have + been + V-ing?\n• Yes, S + will. / No, S + won't(will not)."
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
