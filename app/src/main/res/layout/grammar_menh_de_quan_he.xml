@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8FD"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_blue_gradient"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Ngữ pháp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="1dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLessonName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Mệnh đề quan hệ"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Học ngữ pháp từng bước"
+                android:textColor="#E3F0FF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lesson Content Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- I. Definition -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="I. Định nghĩa mệnh đề quan hệ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Mệnh đề quan hệ (Relative Clause), còn gọi là mệnh đề tính ngữ, dùng để giải thích rõ hơn về danh từ đứng trước nó, giúp xác định người hoặc vật mà ta muốn nhắc đến."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="The woman who is wearing the T-shirt is my girlfriend.&#10;&#10;→ Người phụ nữ đang mặc chiếc áo phông là bạn gái tôi.&#10;&#10;Phần “who is wearing the T-shirt” bổ nghĩa và giúp xác định danh từ “the woman”."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- II. Relative pronouns -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="II. Đại từ quan hệ và trạng từ quan hệ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="A. Đại từ quan hệ (Relative Pronouns)"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Đại từ quan hệ thay thế cho danh từ đứng trước và có chức năng riêng trong mệnh đề quan hệ."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <!-- who -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#EAF3FF"
+                android:padding="10dp"
+                android:text="WHO – Chỉ người"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:lineSpacingExtra="4dp"
+                android:text="Có thể làm chủ ngữ hoặc tân ngữ trong mệnh đề quan hệ."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="#F5F8FD"
+                android:padding="10dp"
+                android:text="The woman who lives next door is a doctor.&#10;Người phụ nữ sống cạnh nhà là bác sĩ."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <!-- which -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#EAF3FF"
+                android:padding="10dp"
+                android:text="WHICH – Chỉ vật, động vật"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:lineSpacingExtra="4dp"
+                android:text="• Làm chủ ngữ hoặc tân ngữ, đại diện cho đồ vật và động vật.&#10;• Có thể bổ sung thông tin cho cả mệnh đề đứng trước."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="4dp"
+                android:padding="10dp"
+                android:text="• The cat which is lying on the roof is mine.&#10;• He couldn’t read, which surprised me."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <!-- whose -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#EAF3FF"
+                android:padding="10dp"
+                android:text="WHOSE / OF WHICH – Chỉ sở hữu"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:lineSpacingExtra="4dp"
+                android:text="• Whose: chỉ sở hữu cho người và vật.&#10;• Of which: chỉ sở hữu cho vật."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="#F5F8FD"
+                android:padding="10dp"
+                android:text="Do you know the boy whose mother is a nurse?&#10;Bạn có biết cậu bé có mẹ là y tá không?"
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <!-- whom -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#EAF3FF"
+                android:padding="10dp"
+                android:text="WHOM – Chỉ người"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Đại diện cho tân ngữ chỉ người."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="#F5F8FD"
+                android:padding="10dp"
+                android:text="I was invited by the professor whom I met at the conference.&#10;Tôi được giáo sư mà tôi gặp tại hội nghị mời."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <!-- that -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#EAF3FF"
+                android:padding="10dp"
+                android:text="THAT – Chỉ người hoặc vật"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:lineSpacingExtra="4dp"
+                android:text="Đại diện cho chủ ngữ chỉ người, vật hoặc cả người lẫn vật; đặc biệt thường dùng trong mệnh đề quan hệ xác định. Có thể thay cho who hoặc which trong trường hợp phù hợp."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="#F5F8FD"
+                android:padding="10dp"
+                android:text="I don’t like the table that stands in the kitchen.&#10;Tôi không thích chiếc bàn đặt trong bếp."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- Relative adverbs -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="B. Trạng từ quan hệ (Relative Adverbs)"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Trạng từ quan hệ có thể thay thế cho đại từ quan hệ kết hợp với giới từ, giúp câu văn dễ hiểu hơn."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="WHEN = in / at / on which&#10;WHERE = in / at / on which&#10;WHY = for which"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- when -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="WHEN – Chỉ thời gian"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="#F5F8FD"
+                android:padding="10dp"
+                android:text="The day when we met him.&#10;Ngày mà chúng tôi gặp anh ấy."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <!-- where -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="WHERE – Chỉ nơi chốn"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="#F5F8FD"
+                android:padding="10dp"
+                android:text="The place where we met him.&#10;Nơi mà chúng tôi gặp anh ấy."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <!-- why -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="WHY – Chỉ lý do"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="#F5F8FD"
+                android:padding="10dp"
+                android:text="The reason why we met him.&#10;Lý do mà chúng tôi gặp anh ấy."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Ví dụ chuyển đổi:"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="5dp"
+                android:padding="10dp"
+                android:text="This is the shop in which I bought my bike.&#10;→ This is the shop where I bought my bike.&#10;&#10;Đây là cửa hàng nơi tôi mua xe đạp."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- III. Classification -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="III. Phân loại mệnh đề quan hệ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <!-- Defining clause -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="1. Mệnh đề quan hệ xác định"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Là thành phần cơ bản của câu, dùng để xác định rõ danh từ đứng trước. Không thể bỏ mệnh đề này vì nếu bỏ đi, ý nghĩa câu sẽ không đầy đủ."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="The book which is on the table is interesting.&#10;→ Quyển sách ở trên bàn rất thú vị.&#10;&#10;Phần “which is on the table” giúp xác định quyển sách nào."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <!-- Non-defining clause -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="2. Mệnh đề quan hệ không xác định"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Là mệnh đề bổ sung thêm thông tin cho danh từ đứng trước. Đây không phải thành phần cơ bản nên có thể bỏ đi mà câu vẫn đầy đủ ý chính."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:lineSpacingExtra="5dp"
+                android:padding="12dp"
+                android:text="Nam’s book, which is on the table, is interesting.&#10;→ Quyển sách của Nam, quyển sách đang ở trên bàn, rất thú vị.&#10;&#10;Phần “which is on the table” chỉ bổ sung thông tin về quyển sách."
+                android:textColor="#4A5568"
+                android:textSize="14sp" />
+
+            <!-- Signs -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="3. Dấu hiệu nhận biết mệnh đề quan hệ không xác định"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="6dp"
+                android:text="• Dùng sau tên riêng.&#10;• Dùng sau các danh từ có this, that, these, those đứng trước.&#10;• Dùng sau tính từ sở hữu."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Ghi nhớ: Mệnh đề quan hệ không xác định thường được ngăn cách với mệnh đề chính bằng dấu phẩy."
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Practice Button -->
+        <Button
+            android:id="@+id/btnPractice"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null"
+            android:text="Luyện tập ngay"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</ScrollView>

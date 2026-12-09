@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8FD"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_blue_gradient"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Ngữ pháp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="1dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLessonName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Liên từ"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Học ngữ pháp từng bước"
+                android:textColor="#E3F0FF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lesson Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Definition -->
+            <TextView
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1. Khái niệm liên từ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Trong tiếng Anh, liên từ là các từ nối có nhiệm vụ chính là liên kết hai phần khác biệt của một câu. Có 3 loại liên từ thường xuất hiện trong bài thi TOEIC: liên từ kết hợp, liên từ tương hỗ và liên từ phụ thuộc."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- Coordinating conjunctions -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2. Liên từ kết hợp"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Coordinating Conjunctions"
+                android:textColor="#64748B"
+                android:textSize="13sp"
+                android:textStyle="italic" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Dùng để nối những từ loại, cụm từ hoặc nhóm từ cùng một loại, hoặc những mệnh đề ngang hàng nhau về mặt ngữ pháp."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Các liên từ kết hợp"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="for  -  and  -  nor  -  but  -  or  -  yet  -  so"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Ví dụ"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• She is a good girl, so he loves her so much.\n(Cô ấy là một cô gái tốt, vì vậy anh ấy rất yêu cô ấy.)\n\n• Use your credit cards frequently and you’ll soon find yourself deep in debt.\n(Hãy sử dụng thẻ tín dụng thường xuyên và bạn sẽ sớm rơi vào cảnh nợ nần.)\n\n• He is intelligent but very lazy.\n(Anh ấy thông minh nhưng rất lười.)\n\n• She says she does not love me, yet I still love her.\n(Cô ấy nói không yêu tôi, vậy mà tôi vẫn yêu cô ấy.)\n\n• We have to work hard, or we will fail the exam.\n(Chúng ta phải làm việc chăm chỉ, nếu không sẽ trượt kỳ thi.)\n\n• He will surely succeed, for he works hard.\n(Anh ấy chắc chắn sẽ thành công, vì anh ấy làm việc chăm chỉ.)\n\n• That is not what I meant to say, nor should you interpret my statement as an admission of guilt."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Lưu ý về dấu phẩy"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Khi dùng liên từ kết hợp để nối hai mệnh đề, cần thêm dấu phẩy sau mệnh đề thứ nhất và trước liên từ."
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Tom wants to play for UConn, but he has had trouble meeting the academic requirements."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- Correlative conjunctions -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="3. Liên từ tương hỗ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Correlative Conjunctions"
+                android:textColor="#64748B"
+                android:textSize="13sp"
+                android:textStyle="italic" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Một vài liên từ kết hợp với các từ khác để tạo thành các cặp tương liên từ. Chúng thường được sử dụng theo cặp để liên kết các cụm từ hoặc mệnh đề có chức năng tương đương nhau về mặt ngữ pháp."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Các cặp liên từ thường gặp"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:lineSpacingExtra="6dp"
+                android:text="• Both ... and ...: Vừa ... vừa ...\n\n• Not only ... but also ...: Không chỉ ... mà còn ...\n\n• Not ... but ...: Không ... mà ...\n\n• Either ... or ...: Hoặc ... hoặc ...\n\n• Neither ... nor ...: Không ... cũng không ...\n\n• Whether ... or ...: Liệu ... hay ...\n\n• As ... as ...: ... như ...\n\n• No sooner ... than ...: Vừa mới ... thì ..."
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Ví dụ"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• They learn both English and French.\n(Họ học cả tiếng Anh và tiếng Pháp.)\n\n• He drinks neither wine nor beer.\n(Anh ấy không uống rượu vang cũng không uống bia.)\n\n• I like playing not only tennis but also football.\n(Tôi thích chơi không chỉ quần vợt mà còn cả bóng đá.)\n\n• I don’t have either books or notebooks.\n(Tôi không có sách cũng không có vở.)\n\n• I can’t make up my mind whether to buy some new summer clothes now or wait until the prices go down.\n(Tôi không thể quyết định nên mua quần áo mùa hè mới ngay bây giờ hay đợi đến khi giá giảm.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- Subordinating conjunctions -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="4. Liên từ phụ thuộc"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Subordinating Conjunctions"
+                android:textColor="#64748B"
+                android:textSize="13sp"
+                android:textStyle="italic" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Liên từ phụ thuộc nối các nhóm từ, cụm từ hoặc mệnh đề có chức năng khác nhau, cụ thể là mệnh đề phụ với mệnh đề chính trong câu."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <!-- As -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="As – Bởi vì / Khi"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• As he is my friend, I will help him.\n(Vì anh ấy là bạn tôi nên tôi sẽ giúp anh ấy.)\n\n• We watched as the plane took off.\n(Chúng tôi quan sát khi máy bay cất cánh.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- After, before -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="After / Before – Sau khi / Trước khi"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• After the train left, we went home.\n(Sau khi tàu rời đi, chúng tôi về nhà.)\n\n• I arrived before the stores were open.\n(Tôi đến trước khi các cửa hàng mở cửa.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Although -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Although / Though / Even though – Mặc dù"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Although it was after midnight, we did not feel tired.\n(Mặc dù đã quá nửa đêm, chúng tôi vẫn không cảm thấy mệt.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Because and For -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Because / For – Bởi vì"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• We had to wait, because we arrived early.\n(Chúng tôi phải chờ vì đã đến sớm.)\n\n• He is happy, for he enjoys his work.\n(Anh ấy hạnh phúc vì anh ấy yêu thích công việc của mình.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- If, lest, providing -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="If / Lest / Providing – Nếu / Sợ rằng / Với điều kiện"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• If she is here, we will see her.\n(Nếu cô ấy ở đây, chúng ta sẽ gặp cô ấy.)\n\n• I watched closely, lest he make a mistake.\n(Tôi quan sát kỹ, sợ rằng anh ấy mắc lỗi.)\n\n• All will be well, providing you are careful.\n(Mọi việc sẽ ổn nếu bạn cẩn thận.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Lưu ý: Trong mệnh đề bắt đầu bằng lest, sử dụng động từ nguyên thể."
+                android:textColor="@color/primary_blue"
+                android:textSize="14sp" />
+
+            <!-- Since, so that -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Since / So that / In order that"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Since có hai nghĩa:\n• Từ khi\n• Bởi vì\n\nVí dụ:\n• I have been here since the sun rose.\n(Tôi đã ở đây kể từ khi mặt trời mọc.)\n\n• Since you are here, you can help me.\n(Vì bạn đang ở đây nên bạn có thể giúp tôi.)\n\nSo that / In order that: Để mà\n\n• I am saving money so that I can buy a bicycle.\n(Tôi đang tiết kiệm tiền để có thể mua một chiếc xe đạp.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Supposing, than, unless, until -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Supposing / Than / Unless / Until"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• Supposing (= if): Giả như\nSupposing that happens, what will you do?\n(Giả sử điều đó xảy ra, bạn sẽ làm gì?)\n\n• Than: So với\nHe is taller than you are.\n(Anh ấy cao hơn bạn.)\n\n• Unless: Trừ khi\nUnless he helps us, we cannot succeed.\n(Trừ khi anh ấy giúp chúng tôi, chúng tôi không thể thành công.)\n\n• Until / Till: Cho đến khi\nI will wait until I hear from you.\n(Tôi sẽ đợi cho đến khi nhận được tin từ bạn.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- Whereas, whether, while -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Whereas / Whether / While"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Whereas:\n• Bởi vì\n• Trong khi đó / Ngược lại\n\nVí dụ:\nWhereas this is a public building, it is open to everyone.\n(Vì đây là tòa nhà công cộng nên mọi người đều có thể vào.)\n\nHe is short, whereas you are tall.\n(Anh ấy thấp, trong khi bạn cao.)\n\nWhether: Liệu rằng\nI do not know whether she was invited.\n(Tôi không biết liệu cô ấy có được mời hay không.)\n\nWhile:\n• Khi\n• Trong khi đó / Ngược lại\n• Mặc dù\n\nVí dụ:\nWhile it was snowing, we played cards.\n(Trong khi trời đang có tuyết, chúng tôi chơi bài.)\n\nHe is rich, while his friend is poor.\n(Anh ấy giàu, trong khi bạn anh ấy nghèo.)\n\nWhile I am not an expert, I will do my best.\n(Mặc dù tôi không phải chuyên gia, tôi sẽ cố gắng hết sức.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- As if, as long as, as soon as -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="As if / As though / As long as / As soon as"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• As if / As though: Như thể, theo cách tương tự\nShe talks as if she knows everything.\n(Cô ấy nói như thể cô ấy biết mọi thứ.)\n\nIt looks as though there will be a storm.\n(Có vẻ như sẽ có một cơn bão.)\n\n• As long as: Miễn là\nAs long as we cooperate, we can finish the work easily.\n(Miễn là chúng ta hợp tác, chúng ta có thể hoàn thành công việc dễ dàng.)\n\n• As soon as: Ngay khi\nWrite to me as soon as you can.\n(Hãy viết thư cho tôi ngay khi bạn có thể.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <!-- In case, or else, so as to -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="In case / Or else / So as to"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• In case: Trong trường hợp\nTake a sweater in case it gets cold.\n(Hãy mang theo áo len phòng trường hợp trời trở lạnh.)\n\n• Or else = Otherwise: Nếu không thì\nPlease be careful, or else you may have an accident.\n(Hãy cẩn thận, nếu không bạn có thể gặp tai nạn.)\n\n• So as to = In order to: Để\nI hurried so as to be on time.\n(Tôi đã vội vã để đến đúng giờ.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="18dp"
+                android:background="#E5EAF2" />
+
+            <!-- Conjunctive adverbs -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="5. Trạng từ liên kết"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="5dp"
+                android:text="Ngoài liên từ, chúng ta có thể sử dụng các trạng từ liên kết như:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• Therefore\n• Otherwise\n• Nevertheless\n• Thus\n• Hence\n• Furthermore\n• Consequently"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Ví dụ"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• We wanted to arrive on time; however, we were delayed by traffic.\n(Chúng tôi muốn đến đúng giờ; tuy nhiên, chúng tôi bị chậm trễ do giao thông.)\n\n• I was nervous; therefore, I could not do my best.\n(Tôi đã lo lắng; vì vậy, tôi không thể làm tốt nhất.)\n\n• We should consult them; otherwise, they may be upset.\n(Chúng ta nên hỏi ý kiến họ; nếu không, họ có thể buồn.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!-- Practice Button -->
+        <Button
+            android:id="@+id/btnPractice"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null"
+            android:text="Luyện tập ngay"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</ScrollView>

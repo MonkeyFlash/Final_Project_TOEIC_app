@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
@@ -87,10 +88,10 @@
             android:name=".Stats"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Part"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+        <!-- <activity -->
+        <!-- android:name=".Part" -->
+        <!-- android:exported="false" -->
+        <!-- android:windowSoftInputMode="adjustResize" /> -->
         <activity
             android:name=".Part5"
             android:exported="false"
@@ -106,6 +107,40 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ListeningIntro" android:exported="false" />
         <activity android:name=".ListeningResult" android:exported="false" />
+        <activity
+            android:name=".Part6"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Part6_Question"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Part6_Result"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".GrammarLessonDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Grammar_Question"
+            android:exported="false" />
+        <activity
+            android:name=".Grammar_Result"
+            android:exported="false" />
+        <activity
+            android:name=".Part7"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Part7_Question"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Part7_Result"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

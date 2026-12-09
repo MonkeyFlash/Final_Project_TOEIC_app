@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F8FD"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_blue_gradient"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Ngữ pháp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="45dp"
+                    android:layout_height="1dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLessonName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Đại từ"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Học ngữ pháp từng bước"
+                android:textColor="#E3F0FF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lesson Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_white_card"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tvDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="I. ĐỊNH NGHĨA ĐẠI TỪ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="4dp"
+                android:text="Đại từ là từ dùng để thay thế cho danh từ nhằm tránh lặp lại danh từ trong câu. Đại từ có thể đóng vai trò chủ ngữ, tân ngữ hoặc bổ ngữ trong câu."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="II. PHÂN LOẠI VÀ CÁCH SỬ DỤNG ĐẠI TỪ"
+                android:textColor="@color/primary_blue"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="A. ĐẠI TỪ NHÂN XƯNG (PERSONAL PRONOUNS)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Đại từ nhân xưng gồm hai dạng: đại từ làm chủ ngữ và đại từ làm tân ngữ."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Số ít:\nNgôi thứ nhất: I – me\nNgôi thứ hai: you – you\nNgôi thứ ba: he/she/it – him/her/it\n\nSố nhiều:\nNgôi thứ nhất: we – us\nNgôi thứ hai: you – you\nNgôi thứ ba: they – them"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Chức năng sử dụng:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="1. I, you, it, he, she, we, they có thể làm chủ ngữ của động từ.\n\nVí dụ: They have lived here for 3 years.\n(Họ đã sống ở đây được 3 năm rồi.)\n\n2. Me, you, him, her, us, them có thể làm tân ngữ trực tiếp của động từ.\n\nVí dụ: Tom likes them.\n(Tom thích chúng.)\n\n3. Các đại từ này có thể làm tân ngữ gián tiếp của động từ.\n\nVí dụ: Kate gives some money to me.\n(Kate đưa cho tôi ít tiền.)\n\n4. Các đại từ này có thể làm tân ngữ của giới từ.\n\nVí dụ: We could do it without them.\n(Không có họ chúng tôi vẫn có thể làm được việc đó.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="B. ĐẠI TỪ BẤT ĐỊNH (INDEFINITE PRONOUNS)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="1. Các nhóm đại từ bất định:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• Nhóm some: something, someone, somebody.\n\n• Nhóm any: anything, anyone, anybody.\n\n• Nhóm every: everything, everyone, everybody.\n\n• Nhóm no: nothing, no one, nobody.\n\n• Nhóm độc lập: all, one, none, other, another, much, less, (a) few, (a) little, enough, each, either, neither."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2. Lưu ý:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="4dp"
+                android:text="Một số đại từ bất định cũng có thể được dùng như tính từ bất định (indefinite adjectives), gồm: any, some, every, no, all, one, none, other, another, much, less, (a) few, (a) little, enough, each, either, neither."
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="C. ĐẠI TỪ SỞ HỮU (POSSESSIVE PRONOUNS)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="1. Gồm: "
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text=" mine, yours, hers, his, its, ours, theirs."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="2. Đại từ sở hữu được tạo thành từ tính từ sở hữu kết hợp với danh từ. Khi dùng đại từ sở hữu, danh từ phía sau không cần lặp lại."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Tính từ sở hữu + Danh từ = Đại từ sở hữu\n\nour room → ours\nmy pen → mine\nyour pen → yours"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="This is our room = This is ours.\n(Đây là phòng của chúng tôi.)\n\nYou’ve got my pen. Where’s yours?\n(Bạn vừa cầm bút của tớ. Bút của bạn đâu rồi?)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="D. ĐẠI TỪ PHẢN THÂN (REFLEXIVE PRONOUNS)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="1. Gồm:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="myself, yourself, himself, herself, itself, ourselves, yourselves, themselves."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="Lưu ý: ourselves, yourselves, themselves là hình thức số nhiều."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="2. Chức năng của đại từ phản thân:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• Làm tân ngữ của động từ khi chủ ngữ và tân ngữ là cùng một người.\n\nVí dụ: Tom and Ann blamed themselves for the accident.\n(Tom và Ann đã tự trách mình về vụ tai nạn.)\n\n• Được sử dụng sau động từ + giới từ.\n\nVí dụ: He spoke to himself.\n(Anh ấy tự nhủ.)\n\n• Dùng để nhấn mạnh danh từ hoặc đại từ. Thường đặt sau chủ ngữ hoặc ngay sau danh từ được nhấn mạnh.\n\nVí dụ: The King himself gave her the medal.\n(Chính quốc vương đã trao huy chương cho cô ấy.)\n\nAnn herself opened the door.\n(Tự Ann đã mở cửa.)\n\nI saw Tom himself.\n(Tôi đã nhìn thấy đích thị là Tom.)\n\n• Có thể làm tân ngữ sau giới từ.\n\nVí dụ: I bought it by myself.\n(Tự tôi đã mua nó.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="E. ĐẠI TỪ QUAN HỆ (RELATIVE PRONOUNS)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="1. Gồm: "
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text=" who, whom, which, that, whose."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="2. Chức năng:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+
+                android:padding="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="• Who, that, which làm chủ ngữ.\n\nVí dụ: The man who robbed has been arrested.\n(Người đàn ông ăn trộm vừa bị bắt.)\n\n• Làm tân ngữ của động từ.\n\nVí dụ: The man whom I met told me to come back today.\n(Người đàn ông tôi đã gặp bảo tôi trở lại hôm nay.)\n\n• Đứng sau giới từ.\n\nVí dụ: The ladder on which I was standing began to slip.\n(Chiếc thang mà tôi đang đứng đã bắt đầu tuột xuống.)\n\nGiới từ cũng có thể chuyển xuống cuối mệnh đề:\nThe ladder which I was standing on began to slip.\n\n• Dùng trong hình thức sở hữu: whose + danh từ.\n\nVí dụ: The film is about a spy whose wife betrays him.\n(Bộ phim nói về một điệp viên có người vợ phản bội anh ta.)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Một số cách diễn đạt tương đương:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="when = in/on which\nwhere = in/at which\nwhy = for which"
+                android:textColor="@color/primary_blue"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="F. ĐẠI TỪ CHỈ ĐỊNH (DEMONSTRATIVE PRONOUNS)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="1. Gồm:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text=" this, that, these, those."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="2. Cách sử dụng:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="This, that và dạng số nhiều these, those thường được dùng trước danh từ để xác định vị trí của danh từ đối với người nói. Khi được dùng độc lập, không có danh từ theo sau, chúng trở thành đại từ chỉ định.\n\nĐại từ chỉ định vừa thay thế cho danh từ, vừa thể hiện khoảng cách hoặc thời gian gần và xa."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#F5F8FD"
+                android:padding="12dp"
+                android:text="Could you give me that book, please?\n(Làm ơn lấy cho tôi quyển sách đó với?)"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="G. ĐẠI TỪ NGHI VẤN (INTERROGATIVE PRONOUNS)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="1. Gồm: "
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="who, whom, whose, what, which."
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="2. Chức năng:"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="• Làm chủ ngữ trong câu hỏi.\n\nVí dụ: Who keeps the keys?\n(Ai đã cầm chùm chìa khóa?)\n\n• Làm tân ngữ của động từ.\n\nVí dụ: Who did you see?\n(Bạn đã trông thấy ai?)"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnPractice"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_primary_button"
+            android:backgroundTint="@null"
+            android:text="Luyện tập ngay"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>
