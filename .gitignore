@@ -21,3 +21,6 @@ local.properties
 /data/listening_demo/media_check.json
 /data/listening_demo/firestore_setup.json
 /firebase/firestore.before-listening.rules
+
+# Local documentation and archived Listening QA tools
+/docs/

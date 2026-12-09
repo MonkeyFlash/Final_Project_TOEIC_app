@@ -7,6 +7,7 @@ import java.util.List;
 /** Small snapshot of one exercise, retained for rotation and independent answer review. */
 public class ListeningSession implements Serializable {
     public int part;
+    public long order;
     public String documentId, title, audioUrl, audioText, imageUrl;
     public boolean draft;
     public ArrayList<ListeningSubQuestion> questions;
@@ -27,6 +28,9 @@ public class ListeningSession implements Serializable {
     public boolean isValid() {
         if (part < 1 || part > 4 || audioUrl == null || !audioUrl.startsWith("https://")
                 || questions == null || questions.isEmpty() || questions.size() > 30) return false;
+        // The local catalog may have audio without a verified transcript.
+        if (!draft && !ListeningCatalogEntry.hasCurrentId(documentId)
+                && (audioText == null || audioText.trim().isEmpty())) return false;
         if (part == 1 && (imageUrl == null || !imageUrl.startsWith("https://"))) return false;
         if (part <= 2 && questions.size() != 1) return false;
         if (part >= 3 && questions.size() != 3) return false;

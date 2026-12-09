@@ -13,6 +13,8 @@ public class ListeningAudioPlayer {
     public interface Listener {
         void state(String message, boolean ready, boolean playing, boolean error);
         void progress(int position, int duration);
+        default void completed() {}
+        default void focusLost() {}
     }
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final AudioManager audioManager;
@@ -21,9 +23,14 @@ public class ListeningAudioPlayer {
     private boolean ready;
     private float speed = 1f;
     private int lastPosition;
-    private final AudioManager.OnAudioFocusChangeListener focusListener = change -> {
-        if (change <= 0) pause();
-    };
+    private final AudioManager.OnAudioFocusChangeListener focusListener = this::onAudioFocusChange;
+
+    private void onAudioFocusChange(int change) {
+        if (change <= 0) {
+            pause();
+            listener.focusLost();
+        }
+    }
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             if (ready && player != null) {
@@ -58,6 +65,7 @@ public class ListeningAudioPlayer {
             lastPosition = 0;
             audioManager.abandonAudioFocus(focusListener);
             listener.state("Đã nghe hết. Có thể phát lại.", true, false, false);
+            listener.completed();
         });
         next.setOnErrorListener((mp, what, extra) -> {
             if (player == mp) fail("Không phát được audio. Nhấn thử tải lại.");
@@ -72,14 +80,24 @@ public class ListeningAudioPlayer {
     public void toggle() {
         if (!ready || player == null) return;
         if (player.isPlaying()) { pause(); return; }
+        playOnce();
+    }
+
+    public boolean playOnce() {
+        if (!ready || player == null) return false;
         if (audioManager.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC,
                 AudioManager.AUDIOFOCUS_GAIN_TRANSIENT) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
-            listener.state("Thiết bị đang sử dụng âm thanh. Vui lòng thử lại.", true, false, false); return;
+            listener.state("Thiết bị đang sử dụng âm thanh. Vui lòng thử lại.", true, false, false);
+            return false;
         }
         try {
             player.setPlaybackParams(player.getPlaybackParams().setSpeed(speed)); player.start();
             listener.state("Đang phát", true, true, false);
-        } catch (RuntimeException e) { fail("Không phát được audio. Hãy thử tải lại."); }
+            return true;
+        } catch (RuntimeException e) {
+            fail("Không phát được audio. Hãy thử tải lại.");
+            return false;
+        }
     }
 
     public void pause() {

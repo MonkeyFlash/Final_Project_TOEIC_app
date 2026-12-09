@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="listening_mock_back">‹  Quay lại</string>
+    <string name="listening_mock_title">Thi thử Listening</string>
+    <string name="listening_mock_sample">Đề 02 · Bài mẫu 8 câu</string>
+    <string name="listening_mock_open">Mở bài mẫu</string>
+    <string name="listening_mock_full_open">Mở bài thi thử 100 câu</string>
+    <string name="listening_mock_full_draft">Đề 02 · Bản kiểm thử 100 câu</string>
+    <string name="listening_mock_full_rules">Bản kiểm thử dùng đúng thứ tự câu gốc. Audio tự phát ở tốc độ 1× và tự chuyển câu. App lưu đáp án bạn đã chọn. Nếu phần nghe bị gián đoạn, bạn có thể tiếp tục ở đoạn kế tiếp.</string>
+    <string name="listening_mock_continue">Tiếp tục bài đang làm</string>
+    <string name="listening_mock_bad_definition">Dữ liệu đề thi thử chưa hợp lệ.</string>
+    <string name="listening_mock_bad_checkpoint">Không đọc được bài đã lưu. Bạn có thể bắt đầu lượt mới.</string>
+    <string name="listening_mock_save_error">Không lưu được đáp án trên thiết bị. Kiểm tra bộ nhớ và thử lại.</string>
+    <string name="listening_mock_start">Bắt đầu mô phỏng</string>
+    <string name="listening_mock_restart">Về màn bắt đầu</string>
+    <string name="listening_mock_volume">Kiểm tra âm lượng</string>
+    <string name="listening_mock_volume_hint">Dùng nút âm lượng của thiết bị để điều chỉnh.</string>
+    <string name="listening_mock_volume_error">Không phát được âm thử. Kiểm tra đầu ra âm thanh rồi thử lại.</string>
+    <string name="listening_mock_rules">Bài mẫu có một đoạn mỗi Part. Audio phát tự động ở tốc độ 1× và tự chuyển câu. Chọn đáp án trước khi chuyển sang câu tiếp theo. Nếu rời màn hình, lượt mô phỏng sẽ dừng.</string>
+    <string name="listening_mock_loading">Đang chuẩn bị bài nghe…</string>
+    <string name="listening_mock_picture">Hình minh họa dùng cho bài nghe</string>
+    <string name="listening_mock_playing">Đang phát · Một lượt nghe</string>
+    <string name="listening_mock_progress">Câu %1$d/%2$d · Số gốc %3$d</string>
+    <string name="listening_mock_prompt">%1$d. %2$s</string>
+    <string name="listening_mock_photo_instruction">Nghe và chọn mô tả phù hợp với ảnh.</string>
+    <string name="listening_mock_response_instruction">Nghe và chọn phản hồi phù hợp.</string>
+    <string name="listening_mock_audio_error">Audio bị gián đoạn. Bạn có thể bắt đầu một lượt mới.</string>
+    <string name="listening_mock_audio_changed">Thời lượng audio đã thay đổi. Bài mẫu cần đối chiếu lại mốc chuyển câu.</string>
+    <string name="listening_mock_image_error">Không tải được hình của bài nghe. Kiểm tra mạng và thử lại.</string>
+    <string name="listening_mock_interrupted">Lượt mô phỏng đã dừng khi âm thanh hoặc ứng dụng bị gián đoạn.</string>
+    <string name="listening_mock_full_result">Kết quả thi thử Listening</string>
+    <string name="listening_mock_result">Kết quả bài mẫu</string>
+    <string name="listening_mock_raw">%1$d/%2$d câu đúng</string>
+    <string name="listening_mock_part_score">Part %1$d · Đúng %2$d · Sai %3$d · Bỏ qua %4$d</string>
+</resources>

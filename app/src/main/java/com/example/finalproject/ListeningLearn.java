@@ -7,6 +7,7 @@ import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.SeekBar;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,16 +16,21 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.bumptech.glide.Glide;
+import com.example.finalproject.listening.ListeningAttempt;
 import com.example.finalproject.listening.ListeningAudioPlayer;
+import com.example.finalproject.listening.ListeningCatalogEntry;
 import com.example.finalproject.listening.ListeningSession;
 import com.example.finalproject.listening.ListeningSubQuestion;
 import java.util.ArrayList;
 import java.util.Locale;
 
 public class ListeningLearn extends AppCompatActivity {
-    private ListeningSession session;
+    private ListeningAttempt attempt;
+    private String attemptId;
     private ArrayList<String> answers;
-    private int index, audioPosition;
+    private int index;
+    private int[] positions;
+    private boolean playerStarted;
     private boolean review;
     private float speed = 1f;
     private ListeningAudioPlayer audio;
@@ -43,18 +49,24 @@ public class ListeningLearn extends AppCompatActivity {
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom); return insets;
         });
         Bundle input = state != null ? state : getIntent().getExtras();
-        session = input == null ? null : (ListeningSession) input.getSerializable("session");
-        if (session == null || !session.isValid()) { finish(); return; }
-        answers = input.getStringArrayList("answers");
-        if (answers == null || answers.size() != session.questions.size()) {
-            answers = new ArrayList<>();
-            for (int i = 0; i < session.questions.size(); i++) answers.add("");
+        attempt = ListeningAttempt.read(this, input);
+        if (attempt == null || !attempt.isValid()) {
+            Toast.makeText(this, "Không khôi phục được lượt luyện. Hãy mở bài lại.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
         }
-        index = Math.max(0, Math.min(input.getInt("index", 0), session.questions.size() - 1));
+        attemptId = input.getString(ListeningAttempt.EXTRA_ID);
+        answers = input.getStringArrayList("answers");
+        if (answers == null || answers.size() != attempt.questionCount()) {
+            answers = new ArrayList<>();
+            for (int i = 0; i < attempt.questionCount(); i++) answers.add("");
+        }
+        index = Math.max(0, Math.min(input.getInt("index", 0), attempt.questionCount() - 1));
         review = input.getBoolean("review", false);
-        audioPosition = input.getInt("audioPosition", 0);
+        positions = input.getIntArray("positions");
+        if (positions == null || positions.length != attempt.unitCount()) positions = new int[attempt.unitCount()];
         speed = input.getFloat("speed", 1f);
-        ((TextView) findViewById(R.id.tvPartTitle)).setText(ListeningIntro.partName(session.part));
+        ((TextView) findViewById(R.id.tvPartTitle)).setText(ListeningIntro.partName(attempt.part));
         play = findViewById(R.id.btnPlayAudio);
         audioStatus = findViewById(R.id.tvAudioStatus);
         audioTime = findViewById(R.id.tvAudioTime);
@@ -74,7 +86,7 @@ public class ListeningLearn extends AppCompatActivity {
         });
         play.setOnClickListener(v -> audio.toggle());
         findViewById(R.id.btnReplay).setOnClickListener(v -> audio.replay());
-        findViewById(R.id.btnRetryAudio).setOnClickListener(v -> prepareAudio());
+        findViewById(R.id.btnRetryAudio).setOnClickListener(v -> { rememberPosition(); prepareAudio(); });
         findViewById(R.id.btnSpeed).setOnClickListener(v -> new AlertDialog.Builder(this)
                 .setTitle("Tốc độ nghe").setItems(new String[]{"0.75x", "1.0x", "1.25x", "1.5x"}, (dialog, which) -> {
                     speed = new float[]{0.75f, 1f, 1.25f, 1.5f}[which];
@@ -91,19 +103,21 @@ public class ListeningLearn extends AppCompatActivity {
                 if (!review) { answers.set(index, letter); displayQuestion(); }
             });
         }
-        findViewById(R.id.btnListeningPrevious).setOnClickListener(v -> { if (index > 0) { index--; displayQuestion(); } });
+        findViewById(R.id.btnListeningPrevious).setOnClickListener(v -> { if (index > 0) moveTo(index - 1); });
         findViewById(R.id.btnListeningNext).setOnClickListener(v -> {
-            if (index + 1 < session.questions.size()) { index++; displayQuestion(); }
+            if (index + 1 < attempt.questionCount()) moveTo(index + 1);
         });
         findViewById(R.id.btnSubmit).setOnClickListener(v -> {
             if (review) { finish(); return; }
-            int skipped = session.score(answers)[2];
+            int skipped = attempt.score(answers)[2];
             new AlertDialog.Builder(this).setTitle("Nộp bài?")
                     .setMessage("Còn " + skipped + " câu chưa trả lời. Sau khi nộp bạn có thể xem lại, nhưng không sửa đáp án.")
                     .setNegativeButton("Tiếp tục làm", null).setPositiveButton("Nộp bài", (dialog, which) -> {
                         audio.pause();
-                        startActivity(new Intent(this, ListeningResult.class)
-                                .putExtra("session", session).putStringArrayListExtra("answers", answers));
+                        Intent result = new Intent(this, ListeningResult.class).putStringArrayListExtra("answers", answers);
+                        if (attemptId != null) result.putExtra(ListeningAttempt.EXTRA_ID, attemptId);
+                        else result.putExtra("session", attempt.unitAt(0));
+                        startActivity(result);
                         finish();
                     }).show();
         });
@@ -111,32 +125,51 @@ public class ListeningLearn extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() { leave(); }
         });
+        displayImage();
+        updateSpeed(); displayQuestion();
+    }
+
+    private void moveTo(int nextIndex) {
+        boolean changingUnit = attempt.unitIndex(index) != attempt.unitIndex(nextIndex);
+        if (changingUnit) rememberPosition();
+        index = nextIndex;
+        if (changingUnit) {
+            displayImage();
+            prepareAudio();
+        }
+        displayQuestion();
+    }
+
+    private void displayImage() {
         ImageView image = findViewById(R.id.imgListening);
+        Glide.with(this).clear(image);
+        ListeningSession session = attempt.unitAt(index);
         if (session.imageUrl != null && !session.imageUrl.isEmpty()) {
             image.setVisibility(View.VISIBLE);
             Glide.with(this).load(session.imageUrl).error(android.R.drawable.ic_menu_report_image).into(image);
         } else image.setVisibility(View.GONE);
-        updateSpeed(); displayQuestion();
     }
 
     private void displayQuestion() {
-        ListeningSubQuestion q = session.questions.get(index);
-        ((TextView) findViewById(R.id.tvQuestionNumber)).setText("Câu " + (index + 1) + "/" + session.questions.size()
-                + " · Số gốc " + q.questionNumber);
-        ((TextView) findViewById(R.id.tvListeningQuestion)).setText(session.part >= 3 ? q.question
-                : session.part == 1 ? "Nghe và chọn mô tả phù hợp với ảnh." : "Nghe và chọn phản hồi phù hợp.");
+        ListeningSubQuestion q = attempt.questionAt(index);
+        String testLabel = ListeningCatalogEntry.testLabel(attempt.unitAt(index).documentId);
+        ((TextView) findViewById(R.id.tvQuestionNumber)).setText("Câu " + (index + 1) + "/" + attempt.questionCount()
+                + (testLabel.isEmpty() ? "" : " · " + testLabel)
+                + (q.questionNumber > 0 ? " · Số gốc " + q.questionNumber : ""));
+        ((TextView) findViewById(R.id.tvListeningQuestion)).setText(attempt.part >= 3 ? q.question
+                : attempt.part == 1 ? "Nghe và chọn mô tả phù hợp với ảnh." : "Nghe và chọn phản hồi phù hợp.");
         for (int i = 0; i < optionIds.length; i++) {
             String letter = String.valueOf((char) ('A' + i));
             View option = findViewById(optionIds[i]);
-            option.setVisibility(session.part == 2 && i == 3 ? View.GONE : View.VISIBLE);
+            option.setVisibility(attempt.part == 2 && i == 3 ? View.GONE : View.VISIBLE);
             option.setEnabled(!review);
             boolean selected = letter.equals(answers.get(index));
             ((RadioButton) findViewById(radioIds[i])).setChecked(selected);
             option.setBackgroundResource(selected ? R.drawable.bg_answer_selected : R.drawable.bg_answer_option);
-            ((TextView) findViewById(textIds[i])).setText(review || session.part >= 3 ? q.option(i) : "");
+            ((TextView) findViewById(textIds[i])).setText(review || attempt.part >= 3 ? q.option(i) : "");
         }
         findViewById(R.id.btnListeningPrevious).setEnabled(index > 0);
-        findViewById(R.id.btnListeningNext).setEnabled(index + 1 < session.questions.size());
+        findViewById(R.id.btnListeningNext).setEnabled(index + 1 < attempt.questionCount());
         ((TextView) findViewById(R.id.btnSubmit)).setText(review ? "Kết thúc xem lại" : "Nộp bài");
         findViewById(R.id.listeningExplanation).setVisibility(review ? View.VISIBLE : View.GONE);
         if (review) {
@@ -144,6 +177,7 @@ public class ListeningLearn extends AppCompatActivity {
             String result = chosen.isEmpty() ? "Bạn đã bỏ qua câu này." : "Bạn chọn " + chosen
                     + (chosen.equals(q.correctAnswer) ? " · Chính xác!" : " · Chưa chính xác.");
             String explanation = q.explanation == null || q.explanation.isEmpty() ? "Chưa có giải thích chi tiết." : q.explanation;
+            ListeningSession session = attempt.unitAt(index);
             String transcript = session.audioText == null || session.audioText.isEmpty() ? "Chưa có transcript." : session.audioText;
             ((TextView) findViewById(R.id.tvListeningExplanation)).setText(result + "\nĐáp án đúng: " + q.correctAnswer
                     + "\n\n" + explanation + "\n\n" + transcript);
@@ -158,17 +192,34 @@ public class ListeningLearn extends AppCompatActivity {
     }
 
     private void updateSpeed() { ((TextView) findViewById(R.id.btnSpeed)).setText(speed + "x ▾"); }
-    private void prepareAudio() { audio.prepare(session.audioUrl, audioPosition, speed); }
+    private void prepareAudio() {
+        seek.setMax(0);
+        seek.setProgress(0);
+        audioTime.setText(time(0) + " / " + time(0));
+        audio.prepare(attempt.unitAt(index).audioUrl, positions[attempt.unitIndex(index)], speed);
+    }
+
+    private void rememberPosition() {
+        if (playerStarted) positions[attempt.unitIndex(index)] = audio.position();
+    }
     private static String time(int ms) { return String.format(Locale.US, "%d:%02d", ms / 60000, ms / 1000 % 60); }
-    @Override protected void onStart() { super.onStart(); if (audio != null) prepareAudio(); }
+    @Override protected void onStart() { super.onStart(); if (audio != null) { playerStarted = true; prepareAudio(); } }
     @Override protected void onStop() {
-        if (audio != null) { audioPosition = audio.position(); audio.release(); }
+        if (audio != null) {
+            rememberPosition();
+            playerStarted = false;
+            audio.release();
+        }
         super.onStop();
     }
     @Override protected void onSaveInstanceState(Bundle out) {
-        out.putSerializable("session", session); out.putStringArrayList("answers", answers);
+        if (attempt == null) { super.onSaveInstanceState(out); return; }
+        if (attemptId != null) out.putString(ListeningAttempt.EXTRA_ID, attemptId);
+        else out.putSerializable("session", attempt.unitAt(0));
+        out.putStringArrayList("answers", answers);
         out.putInt("index", index); out.putBoolean("review", review);
-        out.putInt("audioPosition", audio != null ? audio.position() : audioPosition);
+        rememberPosition();
+        out.putIntArray("positions", positions);
         out.putFloat("speed", speed); super.onSaveInstanceState(out);
     }
 }
