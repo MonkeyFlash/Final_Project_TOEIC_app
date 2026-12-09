@@ -1,0 +1,2427 @@
+{
+  "testCode": "t02",
+  "state": "draft",
+  "timingSource": "two ASR passes plus measured source onset for 61, 64 and 72",
+  "adaptedQuestionCount": 49,
+  "timingPriorityNumbers": [],
+  "units": [
+    {
+      "documentId": "t02_001",
+      "part": 1,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-01.mp3?_=1",
+      "imageUrl": "https://detracnghiem.edu.vn/wp-content/uploads/2026/04/hinh-cau-1-anh-2026-1776054239-1.png",
+      "durationMs": 24738,
+      "audioSha256": "2b9ed3c06ba2557ed6f4e6a68c025a52f499d060b59babba967d5711b4d93ec9",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "question": "Nghe và chọn mô tả phù hợp với ảnh.",
+          "options": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            20
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 24738
+        }
+      ]
+    },
+    {
+      "documentId": "t02_002",
+      "part": 1,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-02.mp3?_=2",
+      "imageUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/A%CC%89nh-ma%CC%80n-hi%CC%80nh-2026-04-14-lu%CC%81c-10.16.03%E2%80%AFSA.png",
+      "durationMs": 27977,
+      "audioSha256": "a28d861548a6954ad7bafff5a4ada2fbb444d3fa1d2f7addaf36650ec80e85c5",
+      "questions": [
+        {
+          "questionNumber": 2,
+          "question": "Nghe và chọn mô tả phù hợp với ảnh.",
+          "options": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "D",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 27977
+        }
+      ]
+    },
+    {
+      "documentId": "t02_003",
+      "part": 1,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-03.mp3?_=3",
+      "imageUrl": "https://detracnghiem.edu.vn/wp-content/uploads/2026/04/hinh-cau-3-anh-2026-1776054247-1.png",
+      "durationMs": 29283,
+      "audioSha256": "084b709388d4cf31311122971ad225e3d60fe3e4405d7d94df4ba7c9081ffd31",
+      "questions": [
+        {
+          "questionNumber": 3,
+          "question": "Nghe và chọn mô tả phù hợp với ảnh.",
+          "options": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 29283
+        }
+      ]
+    },
+    {
+      "documentId": "t02_004",
+      "part": 1,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-04.mp3?_=4",
+      "imageUrl": "https://detracnghiem.edu.vn/wp-content/uploads/2026/04/hinh-cau-4-anh-2026-1776054250-1.png",
+      "durationMs": 28761,
+      "audioSha256": "3d0fe1fa0bec8808e6454eef8f30fa58d9ff421d126d3a2c5daf097dbea3d90d",
+      "questions": [
+        {
+          "questionNumber": 4,
+          "question": "Nghe và chọn mô tả phù hợp với ảnh.",
+          "options": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 28761
+        }
+      ]
+    },
+    {
+      "documentId": "t02_005",
+      "part": 1,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-05.mp3?_=5",
+      "imageUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/A%CC%89nh-ma%CC%80n-hi%CC%80nh-2026-04-14-lu%CC%81c-10.16.53%E2%80%AFSA.png",
+      "durationMs": 27611,
+      "audioSha256": "587ec868b429eb07ffd4661d2e38e006dddf03c3d288bf4a3699d4f22069a889",
+      "questions": [
+        {
+          "questionNumber": 5,
+          "question": "Nghe và chọn mô tả phù hợp với ảnh.",
+          "options": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 27611
+        }
+      ]
+    },
+    {
+      "documentId": "t02_006",
+      "part": 1,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-06.mp3?_=6",
+      "imageUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/A%CC%89nh-ma%CC%80n-hi%CC%80nh-2026-04-14-lu%CC%81c-10.17.28%E2%80%AFSA.png",
+      "durationMs": 28578,
+      "audioSha256": "c4afa289292c93a9d0c1dc7d018795e83c9b00e8c220995bfad94f61dd9985a7",
+      "questions": [
+        {
+          "questionNumber": 6,
+          "question": "Nghe và chọn mô tả phù hợp với ảnh.",
+          "options": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 28578
+        }
+      ]
+    },
+    {
+      "documentId": "t02_007",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-07.mp3?_=7",
+      "imageUrl": "",
+      "durationMs": 19122,
+      "audioSha256": "6f35747f43dc465da467b55077bc9d2ae0eb4be6117047f1347e1402a620776d",
+      "questions": [
+        {
+          "questionNumber": 7,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 19122
+        }
+      ]
+    },
+    {
+      "documentId": "t02_008",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-08.mp3?_=8",
+      "imageUrl": "",
+      "durationMs": 19278,
+      "audioSha256": "1a628b0d5866b4624be39a9529009643cb0aad8f5b6a9529067ad1655ec9ab72",
+      "questions": [
+        {
+          "questionNumber": 8,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 19278
+        }
+      ]
+    },
+    {
+      "documentId": "t02_009",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-09.mp3?_=9",
+      "imageUrl": "",
+      "durationMs": 20924,
+      "audioSha256": "7939a4e00c1ee79bc3ef1545709a3086de7cb45ed949c2845391b164a832d79f",
+      "questions": [
+        {
+          "questionNumber": 9,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 20924
+        }
+      ]
+    },
+    {
+      "documentId": "t02_010",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-10.mp3?_=10",
+      "imageUrl": "",
+      "durationMs": 19879,
+      "audioSha256": "efd2a7d4512b6be0b3069d87baef2c2dc3b8b588c09f7cd622ea1dcb8f5df706",
+      "questions": [
+        {
+          "questionNumber": 10,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 19879
+        }
+      ]
+    },
+    {
+      "documentId": "t02_011",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-11.mp3?_=11",
+      "imageUrl": "",
+      "durationMs": 21629,
+      "audioSha256": "7b4c89c8ec456900c7e88fb5d46993a11afa7c4a27bfe3424df96aa2d8005d73",
+      "questions": [
+        {
+          "questionNumber": 11,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 21629
+        }
+      ]
+    },
+    {
+      "documentId": "t02_012",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-12.mp3?_=12",
+      "imageUrl": "",
+      "durationMs": 19096,
+      "audioSha256": "39e6e23d2bc47484441b3acdcbd63435846510b72bc76c11b9dd4ab92018f35c",
+      "questions": [
+        {
+          "questionNumber": 12,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 19096
+        }
+      ]
+    },
+    {
+      "documentId": "t02_013",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-13.mp3?_=13",
+      "imageUrl": "",
+      "durationMs": 19958,
+      "audioSha256": "2f8e4bd2d434a8c268c3cb26cb266d0dcb7f04f42e615849c31b544354b17e42",
+      "questions": [
+        {
+          "questionNumber": 13,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 19958
+        }
+      ]
+    },
+    {
+      "documentId": "t02_014",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-14.mp3?_=14",
+      "imageUrl": "",
+      "durationMs": 21238,
+      "audioSha256": "62332ac7ce93e7f5085060068331edc3747c72b9c79d573abd45659a7f6c6a9f",
+      "questions": [
+        {
+          "questionNumber": 14,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 21238
+        }
+      ]
+    },
+    {
+      "documentId": "t02_015",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-15.mp3?_=15",
+      "imageUrl": "",
+      "durationMs": 19905,
+      "audioSha256": "f88d6a99d4f81760e62fba20c6bf62ba40870c5760a03fd65d11eaa719172cd2",
+      "questions": [
+        {
+          "questionNumber": 15,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 19905
+        }
+      ]
+    },
+    {
+      "documentId": "t02_016",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-16.mp3?_=16",
+      "imageUrl": "",
+      "durationMs": 20219,
+      "audioSha256": "a9ceee7de3c2590ab80dfcea9547ddd0e99eee825d27335d29d9b3f13f0e6090",
+      "questions": [
+        {
+          "questionNumber": 16,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 20219
+        }
+      ]
+    },
+    {
+      "documentId": "t02_017",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-17.mp3?_=17",
+      "imageUrl": "",
+      "durationMs": 20036,
+      "audioSha256": "3b264bfe1f290ed2d55ba1e6082263e8de9d56c85860ebacf23072b6d67d64d0",
+      "questions": [
+        {
+          "questionNumber": 17,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 20036
+        }
+      ]
+    },
+    {
+      "documentId": "t02_018",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-18.mp3?_=18",
+      "imageUrl": "",
+      "durationMs": 19801,
+      "audioSha256": "aa375df73df608adfc4a71dce37f2aca6c61fcad8e4e7c9f6ddce126d1f9e7dc",
+      "questions": [
+        {
+          "questionNumber": 18,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 19801
+        }
+      ]
+    },
+    {
+      "documentId": "t02_019",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-19.mp3?_=19",
+      "imageUrl": "",
+      "durationMs": 19644,
+      "audioSha256": "e6a9c5fc14919b025731d4fd2c052acc8c2a4b0dc59090555b5cf8d305da468a",
+      "questions": [
+        {
+          "questionNumber": 19,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 19644
+        }
+      ]
+    },
+    {
+      "documentId": "t02_020",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-20.mp3?_=20",
+      "imageUrl": "",
+      "durationMs": 21838,
+      "audioSha256": "6109aa9572f3e07973ee7960619b684b70f81ba75477d2a944b5bbbb91683387",
+      "questions": [
+        {
+          "questionNumber": 20,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 21838
+        }
+      ]
+    },
+    {
+      "documentId": "t02_021",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-21.mp3?_=21",
+      "imageUrl": "",
+      "durationMs": 20140,
+      "audioSha256": "a9f93074c9d2ef9dfaf4620a8b816e9ac2a8746cd7b55fa582c0ff254c60c9ba",
+      "questions": [
+        {
+          "questionNumber": 21,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 20140
+        }
+      ]
+    },
+    {
+      "documentId": "t02_022",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-22.mp3?_=22",
+      "imageUrl": "",
+      "durationMs": 20323,
+      "audioSha256": "2519ebee065b7f0b302c495c0e37410f9748de0fcf40d1bf334a652552198d27",
+      "questions": [
+        {
+          "questionNumber": 22,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 20323
+        }
+      ]
+    },
+    {
+      "documentId": "t02_023",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-23.mp3?_=23",
+      "imageUrl": "",
+      "durationMs": 19200,
+      "audioSha256": "e5d5fcf6fb93cf221cbf0eb7990861d712a97de6dedc702f6d267d51bc95001a",
+      "questions": [
+        {
+          "questionNumber": 23,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 19200
+        }
+      ]
+    },
+    {
+      "documentId": "t02_024",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-24.mp3?_=24",
+      "imageUrl": "",
+      "durationMs": 21499,
+      "audioSha256": "4805c16763daa6d34986ce927140e56019a550cb09129b816a9da429e15fa4b6",
+      "questions": [
+        {
+          "questionNumber": 24,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 21499
+        }
+      ]
+    },
+    {
+      "documentId": "t02_025",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-25.mp3?_=25",
+      "imageUrl": "",
+      "durationMs": 19331,
+      "audioSha256": "85201a57309170050f21b46045e4a550069be8315f273ec1e993592f231fd23a",
+      "questions": [
+        {
+          "questionNumber": 25,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 19331
+        }
+      ]
+    },
+    {
+      "documentId": "t02_026",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-26.mp3?_=26",
+      "imageUrl": "",
+      "durationMs": 21864,
+      "audioSha256": "e5450a66f6fcdc801875e326792bdade4121840a3b715a168a9480d9a4026608",
+      "questions": [
+        {
+          "questionNumber": 26,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 21864
+        }
+      ]
+    },
+    {
+      "documentId": "t02_027",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-27.mp3?_=27",
+      "imageUrl": "",
+      "durationMs": 22204,
+      "audioSha256": "3e766bb118025e08dd58445a1e8d7898b9de1c9f8cb19898ffb4d9987bde09c7",
+      "questions": [
+        {
+          "questionNumber": 27,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 22204
+        }
+      ]
+    },
+    {
+      "documentId": "t02_028",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-28.mp3?_=28",
+      "imageUrl": "",
+      "durationMs": 21107,
+      "audioSha256": "da8b2535f7ea223505b2a97f5558a2d03b8c70ca3b97456d75c2c6f95b1897aa",
+      "questions": [
+        {
+          "questionNumber": 28,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 21107
+        }
+      ]
+    },
+    {
+      "documentId": "t02_029",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-29.mp3?_=29",
+      "imageUrl": "",
+      "durationMs": 22178,
+      "audioSha256": "b391e7f156de14c2baa4f29c87aa4b87e0baa4938a113a53b5ba7d92b3180c1d",
+      "questions": [
+        {
+          "questionNumber": 29,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 22178
+        }
+      ]
+    },
+    {
+      "documentId": "t02_030",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-30.mp3?_=30",
+      "imageUrl": "",
+      "durationMs": 20637,
+      "audioSha256": "a71e45cbd9ba7cc5ba06cf090d9995b6b5d70247e60c5566456cfc1ef99c5dad",
+      "questions": [
+        {
+          "questionNumber": 30,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 20637
+        }
+      ]
+    },
+    {
+      "documentId": "t02_031",
+      "part": 2,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-31.mp3?_=31",
+      "imageUrl": "",
+      "durationMs": 20846,
+      "audioSha256": "3e7f1f5fee062e17d57a9ab2ea60f9f067c552e8fecb405579d0bcd12c8dc206",
+      "questions": [
+        {
+          "questionNumber": 31,
+          "question": "Nghe và chọn phản hồi phù hợp.",
+          "options": [
+            "",
+            "",
+            ""
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            0,
+            0
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 20846
+        }
+      ]
+    },
+    {
+      "documentId": "t02_032",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-32-34.mp3?_=32",
+      "imageUrl": "",
+      "durationMs": 75389,
+      "audioSha256": "cc5eab6c394dc6eaaff635d26ca813f9018c77b8b8dc10fc97e70b1c756a75dd",
+      "questions": [
+        {
+          "questionNumber": 32,
+          "question": "What type of food product does the speakers’ company sell?",
+          "options": [
+            "Candy",
+            "Cheese",
+            "Bread",
+            "Pasta"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            37480,
+            37590
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 51300
+        },
+        {
+          "questionNumber": 33,
+          "question": "What does the man suggest?",
+          "options": [
+            "Lowering prices",
+            "Hiring more workers",
+            "Publishing a recipe",
+            "Offering additional options"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 51300,
+          "spokenNumberMs": [
+            51180,
+            51420
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 63210
+        },
+        {
+          "questionNumber": 34,
+          "question": "What does the woman say she will do?",
+          "options": [
+            "Send a schedule update",
+            "Contact a production manager",
+            "Visit the company headquarters",
+            "Plan an advertising campaign"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 63210,
+          "spokenNumberMs": [
+            63260,
+            63160
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 75389
+        }
+      ]
+    },
+    {
+      "documentId": "t02_035",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-35-37.mp3?_=33",
+      "imageUrl": "",
+      "durationMs": 75050,
+      "audioSha256": "f14d58b603f0e8e50761c18172d6175e31ea2f48ad63b1b458a78346ff4f5578",
+      "questions": [
+        {
+          "questionNumber": 35,
+          "question": "Why is the caller phoning?",
+          "options": [
+            "To find out the tournament results",
+            "To change the start time of a match",
+            "To cancel a reservation",
+            "To buy tickets for a tennis match"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            37860,
+            37850
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 49630
+        },
+        {
+          "questionNumber": 36,
+          "question": "What did the tennis player accomplish last month?",
+          "options": [
+            "She won a regional tournament",
+            "She opened a training camp",
+            "She moved to another city",
+            "She played her first professional match"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 49630,
+          "spokenNumberMs": [
+            49420,
+            49840
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 62490
+        },
+        {
+          "questionNumber": 37,
+          "question": "What does the woman say the caller must do?",
+          "options": [
+            "Show identification at the gate",
+            "Pay in advance",
+            "Collect the tickets in person today",
+            "Choose three separate seats"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 62490,
+          "spokenNumberMs": [
+            62140,
+            62840
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 75050
+        }
+      ]
+    },
+    {
+      "documentId": "t02_038",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-38-40.mp3?_=34",
+      "imageUrl": "",
+      "durationMs": 67213,
+      "audioSha256": "b29930a9b561a578fb374d1dcb0869ce6aaaab2b0fd7f4b1d405a3e55e8f6b5e",
+      "questions": [
+        {
+          "questionNumber": 38,
+          "question": "What event are the speakers organizing?",
+          "options": [
+            "A book exchange at a school",
+            "A retirement party for a librarian",
+            "A fundraising dinner for the library",
+            "A public reading by an author"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            30000,
+            29310
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 42015
+        },
+        {
+          "questionNumber": 39,
+          "question": "What assignment does the man agree to take on for the event?",
+          "options": [
+            "Keep track of donations.",
+            "Find volunteers to welcome guests.",
+            "Set up the tables before the meal.",
+            "Get the invitations out to the guests."
+          ],
+          "correctAnswer": "D",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 42015,
+          "spokenNumberMs": [
+            41740,
+            42290
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 55340
+        },
+        {
+          "questionNumber": 40,
+          "question": "What does the woman say she will do?",
+          "options": [
+            "Send the guest list by email",
+            "Reserve a larger room",
+            "Print the invitations herself",
+            "Contact the catering company"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 55340,
+          "spokenNumberMs": [
+            55040,
+            55640
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 67213
+        }
+      ]
+    },
+    {
+      "documentId": "t02_041",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-41-43.mp3?_=35",
+      "imageUrl": "",
+      "durationMs": 71314,
+      "audioSha256": "a15ac30c8d0d365e6bfbb5bd2ad29ce4de064ba814667ce861294d1629e642d2",
+      "questions": [
+        {
+          "questionNumber": 41,
+          "question": "What event are the speakers getting ready for?",
+          "options": [
+            "A training seminar for new employees",
+            "A community festival",
+            "A cleaning-industry conference",
+            "A store opening"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            34620,
+            34620
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 47095
+        },
+        {
+          "questionNumber": 42,
+          "question": "What do the speakers say about the pens?",
+          "options": [
+            "They have already been printed",
+            "They come in three sizes",
+            "They are biodegradable",
+            "They need to be imported"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 47095,
+          "spokenNumberMs": [
+            47040,
+            47150
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 59360
+        },
+        {
+          "questionNumber": 43,
+          "question": "What does the woman say she will do?",
+          "options": [
+            "Contact the festival organizer",
+            "Design a new company logo",
+            "Send free samples to customers",
+            "Order several cases of pens"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 59360,
+          "spokenNumberMs": [
+            59200,
+            59520
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 71314
+        }
+      ]
+    },
+    {
+      "documentId": "t02_044",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-44-46.mp3?_=36",
+      "imageUrl": "",
+      "durationMs": 82129,
+      "audioSha256": "5a0b674eb1c21dad62f817951db6725b88f4198784ace39d6dec44c5e30ecc9b",
+      "questions": [
+        {
+          "questionNumber": 44,
+          "question": "What kind of organization has the caller reached?",
+          "options": [
+            "A company that rents moving trucks",
+            "A charity that furnishes apartments",
+            "A site that accepts materials for recycling",
+            "A shop that repairs home appliances"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            44940,
+            45030
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 56450
+        },
+        {
+          "questionNumber": 45,
+          "question": "Which belongings does the caller mention clearing out before the move?",
+          "options": [
+            "Dishes and kitchen utensils",
+            "Clothing and blankets",
+            "Old televisions and computers",
+            "Bicycles and gardening tools"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 56450,
+          "spokenNumberMs": [
+            56320,
+            56580
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 69060
+        },
+        {
+          "questionNumber": 46,
+          "question": "What information can people find on the website?",
+          "options": [
+            "A schedule for the facility's own pickup trucks",
+            "Prices for used computers",
+            "Names of companies that remove and dispose of items",
+            "Instructions for selling a house"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 69060,
+          "spokenNumberMs": [
+            68940,
+            69180
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 82129
+        }
+      ]
+    },
+    {
+      "documentId": "t02_047",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-47-49.mp3?_=37",
+      "imageUrl": "",
+      "durationMs": 81659,
+      "audioSha256": "6058dbe9f492d34350ad900bfed74694f9fa32efda4589d8c559e8778f72c851",
+      "questions": [
+        {
+          "questionNumber": 47,
+          "question": "How did the speakers meet?",
+          "options": [
+            "They worked at the same restaurant",
+            "They went to the same university",
+            "They rented space from the same owner",
+            "They attended a course for business owners"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            42560,
+            42770
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 54545
+        },
+        {
+          "questionNumber": 48,
+          "question": "Which business would best fit what the woman sees on her visit?",
+          "options": [
+            "A specialty tea shop",
+            "A kitchen equipment showroom",
+            "A cooking supply wholesaler",
+            "A shop selling cakes and cookies"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 54545,
+          "spokenNumberMs": [
+            54180,
+            54910
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 67995
+        },
+        {
+          "questionNumber": 49,
+          "question": "What makes the vacant property a promising spot for a second shop?",
+          "options": [
+            "It has a kitchen the owner could start using immediately.",
+            "It could be shared with another small business.",
+            "It is close enough to a university to attract people on foot.",
+            "It already has a large sign visible from the road."
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 67995,
+          "spokenNumberMs": [
+            67900,
+            68090
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 81659
+        }
+      ]
+    },
+    {
+      "documentId": "t02_050",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-50-52.mp3?_=38",
+      "imageUrl": "",
+      "durationMs": 78080,
+      "audioSha256": "226285d853e0e00edbe0e426e841252ad307f488c4a34decafb1f8bb7a11ad74",
+      "questions": [
+        {
+          "questionNumber": 50,
+          "question": "Who are the speakers most likely to be?",
+          "options": [
+            "Customers buying a game console",
+            "Actors auditioning for a film",
+            "Colleagues working on a video game",
+            "Technicians installing an arcade machine"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            42480,
+            42550
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 54105
+        },
+        {
+          "questionNumber": 51,
+          "question": "What did the man do recently?",
+          "options": [
+            "He released a software update",
+            "He repaired a controller",
+            "He interviewed a candidate",
+            "He tested a new video game"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 54105,
+          "spokenNumberMs": [
+            53720,
+            54490
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 66325
+        },
+        {
+          "questionNumber": 52,
+          "question": "What does the woman advise the man to do?",
+          "options": [
+            "Talk to Pauline about the problem",
+            "Remove the third stage of the game",
+            "Replace all the controllers",
+            "Postpone the game's release"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 66325,
+          "spokenNumberMs": [
+            66100,
+            66550
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 78080
+        }
+      ]
+    },
+    {
+      "documentId": "t02_053",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-53-55.mp3?_=39",
+      "imageUrl": "",
+      "durationMs": 80588,
+      "audioSha256": "af1aa73871cc4fe32945cfdd866f6804d6b1a9e5aae6dcfcb18a4c8131b5e7b2",
+      "questions": [
+        {
+          "questionNumber": 53,
+          "question": "Who is the man most likely to be?",
+          "options": [
+            "An apartment resident",
+            "An apartment maintenance worker",
+            "A thermostat salesperson",
+            "A weather reporter"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            40400,
+            40380
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 52330
+        },
+        {
+          "questionNumber": 54,
+          "question": "What is happening to the temperature control in the apartment?",
+          "options": [
+            "It switches on and off at unexpected times.",
+            "It stays on after the resident lowers the setting.",
+            "It displays the temperature only in the morning.",
+            "It keeps switching to a different temperature scale."
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 52330,
+          "spokenNumberMs": [
+            52080,
+            52580
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 65085
+        },
+        {
+          "questionNumber": 55,
+          "question": "What is the woman implying by mentioning the overnight temperature?",
+          "options": [
+            "She wants advice on buying winter clothes",
+            "She plans to move to another unit that night",
+            "She believes the thermostat is working properly",
+            "She needs the problem fixed before morning"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 65085,
+          "spokenNumberMs": [
+            65120,
+            65050
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 80588
+        }
+      ]
+    },
+    {
+      "documentId": "t02_056",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-56-58.mp3?_=40",
+      "imageUrl": "",
+      "durationMs": 77087,
+      "audioSha256": "c38e321f362ab0ad8ef7a760e1ed943245adac703e246d7d3e8892893bca736a",
+      "questions": [
+        {
+          "questionNumber": 56,
+          "question": "Why did the men arrange the meeting?",
+          "options": [
+            "To discuss a loan for their business",
+            "To report a missing snowmobile",
+            "To open a personal savings account",
+            "To offer equipment to the bank"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            38920,
+            38930
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 51565
+        },
+        {
+          "questionNumber": 57,
+          "question": "What sort of business do the men operate?",
+          "options": [
+            "A travel agency offering city tours",
+            "A snowmobile repair and equipment rental business",
+            "A manufacturer of winter clothing",
+            "A store selling construction materials"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 51565,
+          "spokenNumberMs": [
+            51480,
+            51650
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 64025
+        },
+        {
+          "questionNumber": 58,
+          "question": "What has changed recently, according to the men?",
+          "options": [
+            "Their shop has moved downtown",
+            "A competitor has closed",
+            "Winter tourism has increased",
+            "A supplier has lowered its prices"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 64025,
+          "spokenNumberMs": [
+            63700,
+            64350
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 77087
+        }
+      ]
+    },
+    {
+      "documentId": "t02_059",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-59-61.mp3?_=41",
+      "imageUrl": "",
+      "durationMs": 88947,
+      "audioSha256": "32e8d396c7e973528294adb37bf7e1bcff7079043ab64b6a54aed963a14a9d94",
+      "questions": [
+        {
+          "questionNumber": 59,
+          "question": "What does the man initially want to introduce?",
+          "options": [
+            "A test for job applicants",
+            "A new production schedule",
+            "A mobile application for customers",
+            "Training in which workers learn from experienced colleagues"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            48260,
+            48560
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 60390
+        },
+        {
+          "questionNumber": 60,
+          "question": "What concerns the woman about the training proposal?",
+          "options": [
+            "Experienced workers would have to work more slowly",
+            "The trainees would need expensive phones",
+            "Too few employees are interested in training",
+            "The company has no room for a classroom"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 60390,
+          "spokenNumberMs": [
+            60120,
+            60660
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 72480
+        },
+        {
+          "questionNumber": 61,
+          "question": "Why does the man mention what smartphones can do?",
+          "options": [
+            "To argue that phones are a distraction on the factory floor",
+            "To show that recording training material is practical",
+            "To suggest buying a different production machine",
+            "To explain why a training video failed to upload"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 72480,
+          "spokenNumberMs": [
+            72020,
+            64180
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 88947,
+          "timingMethod": "decoded audio onset after pause"
+        }
+      ]
+    },
+    {
+      "documentId": "t02_062",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-62-64.mp3?_=42",
+      "imageUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/A%CC%89nh-ma%CC%80n-hi%CC%80nh-2026-04-14-lu%CC%81c-10.20.11%E2%80%AFSA.png",
+      "durationMs": 79804,
+      "audioSha256": "1239da23bdf06b4d9861f32181a25128e890ce2798c95af59e02b3c160227849",
+      "questions": [
+        {
+          "questionNumber": 62,
+          "question": "Where is the woman making the call?",
+          "options": [
+            "At an investor's office",
+            "At a hotel",
+            "At an airport",
+            "At the company's Chicago office"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            37140,
+            37160
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 48450
+        },
+        {
+          "questionNumber": 63,
+          "question": "Use the schedule. On which day would the woman rather meet with an investor?",
+          "options": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 48450,
+          "spokenNumberMs": [
+            48360,
+            48540
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 67670
+        },
+        {
+          "questionNumber": 64,
+          "question": "What good news does the man mention?",
+          "options": [
+            "The company has received an award for its community contributions",
+            "An investor has agreed to finance the company",
+            "A flight will depart earlier than expected",
+            "The Chicago office has hired new staff"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 67670,
+          "spokenNumberMs": [
+            66460,
+            67700
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 79804,
+          "timingMethod": "decoded audio onset after pause"
+        }
+      ]
+    },
+    {
+      "documentId": "t02_065",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-65-67.mp3?_=43",
+      "imageUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/A%CC%89nh-ma%CC%80n-hi%CC%80nh-2026-04-14-lu%CC%81c-10.21.27%E2%80%AFSA.png",
+      "durationMs": 90828,
+      "audioSha256": "1e6855a226faf0bf45e4df97822dae47bbaa4c3b80fa2717ee322f42cd81cefa",
+      "questions": [
+        {
+          "questionNumber": 65,
+          "question": "Where do the speakers most likely work?",
+          "options": [
+            "At a railway station",
+            "At a botanical garden",
+            "At a hotel reception desk",
+            "At a travel agency"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            45760,
+            45820
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 57310
+        },
+        {
+          "questionNumber": 66,
+          "question": "Use the site outline. Which web page would the man like to revise?",
+          "options": [
+            "Page 1",
+            "Page 2",
+            "Page 3",
+            "Page 4"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 57310,
+          "spokenNumberMs": [
+            57000,
+            57620
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 76730
+        },
+        {
+          "questionNumber": 67,
+          "question": "Why does the woman say the website change has to wait until Monday?",
+          "options": [
+            "The parking lot will be closed until then",
+            "The directions have to be translated first",
+            "The website designer is away on vacation",
+            "A software update is already in progress"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 76730,
+          "spokenNumberMs": [
+            76740,
+            76720
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 90828
+        }
+      ]
+    },
+    {
+      "documentId": "t02_068",
+      "part": 3,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-68-70.mp3?_=44",
+      "imageUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/A%CC%89nh-ma%CC%80n-hi%CC%80nh-2026-04-14-lu%CC%81c-10.22.15%E2%80%AFSA.png",
+      "durationMs": 82991,
+      "audioSha256": "ed5f2d1623fd90f2e38f5d10fde4b0bfde0e497045f4a1fc36d6c1752fc6036b",
+      "questions": [
+        {
+          "questionNumber": 68,
+          "question": "What news does the man share at the start of the conversation?",
+          "options": [
+            "Their bicycle-rack project has been approved",
+            "The train station has a new entrance",
+            "The department has already hired an installer",
+            "Riders have voted against adding more racks"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            38040,
+            38090
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 49735
+        },
+        {
+          "questionNumber": 69,
+          "question": "Use the station map. Which parking area will the new bike racks be near?",
+          "options": [
+            "The covered lot",
+            "The long-term lot",
+            "The short-term lot",
+            "The overflow lot"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 49735,
+          "spokenNumberMs": [
+            49340,
+            50130
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 69585
+        },
+        {
+          "questionNumber": 70,
+          "question": "Why will the woman contact several companies?",
+          "options": [
+            "To ask them to conduct a passenger survey",
+            "To buy used bicycles for the station",
+            "To request cost estimates",
+            "To find someone to repair the platform"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 69585,
+          "spokenNumberMs": [
+            69120,
+            70050
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 82991
+        }
+      ]
+    },
+    {
+      "documentId": "t02_071",
+      "part": 4,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-71-73.mp3?_=45",
+      "imageUrl": "",
+      "durationMs": 80405,
+      "audioSha256": "81352c220ad60b4ddbd9da41b9f2471c48016b698f6f421b8069efd3b0c5f7cb",
+      "questions": [
+        {
+          "questionNumber": 71,
+          "question": "What type of products does the business repair?",
+          "options": [
+            "Computers",
+            "Vehicles",
+            "Light fixtures",
+            "Kitchen appliances"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            41620,
+            41800
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 54910
+        },
+        {
+          "questionNumber": 72,
+          "question": "What special benefit does the speaker mention?",
+          "options": [
+            "Free pickup",
+            "Online scheduling",
+            "Extended warranties",
+            "A membership loyalty program"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 54910,
+          "spokenNumberMs": [
+            53860,
+            54920
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 67705,
+          "timingMethod": "decoded audio onset after pause"
+        },
+        {
+          "questionNumber": 73,
+          "question": "Why will a business close on Friday?",
+          "options": [
+            "For an inventory count",
+            "For employee training",
+            "For a company celebration",
+            "For equipment installation"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 67705,
+          "spokenNumberMs": [
+            67530,
+            67880
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 80405
+        }
+      ]
+    },
+    {
+      "documentId": "t02_074",
+      "part": 4,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-74-76.mp3?_=46",
+      "imageUrl": "",
+      "durationMs": 87353,
+      "audioSha256": "2a74e8705675cb635a18b368bfdaa22872fced4a3257f2e5604eded767ab605d",
+      "questions": [
+        {
+          "questionNumber": 74,
+          "question": "Who is Diego most likely to be?",
+          "options": [
+            "A laptop repair technician",
+            "A company accountant",
+            "An employee orientation facilitator",
+            "A customer service caller"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            47000,
+            47540
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 59865
+        },
+        {
+          "questionNumber": 75,
+          "question": "What can employees find in the binder?",
+          "options": [
+            "Their department's full file archive",
+            "The schedule for company deliveries",
+            "A list of employee benefits",
+            "Their usernames and temporary passwords"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 59865,
+          "spokenNumberMs": [
+            59840,
+            59890
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 73845
+        },
+        {
+          "questionNumber": 76,
+          "question": "What does the speaker say about the departmental files?",
+          "options": [
+            "Employees can access them only on company computers",
+            "Employees will receive printed copies at home",
+            "Employees must edit them during the session",
+            "Employees cannot open them until the next day"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 73845,
+          "spokenNumberMs": [
+            73420,
+            74270
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 87353
+        }
+      ]
+    },
+    {
+      "documentId": "t02_077",
+      "part": 4,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-77-79.mp3?_=47",
+      "imageUrl": "",
+      "durationMs": 73770,
+      "audioSha256": "fdc17fe531172d09763f74c5a2ddcac43b63357b84c3e67c0156e578c3bbf192",
+      "questions": [
+        {
+          "questionNumber": 77,
+          "question": "Where does the caller work?",
+          "options": [
+            "At a game manufacturing plant",
+            "At an amusement park",
+            "At a community library",
+            "At a computer repair office"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            35340,
+            35240
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 46875
+        },
+        {
+          "questionNumber": 78,
+          "question": "What does the caller say about the machine she ordered?",
+          "options": [
+            "It arrived with a damaged screen",
+            "It was delivered to the wrong address",
+            "It has been popular with visitors",
+            "It has already been returned"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 46875,
+          "spokenNumberMs": [
+            46820,
+            46930
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 60930
+        },
+        {
+          "questionNumber": 79,
+          "question": "What does the caller want the supplier to confirm?",
+          "options": [
+            "Whether a payment has been received",
+            "Whether her machine is still under warranty",
+            "Whether an existing order can be canceled",
+            "Whether a new game will be released soon"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 60930,
+          "spokenNumberMs": [
+            60840,
+            61020
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 73770
+        }
+      ]
+    },
+    {
+      "documentId": "t02_080",
+      "part": 4,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-80-82.mp3?_=48",
+      "imageUrl": "",
+      "durationMs": 83383,
+      "audioSha256": "815d79716a0ed9422ccd6a1829acc6de058ae160739fe862f5134618ab505d5f",
+      "questions": [
+        {
+          "questionNumber": 80,
+          "question": "What does the speaker's company make?",
+          "options": [
+            "Clothing",
+            "Computer accessories",
+            "Office furniture",
+            "Sporting equipment"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            45440,
+            46230
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 58615
+        },
+        {
+          "questionNumber": 81,
+          "question": "What does the speaker recommend?",
+          "options": [
+            "Reduce the number of products sold nearby",
+            "Begin manufacturing some products locally",
+            "Outsource all deliveries to one company",
+            "Close the distribution department"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 58615,
+          "spokenNumberMs": [
+            58180,
+            59050
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 70960
+        },
+        {
+          "questionNumber": 82,
+          "question": "What will happen at the next board meeting?",
+          "options": [
+            "The board will tour a completed factory",
+            "The sales team will introduce a new clothing line",
+            "A consultant will explain the advantages and disadvantages of possible factory locations",
+            "A customer will demonstrate a delivery app"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 70960,
+          "spokenNumberMs": [
+            70580,
+            71340
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 83383
+        }
+      ]
+    },
+    {
+      "documentId": "t02_083",
+      "part": 4,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-83-85.mp3?_=49",
+      "imageUrl": "",
+      "durationMs": 81685,
+      "audioSha256": "4e2623550f9a5f9d15e80d76c72476f026472fad08f324920fdf29fe544d846c",
+      "questions": [
+        {
+          "questionNumber": 83,
+          "question": "What is the main purpose of the announcement?",
+          "options": [
+            "To announce cheaper train fares",
+            "To hire new track workers",
+            "To promote a café opening",
+            "To inform passengers of delayed trains to Midway"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            40360,
+            40400
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 52595
+        },
+        {
+          "questionNumber": 84,
+          "question": "Why does the speaker mention a bus leaving in 15 minutes?",
+          "options": [
+            "To offer another way to reach Midway",
+            "To tell riders that the last bus has been canceled",
+            "To ask passengers to leave the station temporarily",
+            "To announce a schedule change for the repair crew"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 52595,
+          "spokenNumberMs": [
+            52360,
+            52830
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 68760
+        },
+        {
+          "questionNumber": 85,
+          "question": "What does the speaker remind passengers about?",
+          "options": [
+            "Where to collect a refund for a delayed train",
+            "Where and when food is available at the station",
+            "Which track the repair team is using",
+            "When tickets for a new train go on sale"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 68760,
+          "spokenNumberMs": [
+            68620,
+            68900
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 81685
+        }
+      ]
+    },
+    {
+      "documentId": "t02_086",
+      "part": 4,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-86-88.mp3?_=50",
+      "imageUrl": "",
+      "durationMs": 77610,
+      "audioSha256": "dd85d35415e195efcb33605ca4e5f8f9ebf9ddd2ffc3f89ba051c7c45d384a8a",
+      "questions": [
+        {
+          "questionNumber": 86,
+          "question": "Where does the caller most likely work?",
+          "options": [
+            "At a travel agency",
+            "At a railway information desk",
+            "At a design firm",
+            "At a university admissions office"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            39760,
+            39820
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 52175
+        },
+        {
+          "questionNumber": 87,
+          "question": "What did the caller email to the listener?",
+          "options": [
+            "A new employment contract",
+            "A schedule of holiday flights",
+            "Invoices for office furniture",
+            "Two proposed logo designs"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 52175,
+          "spokenNumberMs": [
+            52220,
+            52130
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 64750
+        },
+        {
+          "questionNumber": 88,
+          "question": "Why will the caller be unavailable next week?",
+          "options": [
+            "She will be on vacation",
+            "She will be moving to a new office",
+            "She will be attending a training program",
+            "She will be working on site for a different client"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 64750,
+          "spokenNumberMs": [
+            64420,
+            65080
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 77610
+        }
+      ]
+    },
+    {
+      "documentId": "t02_089",
+      "part": 4,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-89-91.mp3?_=51",
+      "imageUrl": "",
+      "durationMs": 94798,
+      "audioSha256": "5672fa61a28536458f1ef896c2e002f584415d2cc258a128eb8369cec80fdf5c",
+      "questions": [
+        {
+          "questionNumber": 89,
+          "question": "Who is most likely listening to the speaker?",
+          "options": [
+            "Passengers waiting for a train",
+            "Members of the press",
+            "Engine technicians",
+            "Applicants for jobs at the agency"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            53600,
+            53150
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 65495
+        },
+        {
+          "questionNumber": 90,
+          "question": "What does the speaker imply by saying that all their trains are at least ten years old?",
+          "options": [
+            "All of the trains should be upgraded before next year",
+            "The agency has already ordered new engines",
+            "None of the agency's trains is young enough for the upgrade to be economical",
+            "The trains examined by the consulting firm were leased"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 65495,
+          "spokenNumberMs": [
+            65460,
+            65530
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 80970
+        },
+        {
+          "questionNumber": 91,
+          "question": "What can the listeners request by email?",
+          "options": [
+            "A replacement train ticket",
+            "A recording of a job interview",
+            "A list of new train routes",
+            "A summary of the study's findings"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 80970,
+          "spokenNumberMs": [
+            80860,
+            81080
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 94798
+        }
+      ]
+    },
+    {
+      "documentId": "t02_092",
+      "part": 4,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-92-94.mp3?_=52",
+      "imageUrl": "",
+      "durationMs": 78341,
+      "audioSha256": "41d462abd872d78f547f649e5f5662ce8e52122313766c95c813029a573d3cf7",
+      "questions": [
+        {
+          "questionNumber": 92,
+          "question": "What change is the speaker proposing?",
+          "options": [
+            "Grow online sales",
+            "Modernize the payment system",
+            "Introduce a new line of products",
+            "Open more stores"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            38660,
+            38670
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 50640
+        },
+        {
+          "questionNumber": 93,
+          "question": "According to the speaker, what do customers complain about most?",
+          "options": [
+            "Long queues at checkout",
+            "Prices that are too high",
+            "Products that are not available",
+            "Staff who are not friendly"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 50640,
+          "spokenNumberMs": [
+            50580,
+            50700
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 64280
+        },
+        {
+          "questionNumber": 94,
+          "question": "Why does the speaker point out that this branch is the busiest?",
+          "options": [
+            "To ask for opinions",
+            "To praise employees",
+            "To show annoyance",
+            "To explain the reason for a decision"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 64280,
+          "spokenNumberMs": [
+            63860,
+            64700
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 78341
+        }
+      ]
+    },
+    {
+      "documentId": "t02_095",
+      "part": 4,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-95-97.mp3?_=53",
+      "imageUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/A%CC%89nh-ma%CC%80n-hi%CC%80nh-2026-04-14-lu%CC%81c-10.23.45%E2%80%AFSA.png",
+      "durationMs": 81711,
+      "audioSha256": "98da6cd84e0811fd5633282de46aa48f6bdcb2e0893f9e5962b929e7a7173e9c",
+      "questions": [
+        {
+          "questionNumber": 95,
+          "question": "What unusual feature does the tower have?",
+          "options": [
+            "A swimming pool on the roof",
+            "A train station beneath the building",
+            "A concert hall on the top floor",
+            "A garden inside the lobby"
+          ],
+          "correctAnswer": "D",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            34880,
+            34880
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 49350
+        },
+        {
+          "questionNumber": 96,
+          "question": "Use the tenant table. Which floors are set to be occupied in January?",
+          "options": [
+            "Floors 1–5",
+            "Floors 6–10",
+            "Floors 11–14",
+            "Floors 15–17"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 49350,
+          "spokenNumberMs": [
+            49120,
+            49580
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 68275
+        },
+        {
+          "questionNumber": 97,
+          "question": "What can people find on the website?",
+          "options": [
+            "A live video of the new lobby garden",
+            "The full recording of the interview with the CEO",
+            "An application form for office rentals",
+            "A calendar of January construction work"
+          ],
+          "correctAnswer": "B",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 68275,
+          "spokenNumberMs": [
+            68040,
+            68510
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 81711
+        }
+      ]
+    },
+    {
+      "documentId": "t02_098",
+      "part": 4,
+      "audioUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-98-100.mp3?_=54",
+      "imageUrl": "https://dethitracnghiem.vn/wp-content/uploads/2026/04/A%CC%89nh-ma%CC%80n-hi%CC%80nh-2026-04-14-lu%CC%81c-10.24.40%E2%80%AFSA.png",
+      "durationMs": 95634,
+      "audioSha256": "e97ef4d387493c6c5dfdedd22a05c18e8ade94bd55e549cdea5a73f3df32f7ed",
+      "questions": [
+        {
+          "questionNumber": 98,
+          "question": "Who is attending the meeting?",
+          "options": [
+            "Permit inspectors",
+            "New mining employees",
+            "Potential investors",
+            "Customers purchasing equipment"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 0,
+          "spokenNumberMs": [
+            52260,
+            51950
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 64885
+        },
+        {
+          "questionNumber": 99,
+          "question": "Use the table. Which site has been selected for the new mine?",
+          "options": [
+            "Site 1",
+            "Site 2",
+            "Site 3",
+            "Site 4"
+          ],
+          "correctAnswer": "C",
+          "questionSource": "current-practice-wording",
+          "opensAtMs": 64885,
+          "spokenNumberMs": [
+            64780,
+            64990
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 82935
+        },
+        {
+          "questionNumber": 100,
+          "question": "What does the company plan to do next?",
+          "options": [
+            "Apply for the required permits",
+            "Close its current silver mine",
+            "Announce the first shipment date",
+            "Repeat the analysis at all sites"
+          ],
+          "correctAnswer": "A",
+          "questionSource": "adapted-to-spoken-prompt",
+          "opensAtMs": 82935,
+          "spokenNumberMs": [
+            82740,
+            83130
+          ],
+          "timingNeedsListening": false,
+          "closesAtMs": 95634
+        }
+      ]
+    }
+  ]
+}
