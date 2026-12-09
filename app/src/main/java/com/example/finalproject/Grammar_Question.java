@@ -278,8 +278,8 @@ public class Grammar_Question extends AppCompatActivity {
                         if (question != null) listQuestions.add(question);
                     }
                     Collections.shuffle(listQuestions);
-                    if (listQuestions.size() > 30) {
-                        listQuestions = new ArrayList<>(listQuestions.subList(0, 30));
+                    if (listQuestions.size() > 20) {
+                        listQuestions = new ArrayList<>(listQuestions.subList(0, 20));
                     }
                     userAnswers.clear();
                     for (int i = 0; i < listQuestions.size(); i++) userAnswers.add("");
