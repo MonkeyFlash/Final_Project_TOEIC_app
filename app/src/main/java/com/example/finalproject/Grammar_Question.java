@@ -232,7 +232,7 @@ public class Grammar_Question extends AppCompatActivity {
 
         tvQuestionNumber.setText("Question " + (currentIndex + 1) + "/" + total);
         btnNext.setText(currentIndex == total - 1
-                ? (isReviewMode ? "Finish" : "Finish") : "Next");
+                ? (isReviewMode ? "Finish" : "Hoàn thành") : "Tiếp");
     }
 
     private void loadReviewData() {
