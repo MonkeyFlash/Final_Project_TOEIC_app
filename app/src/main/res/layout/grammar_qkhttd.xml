@@ -168,7 +168,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="Had + S + been + V-ing?"
+                android:text="Had + S + been + V-ing?\n•  Yes, S + had. / No, S + had + not"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />

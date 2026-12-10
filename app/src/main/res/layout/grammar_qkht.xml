@@ -128,7 +128,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="S + had + V3/PII / S + had been + N/Adj"
+                android:text="V(inf):  S + had + PII \nV(to be):  S + had been + N/Adj"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -148,7 +148,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="S + had + not + V3/PII / S + had + not + been + N/Adj"
+                android:text="V(inf):  S + had + not + PII \nV(to be):  S + had + not + been + N/Adj"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -168,7 +168,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="Had + S + V3/PII? / Had + S + been + N/Adj?"
+                android:text="V(inf):  Had + S + PII? / V(to be):  Had + S + been + N/Adj?\n•  Yes, S + had. / No, S + had + not"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />

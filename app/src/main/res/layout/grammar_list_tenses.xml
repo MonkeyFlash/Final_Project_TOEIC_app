@@ -89,7 +89,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="1"
                     android:textColor="#FFFFFF"
@@ -141,7 +141,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="2"
                     android:textColor="#FFFFFF"
@@ -193,7 +193,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="3"
                     android:textColor="#FFFFFF"
@@ -245,7 +245,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="4"
                     android:textColor="#FFFFFF"
@@ -297,7 +297,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="5"
                     android:textColor="#FFFFFF"
@@ -349,7 +349,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="6"
                     android:textColor="#FFFFFF"
@@ -401,7 +401,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="7"
                     android:textColor="#FFFFFF"
@@ -453,7 +453,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="8"
                     android:textColor="#FFFFFF"
@@ -505,7 +505,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="9"
                     android:textColor="#FFFFFF"
@@ -557,7 +557,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="10"
                     android:textColor="#FFFFFF"
@@ -609,7 +609,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="11"
                     android:textColor="#FFFFFF"
@@ -661,7 +661,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="12"
                     android:textColor="#FFFFFF"
@@ -713,7 +713,7 @@
                 <TextView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="@drawable/bg_card_blue"
+                    android:background="@drawable/bg_button_blue"
                     android:gravity="center"
                     android:text="13"
                     android:textColor="#FFFFFF"

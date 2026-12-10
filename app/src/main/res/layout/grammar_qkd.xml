@@ -128,7 +128,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="S + V2/ed / S + was/were + N/Adj"
+                android:text="V(inf):  S + V2/V-ed \nV(to be):   S + was/were + N/Adj"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -148,7 +148,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="S + did + not + V-inf / S + was/were + not + N/Adj"
+                android:text="V(inf):  S + did + not + V-inf \nV(to be):   S + was/were + not + N/Adj"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -168,7 +168,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="Did + S + V-inf? / Was/Were + S + N/Adj?"
+                android:text="V(inf):  Did + S + V-inf?\n• Yes, S + did. / No, S + didn't.\nV(to be):   Was/Were + S + N/Adj?\n• Yes, S + was/were. / No, S + was/were + not."
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
