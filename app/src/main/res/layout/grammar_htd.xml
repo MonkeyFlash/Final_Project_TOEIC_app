@@ -122,13 +122,41 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Động từ thường"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="S + V(s/es) +..."
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Động từ to be"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
                 android:id="@+id/tvAffirmative"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="V(inf): S + V(s/es) + O\nV(to be): S + am/is/are + N/Adj"
+                android:text="S + am/is/are + N/Adj"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -145,10 +173,37 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Động từ thường"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="V(inf):  S + do/does + not + V\nV(to be): S + am/is/are + not + N/Adj"
+                android:text="S + don't/doesn't (do/does + not) + V-inf +..."
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Động từ to be"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="S + am not/isn't/aren't (is/are + not) + N/Adj"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -165,10 +220,37 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Động từ thường"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="V(inf):   Do/Does + S + V?\n  • Yes, S + do/does / No, S + do/does + not\nV(to be):   Am/Is/Are + S + N/Adj?\n  • Yes, S + am/is/are / No, S + am/is/are + not"
+                android:text="Do/Does + S + V-inf +...?\n• Yes, S + do/does\n• No, S + don't/doesn't (do/does + not)"
+                android:textColor="@color/primary_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Động từ to be"
+                android:textColor="@color/text_dark"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="#EAF3FF"
+                android:padding="12dp"
+                android:text="Am/Is/Are + S + N/Adj?\n• Yes, S + am/is/are\n• No, S + am not/ isn't/aren't (is/are + not)"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
