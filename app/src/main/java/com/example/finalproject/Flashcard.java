@@ -19,10 +19,14 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 import java.util.Locale;
 
 public class Flashcard extends AppCompatActivity {
+
+    // Thời gian ôn lại (tính bằng mili-giây)
+    long THREE_DAYS_MS = 3L * 24 * 60 * 60 * 1000;
+    long FIFTEEN_MINUTES_MS = 15L * 60 * 1000;
+    long THREE_MINUTES_MS = 3L * 60 * 1000;
 
     // 1. Khai báo các view trên giao diện
     TextView btnBack, tvTopicTitle, tvWordProgress;
@@ -34,7 +38,8 @@ public class Flashcard extends AppCompatActivity {
 
     // 2. Dữ liệu và Firestore
     FirebaseFirestore db;
-    List<VocabularyItem> listWords = new ArrayList<>();
+    ArrayList<VocabularyItem> listWords = new ArrayList<>();
+    ArrayList<String> repeatedIds = new ArrayList<>(); // Lưu ID các từ đã được nhắc lại 1 lần
     int currentIndex = 0;
     int topicId = 1;
     String topicName = "";
@@ -116,23 +121,58 @@ public class Flashcard extends AppCompatActivity {
         // Nút loa: phát âm từ hiện tại
         btnSpeaker.setOnClickListener(v -> speakCurrentWord());
 
-        // 3 nút đánh giá mức độ nhớ: chuyển sang từ tiếp theo
-        btnEasy.setOnClickListener(v -> nextWord());
-        btnHard.setOnClickListener(v -> nextWord());
-        btnForgot.setOnClickListener(v -> nextWord());
+        // 3 nút đánh giá mức độ nhớ: lưu lên Firestore rồi chuyển thẻ
+        btnEasy.setOnClickListener(v -> saveRatingAndNext(true, "easy", THREE_DAYS_MS));
+        btnHard.setOnClickListener(v -> saveRatingAndNext(false, "hard", FIFTEEN_MINUTES_MS));
+        btnForgot.setOnClickListener(v -> saveRatingAndNext(false, "forgot", THREE_MINUTES_MS));
     }
 
-    // Tải từ vựng từ Firestore theo topicId (Giống cách viết của VocabList)
+    private void saveRatingAndNext(boolean learned, String status, long delayMs) {
+        if (listWords.isEmpty() || currentIndex >= listWords.size()) return;
+
+        VocabularyItem currentItem = listWords.get(currentIndex);
+        long nextReviewAt = System.currentTimeMillis() + delayMs;
+
+        // Nếu người dùng bấm Hard hoặc Can't Remember, chèn thẻ này lại phía sau để ôn lại 1 lần
+        if (!learned && currentItem.getId() != null && listWords.size() > 1) {
+            if (!repeatedIds.contains(currentItem.getId())) {
+                repeatedIds.add(currentItem.getId());
+                int insertPos = Math.min(currentIndex + 3, listWords.size());
+                listWords.add(insertPos, currentItem);
+            }
+        }
+
+        // Lưu tiến độ lên Firestore
+        VocabProgressHelper.saveWordProgress(
+                currentItem.getId(),
+                topicId,
+                currentItem.getWord(),
+                learned,
+                status,
+                nextReviewAt,
+                (success, errorMessage) -> {
+                    if (!success && errorMessage != null && !isFinishing()) {
+                        Toast.makeText(Flashcard.this, "Lỗi lưu tiến độ: " + errorMessage, Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
+
+        nextWord();
+    }
+
+    // Tải từ vựng từ Firestore theo topicId
     private void loadWordsFromDatabase() {
         db.collection("vocabulary")
                 .whereEqualTo("topic", topicId)
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     listWords.clear();
+                    repeatedIds.clear();
 
                     for (DocumentSnapshot document : queryDocumentSnapshots) {
                         VocabularyItem item = document.toObject(VocabularyItem.class);
                         if (item != null) {
+                            item.setId(document.getId());
                             listWords.add(item);
                         }
                     }

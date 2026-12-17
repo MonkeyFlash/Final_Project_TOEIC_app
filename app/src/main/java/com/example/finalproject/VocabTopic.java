@@ -2,6 +2,10 @@ package com.example.finalproject;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -19,8 +23,14 @@ public class VocabTopic extends AppCompatActivity {
     LinearLayout cardTopic1, cardTopic2, cardTopic3, cardTopic4, cardTopic5;
     TextView tvCountTopic1, tvCountTopic2, tvCountTopic3, tvCountTopic4, tvCountTopic5;
     ProgressBar progressTopic1, progressTopic2, progressTopic3, progressTopic4, progressTopic5;
+    EditText edtSearch;
+    TextView tvEmptySearch;
 
     FirebaseFirestore db;
+
+    // Mảng lưu tổng số từ và số từ đã học cho 5 chủ đề (chỉ số 1..5)
+    int[] totalWordsArr = new int[6];
+    int[] learnedWordsArr = new int[6];
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,13 +49,15 @@ public class VocabTopic extends AppCompatActivity {
 
         initViews();
         setupTopicClicks();
+        setupSearch();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // Cập nhật lại số lượng từ mỗi khi quay lại màn hình chủ đề
+        // Cập nhật lại tổng số từ và số từ đã học mỗi khi quay lại màn hình chủ đề
         loadWordCountsFromFirestore();
+        loadLearnedCountsFromFirestore();
     }
 
     private void initViews() {
@@ -66,6 +78,9 @@ public class VocabTopic extends AppCompatActivity {
         progressTopic3 = findViewById(R.id.progressTopic3);
         progressTopic4 = findViewById(R.id.progressTopic4);
         progressTopic5 = findViewById(R.id.progressTopic5);
+
+        edtSearch = findViewById(R.id.edtSearch);
+        tvEmptySearch = findViewById(R.id.tvEmptySearch);
     }
 
     private void setupTopicClicks() {
@@ -76,7 +91,48 @@ public class VocabTopic extends AppCompatActivity {
         cardTopic5.setOnClickListener(v -> openVocabList(5, "Human Resources"));
     }
 
-    // Đếm số lượng từ thực tế của từng topic từ Firebase
+    // Lắng nghe khi người dùng gõ chữ vào ô tìm kiếm chủ đề
+    private void setupSearch() {
+        edtSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filterTopics(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+    }
+
+    // Ẩn/hiện các thẻ chủ đề khớp với từ khóa tìm kiếm
+    private void filterTopics(String query) {
+        String key = query.trim().toLowerCase();
+
+        boolean show1 = "office & business".contains(key);
+        boolean show2 = "travel & airport".contains(key);
+        boolean show3 = "finance & banking".contains(key);
+        boolean show4 = "marketing".contains(key);
+        boolean show5 = "human resources".contains(key);
+
+        cardTopic1.setVisibility(show1 ? View.VISIBLE : View.GONE);
+        cardTopic2.setVisibility(show2 ? View.VISIBLE : View.GONE);
+        cardTopic3.setVisibility(show3 ? View.VISIBLE : View.GONE);
+        cardTopic4.setVisibility(show4 ? View.VISIBLE : View.GONE);
+        cardTopic5.setVisibility(show5 ? View.VISIBLE : View.GONE);
+
+        if (show1 || show2 || show3 || show4 || show5) {
+            tvEmptySearch.setVisibility(View.GONE);
+        } else {
+            tvEmptySearch.setVisibility(View.VISIBLE);
+        }
+    }
+
+    // Đếm tổng số từ vựng của từng chủ đề trên Firestore
     private void loadWordCountsFromFirestore() {
         countWordsForTopic(1, tvCountTopic1, progressTopic1);
         countWordsForTopic(2, tvCountTopic2, progressTopic2);
@@ -85,29 +141,45 @@ public class VocabTopic extends AppCompatActivity {
         countWordsForTopic(5, tvCountTopic5, progressTopic5);
     }
 
+    // Đếm số từ người dùng đã học của 5 chủ đề
+    private void loadLearnedCountsFromFirestore() {
+        VocabProgressHelper.loadLearnedCountsByTopic(counts -> {
+            learnedWordsArr = counts;
+            updateTopicUI(1, tvCountTopic1, progressTopic1);
+            updateTopicUI(2, tvCountTopic2, progressTopic2);
+            updateTopicUI(3, tvCountTopic3, progressTopic3);
+            updateTopicUI(4, tvCountTopic4, progressTopic4);
+            updateTopicUI(5, tvCountTopic5, progressTopic5);
+        });
+    }
+
     private void countWordsForTopic(int topicId, TextView tvCount, ProgressBar progressBar) {
         db.collection("vocabulary")
                 .whereEqualTo("topic", topicId)
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
-                    int totalWords = queryDocumentSnapshots.size();
-
-                    // Hiển thị số từ thực tế của chủ đề
-                    if (tvCount != null) {
-                        tvCount.setText(totalWords + " words");
-                    }
-
-                    // Tạm thời nếu chưa có cơ chế đánh dấu learned thì hiển thị số từ
-                    if (progressBar != null) {
-                        progressBar.setMax(totalWords > 0 ? totalWords : 1);
-                        progressBar.setProgress(0); // Chưa học từ nào
-                    }
+                    totalWordsArr[topicId] = queryDocumentSnapshots.size();
+                    updateTopicUI(topicId, tvCount, progressBar);
                 })
-                .addOnFailureListener(e -> {
-                    if (tvCount != null) {
-                        tvCount.setText("0 words");
-                    }
-                });
+                .addOnFailureListener(e -> tvCount.setText("0 words"));
+    }
+
+    // Hiển thị "X words · Y learned" và thanh tiến độ
+    private void updateTopicUI(int topicId, TextView tvCount, ProgressBar progressBar) {
+        int totalWords = totalWordsArr[topicId];
+        int learned = learnedWordsArr[topicId];
+        if (learned > totalWords) {
+            learned = totalWords;
+        }
+
+        tvCount.setText(totalWords + " words · " + learned + " learned");
+
+        if (totalWords > 0) {
+            progressBar.setMax(totalWords);
+        } else {
+            progressBar.setMax(1);
+        }
+        progressBar.setProgress(learned);
     }
 
     private void openVocabList(int topicId, String topicName) {
