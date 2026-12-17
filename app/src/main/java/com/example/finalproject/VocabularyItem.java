@@ -1,8 +1,14 @@
 package com.example.finalproject;
 
+import com.google.firebase.firestore.Exclude;
 import com.google.firebase.firestore.PropertyName;
 
 public class VocabularyItem {
+    @Exclude
+    private String id;
+    @Exclude
+    private boolean learned;
+
     @PropertyName("POS")
     private String POS;
     private String audio;
@@ -25,6 +31,26 @@ public class VocabularyItem {
         this.pronunciation = pronunciation;
         this.topic = topic;
         this.word = word;
+    }
+
+    @Exclude
+    public String getId() {
+        return id;
+    }
+
+    @Exclude
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    @Exclude
+    public boolean isLearned() {
+        return learned;
+    }
+
+    @Exclude
+    public void setLearned(boolean learned) {
+        this.learned = learned;
     }
 
     @PropertyName("POS")

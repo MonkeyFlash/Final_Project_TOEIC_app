@@ -40,14 +40,17 @@
                 android:textSize="14sp" />
 
             <TextView
+                android:id="@+id/tvLearnedBadge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:background="@drawable/bg_card_green"
+                android:background="@drawable/bg_status_new"
+                android:clickable="true"
+                android:focusable="true"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="5dp"
-                android:text="Learned"
-                android:textColor="#159B4B"
+                android:text="Mark learned"
+                android:textColor="#2585F7"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
