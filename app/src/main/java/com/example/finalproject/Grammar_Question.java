@@ -46,6 +46,7 @@ public class Grammar_Question extends AppCompatActivity {
     int currentIndex = 0;
     boolean answerSelected = false;
     boolean isReviewMode = false;
+    boolean isFinishingQuiz = false;
     String lessonId;
 
     @Override
@@ -267,6 +268,43 @@ public class Grammar_Question extends AppCompatActivity {
         displayQuestion();
     }
 
+    // kiểm tra các câu hỏi trước khi đưa vào danh sách luyện tập
+
+    private boolean isValidQuestion(Question question) {
+        if (question == null) {
+            return false;
+        }
+
+        // Kiểm tra nội dung câu hỏi
+        if (question.getQuestion() == null ||
+                question.getQuestion().trim().isEmpty()) {
+            return false;
+        }
+
+        // Kiểm tra 4 lựa chọn
+        if (question.getOptionA() == null || question.getOptionA().trim().isEmpty() ||
+                question.getOptionB() == null || question.getOptionB().trim().isEmpty() ||
+                question.getOptionC() == null || question.getOptionC().trim().isEmpty() ||
+                question.getOptionD() == null || question.getOptionD().trim().isEmpty()) {
+            return false;
+        }
+
+        // Kiểm tra đáp án đúng phải là A, B, C hoặc D
+        String correctAnswer = question.getCorrectAnswer();
+
+        if (correctAnswer == null) {
+            return false;
+        }
+
+        correctAnswer = correctAnswer.trim();
+
+        return correctAnswer.equalsIgnoreCase("A") ||
+                correctAnswer.equalsIgnoreCase("B") ||
+                correctAnswer.equalsIgnoreCase("C") ||
+                correctAnswer.equalsIgnoreCase("D");
+    }
+
+
     private void questionFromDatabase() {
         db.collection("grammar_questions")
                 .whereEqualTo("lessonId", lessonId)
@@ -275,7 +313,10 @@ public class Grammar_Question extends AppCompatActivity {
                     listQuestions.clear();
                     for (DocumentSnapshot document : queryDocumentSnapshots) {
                         Question question = document.toObject(Question.class);
-                        if (question != null) listQuestions.add(question);
+
+                        if (isValidQuestion(question)) {
+                            listQuestions.add(question);
+                        }
                     }
                     Collections.shuffle(listQuestions);
                     if (listQuestions.size() > 20) {
@@ -323,6 +364,12 @@ public class Grammar_Question extends AppCompatActivity {
     }
 
     private void finishQuiz() {
+
+        if (isFinishingQuiz) {
+            return;
+        }
+
+        isFinishingQuiz = true;
         int total = listQuestions.size();
         int correct = calculateScore();
         int answered = 0;

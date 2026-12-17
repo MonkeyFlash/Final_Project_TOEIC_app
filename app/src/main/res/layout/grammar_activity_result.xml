@@ -242,7 +242,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:background="@drawable/bg_card_blue"
-                android:text="Quay về trang chủ"
+                android:text="Quay về bài học"
                 android:textAllCaps="false"
                 android:textColor="#1976ED"
                 android:textSize="16sp"

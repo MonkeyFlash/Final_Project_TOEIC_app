@@ -148,7 +148,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="S + have/has + not + been + V-ing"
+                android:text="S + haven't/hasn't (have/has + not) + been + V-ing"
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -168,7 +168,7 @@
                 android:layout_marginTop="6dp"
                 android:background="#EAF3FF"
                 android:padding="12dp"
-                android:text="Have/Has + S + been + V-ing?\n• Yes, S + have/has. / No, S + have/has + not."
+                android:text="Have/Has + S + been + V-ing?\n• Yes, S + have/has.\n• No, S + haven't/hasn't (have/has + not)."
                 android:textColor="@color/primary_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
