@@ -233,9 +233,9 @@ public class Grammar_Question extends AppCompatActivity {
             checkAnswer(savedAnswer);
         }
 
-        tvQuestionNumber.setText("Question " + (currentIndex + 1) + "/" + total);
+        tvQuestionNumber.setText("Câu hỏi " + (currentIndex + 1) + "/" + total);
         btnNext.setText(currentIndex == total - 1
-                ? (isReviewMode ? "Finish" : "Hoàn thành") : "Tiếp");
+                ? (isReviewMode ? "Kết thúc" : "Hoàn thành") : "Tiếp");
     }
 
     private void loadReviewData() {
