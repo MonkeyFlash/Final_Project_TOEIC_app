@@ -6,53 +6,483 @@
     android:orientation="vertical"
     android:background="#F0F7FF">
 
-    <TextView
-        android:id="@+id/btnBack"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@drawable/bg_blue_gradient"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="16dp"
-        android:text="@string/listening_mock_back"
-        android:textColor="#FFFFFF"
-        android:textSize="20sp" />
-
+    <!-- HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:background="@drawable/bg_white_card"
+        android:layout_height="155dp"
         android:orientation="vertical"
+        android:background="@drawable/bg_blue_gradient"
         android:padding="20dp">
 
-        <TextView
+        <!-- TITLE BAR -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/listening_mock_title"
-            android:textColor="#143054"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:layout_height="55dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <TextView
+                android:id="@+id/btnBack"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:gravity="center"
+                android:text="‹"
+                android:textColor="#FFFFFF"
+                android:textSize="32sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="MOCK TEST"
+                android:textColor="#FFFFFF"
+                android:textSize="23sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="45dp"
+                android:layout_height="1dp" />
+
+        </LinearLayout>
+
+        <!-- SUBTITLE -->
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/listening_mock_sample"
-            android:textColor="#455B78"
+            android:layout_height="35dp"
+            android:gravity="center"
+            android:text="TOEIC Test · Parts 1–7"
+            android:textColor="#FFFFFF"
             android:textSize="16sp" />
 
-        <Button
-            android:id="@+id/btnListeningMock"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/listening_mock_open" />
-
-        <Button
-            android:id="@+id/btnListeningMockFull"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:text="@string/listening_mock_full_open" />
     </LinearLayout>
+
+    <!-- MAIN CONTENT -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- SECTION TITLE -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:text="Danh sách Đề thi thử (Mock Tests)"
+                android:textColor="#101B42"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <!-- TEST 1 -->
+            <LinearLayout
+                android:id="@+id/itemTest1"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:elevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="75dp"
+                    android:layout_height="86dp"
+                    android:background="@drawable/bg_primary_button"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TEST"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="01"
+                        android:textColor="#FFFFFF"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="TOEIC Full Practice Test 1"
+                        android:textColor="#101B42"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="200 Questions · 120 Minutes"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Full Mock Test · Listening &amp; Reading"
+                        android:textColor="#2585F7"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#2585F7"
+                    android:textSize="30sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- TEST 2 -->
+            <LinearLayout
+                android:id="@+id/itemTest2"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:elevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="75dp"
+                    android:layout_height="86dp"
+                    android:background="@drawable/bg_primary_button"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TEST"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="02"
+                        android:textColor="#FFFFFF"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="TOEIC Full Practice Test 2"
+                        android:textColor="#101B42"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="200 Questions · 120 Minutes"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Full Mock Test · Listening &amp; Reading"
+                        android:textColor="#2585F7"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#2585F7"
+                    android:textSize="30sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- TEST 3 -->
+            <LinearLayout
+                android:id="@+id/itemTest3"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:elevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="75dp"
+                    android:layout_height="86dp"
+                    android:background="@drawable/bg_primary_button"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TEST"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="03"
+                        android:textColor="#FFFFFF"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="TOEIC Full Practice Test 3"
+                        android:textColor="#101B42"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="200 Questions · 120 Minutes"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Full Mock Test · Listening &amp; Reading"
+                        android:textColor="#2585F7"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#2585F7"
+                    android:textSize="30sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- TEST 4 -->
+            <LinearLayout
+                android:id="@+id/itemTest4"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:elevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="75dp"
+                    android:layout_height="86dp"
+                    android:background="@drawable/bg_primary_button"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TEST"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="04"
+                        android:textColor="#FFFFFF"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="TOEIC Full Practice Test 4"
+                        android:textColor="#101B42"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="200 Questions · 120 Minutes"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Full Mock Test · Listening &amp; Reading"
+                        android:textColor="#2585F7"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#2585F7"
+                    android:textSize="30sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- TEST 5 -->
+            <LinearLayout
+                android:id="@+id/itemTest5"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_white_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:elevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="75dp"
+                    android:layout_height="86dp"
+                    android:background="@drawable/bg_primary_button"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TEST"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="05"
+                        android:textColor="#FFFFFF"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="TOEIC Full Practice Test 5"
+                        android:textColor="#101B42"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="200 Questions · 120 Minutes"
+                        android:textColor="#596783"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Full Mock Test · Listening &amp; Reading"
+                        android:textColor="#2585F7"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textColor="#2585F7"
+                    android:textSize="30sp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
 </LinearLayout>
