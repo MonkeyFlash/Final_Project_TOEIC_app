@@ -34,14 +34,6 @@
                     android:textSize="21sp"
                     android:textStyle="bold" />
 
-                <ImageView
-                    android:id="@+id/btnSettings"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_alignParentEnd="true"
-                    android:src="@android:drawable/ic_menu_preferences"
-                    android:contentDescription="Settings" />
-
             </RelativeLayout>
 
             <ImageView
@@ -315,16 +307,6 @@
             android:paddingHorizontal="14dp">
 
             <!-- Edit Profile -->
-            <TextView
-                android:id="@+id/menuEditProfile"
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:drawableStart="@android:drawable/ic_menu_edit"
-                android:drawablePadding="15dp"
-                android:gravity="center_vertical"
-                android:text="Edit Profile                         ›"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp" />
 
             <View
                 android:layout_width="match_parent"
@@ -332,16 +314,6 @@
                 android:background="#E5EAF2" />
 
             <!-- Study Reminder -->
-            <TextView
-                android:id="@+id/menuReminder"
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:drawableStart="@android:drawable/ic_lock_idle_alarm"
-                android:drawablePadding="15dp"
-                android:gravity="center_vertical"
-                android:text="Study Reminder                   ›"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp" />
 
             <View
                 android:layout_width="match_parent"
@@ -349,16 +321,6 @@
                 android:background="#E5EAF2" />
 
             <!-- Language -->
-            <TextView
-                android:id="@+id/menuLanguage"
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:drawableStart="@android:drawable/ic_menu_manage"
-                android:drawablePadding="15dp"
-                android:gravity="center_vertical"
-                android:text="Language                 English  ›"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp" />
 
             <View
                 android:layout_width="match_parent"
@@ -367,16 +329,6 @@
 
 
             <!-- Help Center -->
-            <TextView
-                android:id="@+id/menuHelp"
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:drawableStart="@android:drawable/ic_menu_help"
-                android:drawablePadding="15dp"
-                android:gravity="center_vertical"
-                android:text="Help Center                         ›"
-                android:textColor="@color/text_dark"
-                android:textSize="15sp" />
 
             <View
                 android:layout_width="match_parent"

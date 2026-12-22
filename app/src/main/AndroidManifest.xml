@@ -15,11 +15,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FinalProject">
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Login"
+            android:name=".auth.Login"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -29,67 +29,67 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".Register"
+            android:name=".auth.Register"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".VocabTopic"
+            android:name=".vocab.VocabTopic"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Flashcard"
+            android:name=".vocab.Flashcard"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".GrammarTopic"
+            android:name=".grammar.GrammarTopic"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".GrammarLesson"
+            android:name=".grammar.GrammarLesson"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Profile"
+            android:name=".ui.Profile"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".TestResult"
+            android:name=".test.TestResult"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".VocabList"
+            android:name=".vocab.VocabList"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".VocabQuiz"
+            android:name=".vocab.VocabQuiz"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ListeningList"
+            android:name=".listening.ListeningList"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ReadingList"
+            android:name=".reading.ReadingList"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".TestList"
+            android:name=".test.TestList"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ListeningLearn"
+            android:name=".listening.ListeningLearn"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ReadingLearn"
+            android:name=".reading.ReadingLearn"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".TesstLearn"
+            android:name=".test.TesstLearn"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Stats"
+            android:name=".ui.Stats"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <!-- <activity -->
@@ -97,54 +97,64 @@
         <!-- android:exported="false" -->
         <!-- android:windowSoftInputMode="adjustResize" /> -->
         <activity
-            android:name=".Part5"
+            android:name=".reading.Part5"
             android:exported="false"
             android:theme="@style/Theme.FinalProject"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Part5_Question"
+            android:name=".reading.Part5_Question"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Part5_Result"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".ListeningIntro" android:exported="false" />
-        <activity android:name=".ListeningMock" android:exported="false"
-            android:configChanges="orientation|screenSize|keyboardHidden" />
-        <activity android:name=".ListeningResult" android:exported="false" />
-        <activity
-            android:name=".Part6"
+            android:name=".reading.Part5_Result"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Part6_Question"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Part6_Result"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".GrammarLessonDetailActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Grammar_Question"
+            android:name=".listening.ListeningIntro"
             android:exported="false" />
         <activity
-            android:name=".Grammar_Result"
+            android:name=".listening.ListeningMock"
+            android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false" />
         <activity
-            android:name=".Part7"
+            android:name=".listening.ListeningResult"
+            android:exported="false" />
+        <activity
+            android:name=".reading.Part6"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Part7_Question"
+            android:name=".reading.Part6_Question"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Part7_Result"
+            android:name=".reading.Part6_Result"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".grammar.GrammarLessonDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".grammar.Grammar_Question"
+            android:exported="false" />
+        <activity
+            android:name=".grammar.Grammar_Result"
+            android:exported="false" />
+        <activity
+            android:name=".reading.Part7"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".reading.Part7_Question"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".reading.Part7_Result"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".test.TestPart"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
