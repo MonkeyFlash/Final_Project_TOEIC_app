@@ -9,10 +9,10 @@
     <!-- HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="155dp"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/bg_blue_gradient"
-        android:padding="20dp">
+        android:padding="16dp">
 
         <!-- TITLE BAR -->
         <LinearLayout
@@ -46,14 +46,66 @@
 
         </LinearLayout>
 
-        <!-- SUBTITLE -->
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="35dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="TOEIC Listening &amp; Reading · Parts 1–7"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp" />
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/test_listening_label"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvListeningTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="40dp"
+                android:background="#66FFFFFF" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/test_reading_label"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvReadingTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
 
     </LinearLayout>
 
@@ -71,21 +123,20 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- SECTION TITLE -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="14dp"
-                android:text="Choose a part to practice"
+                android:text="Select a Part to Practice"
                 android:textColor="#101B42"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <!-- PART 1: PHOTOGRAPHS -->
+            <!-- PART 1 -->
             <LinearLayout
                 android:id="@+id/itemPart1"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="110dp"
                 android:layout_marginBottom="12dp"
                 android:background="@drawable/bg_white_card"
                 android:gravity="center_vertical"
@@ -95,7 +146,7 @@
 
                 <LinearLayout
                     android:layout_width="75dp"
-                    android:layout_height="100dp"
+                    android:layout_height="86dp"
                     android:background="@drawable/bg_primary_button"
                     android:gravity="center"
                     android:orientation="vertical">
@@ -105,7 +156,7 @@
                         android:layout_height="wrap_content"
                         android:text="PART"
                         android:textColor="#FFFFFF"
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -113,25 +164,16 @@
                         android:layout_height="wrap_content"
                         android:text="1"
                         android:textColor="#FFFFFF"
-                        android:textSize="32sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
-
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="▧"
-                    android:textColor="#101B42"
-                    android:textSize="27sp"
-                    android:gravity="center" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="14dp"
                     android:orientation="vertical">
 
                     <TextView
@@ -139,34 +181,38 @@
                         android:layout_height="wrap_content"
                         android:text="Photographs"
                         android:textColor="#101B42"
-                        android:textSize="17sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="Look at a photo, choose the best description"
+                        android:layout_marginTop="4dp"
+                        android:text="Listening Part 1 · Photo descriptions"
                         android:textColor="#596783"
                         android:textSize="13sp" />
 
                 </LinearLayout>
 
                 <TextView
-                    android:layout_width="20dp"
+                    android:id="@+id/tvStatusPart1"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="#2585F7"
-                    android:textSize="30sp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="Chưa làm"
+                    android:textColor="#757575"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
                     android:gravity="center" />
 
             </LinearLayout>
 
-            <!-- PART 2: QUESTION RESPONSE -->
+            <!-- PART 2 -->
             <LinearLayout
                 android:id="@+id/itemPart2"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="110dp"
                 android:layout_marginBottom="12dp"
                 android:background="@drawable/bg_white_card"
                 android:gravity="center_vertical"
@@ -176,7 +222,7 @@
 
                 <LinearLayout
                     android:layout_width="75dp"
-                    android:layout_height="100dp"
+                    android:layout_height="86dp"
                     android:background="@drawable/bg_primary_button"
                     android:gravity="center"
                     android:orientation="vertical">
@@ -186,7 +232,7 @@
                         android:layout_height="wrap_content"
                         android:text="PART"
                         android:textColor="#FFFFFF"
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -194,25 +240,16 @@
                         android:layout_height="wrap_content"
                         android:text="2"
                         android:textColor="#FFFFFF"
-                        android:textSize="32sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
-
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="☏"
-                    android:textColor="#101B42"
-                    android:textSize="27sp"
-                    android:gravity="center" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="14dp"
                     android:orientation="vertical">
 
                     <TextView
@@ -220,34 +257,38 @@
                         android:layout_height="wrap_content"
                         android:text="Question–Response"
                         android:textColor="#101B42"
-                        android:textSize="17sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="Choose the best reply to a question"
+                        android:layout_marginTop="4dp"
+                        android:text="Listening Part 2 · Short Q&amp;A"
                         android:textColor="#596783"
                         android:textSize="13sp" />
 
                 </LinearLayout>
 
                 <TextView
-                    android:layout_width="20dp"
+                    android:id="@+id/tvStatusPart2"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="#2585F7"
-                    android:textSize="30sp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="Chưa làm"
+                    android:textColor="#757575"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
                     android:gravity="center" />
 
             </LinearLayout>
 
-            <!-- PART 3: CONVERSATIONS -->
+            <!-- PART 3 -->
             <LinearLayout
                 android:id="@+id/itemPart3"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="110dp"
                 android:layout_marginBottom="12dp"
                 android:background="@drawable/bg_white_card"
                 android:gravity="center_vertical"
@@ -257,7 +298,7 @@
 
                 <LinearLayout
                     android:layout_width="75dp"
-                    android:layout_height="100dp"
+                    android:layout_height="86dp"
                     android:background="@drawable/bg_primary_button"
                     android:gravity="center"
                     android:orientation="vertical">
@@ -267,7 +308,7 @@
                         android:layout_height="wrap_content"
                         android:text="PART"
                         android:textColor="#FFFFFF"
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -275,25 +316,16 @@
                         android:layout_height="wrap_content"
                         android:text="3"
                         android:textColor="#FFFFFF"
-                        android:textSize="32sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
-
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="♧"
-                    android:textColor="#101B42"
-                    android:textSize="27sp"
-                    android:gravity="center" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="14dp"
                     android:orientation="vertical">
 
                     <TextView
@@ -301,34 +333,38 @@
                         android:layout_height="wrap_content"
                         android:text="Conversations"
                         android:textColor="#101B42"
-                        android:textSize="17sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="Short conversations between 2–3 people"
+                        android:layout_marginTop="4dp"
+                        android:text="Listening Part 3 · Short conversations"
                         android:textColor="#596783"
                         android:textSize="13sp" />
 
                 </LinearLayout>
 
                 <TextView
-                    android:layout_width="20dp"
+                    android:id="@+id/tvStatusPart3"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="#2585F7"
-                    android:textSize="30sp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="Chưa làm"
+                    android:textColor="#757575"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
                     android:gravity="center" />
 
             </LinearLayout>
 
-            <!-- PART 4: TALKS -->
+            <!-- PART 4 -->
             <LinearLayout
                 android:id="@+id/itemPart4"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="110dp"
                 android:layout_marginBottom="12dp"
                 android:background="@drawable/bg_white_card"
                 android:gravity="center_vertical"
@@ -338,7 +374,7 @@
 
                 <LinearLayout
                     android:layout_width="75dp"
-                    android:layout_height="100dp"
+                    android:layout_height="86dp"
                     android:background="@drawable/bg_primary_button"
                     android:gravity="center"
                     android:orientation="vertical">
@@ -348,7 +384,7 @@
                         android:layout_height="wrap_content"
                         android:text="PART"
                         android:textColor="#FFFFFF"
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -356,25 +392,16 @@
                         android:layout_height="wrap_content"
                         android:text="4"
                         android:textColor="#FFFFFF"
-                        android:textSize="32sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
-
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="♩"
-                    android:textColor="#101B42"
-                    android:textSize="27sp"
-                    android:gravity="center" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="14dp"
                     android:orientation="vertical">
 
                     <TextView
@@ -382,34 +409,38 @@
                         android:layout_height="wrap_content"
                         android:text="Talks"
                         android:textColor="#101B42"
-                        android:textSize="17sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="Short talks by a single speaker"
+                        android:layout_marginTop="4dp"
+                        android:text="Listening Part 4 · Short talks"
                         android:textColor="#596783"
                         android:textSize="13sp" />
 
                 </LinearLayout>
 
                 <TextView
-                    android:layout_width="20dp"
+                    android:id="@+id/tvStatusPart4"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="#2585F7"
-                    android:textSize="30sp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="Chưa làm"
+                    android:textColor="#757575"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
                     android:gravity="center" />
 
             </LinearLayout>
 
-            <!-- PART 5: INCOMPLETE SENTENCES -->
+            <!-- PART 5 -->
             <LinearLayout
                 android:id="@+id/itemPart5"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="110dp"
                 android:layout_marginBottom="12dp"
                 android:background="@drawable/bg_white_card"
                 android:gravity="center_vertical"
@@ -419,7 +450,7 @@
 
                 <LinearLayout
                     android:layout_width="75dp"
-                    android:layout_height="100dp"
+                    android:layout_height="86dp"
                     android:background="@drawable/bg_primary_button"
                     android:gravity="center"
                     android:orientation="vertical">
@@ -429,7 +460,7 @@
                         android:layout_height="wrap_content"
                         android:text="PART"
                         android:textColor="#FFFFFF"
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -437,25 +468,16 @@
                         android:layout_height="wrap_content"
                         android:text="5"
                         android:textColor="#FFFFFF"
-                        android:textSize="32sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
-
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="☷"
-                    android:textColor="#101B42"
-                    android:textSize="27sp"
-                    android:gravity="center" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="14dp"
                     android:orientation="vertical">
 
                     <TextView
@@ -463,34 +485,38 @@
                         android:layout_height="wrap_content"
                         android:text="Incomplete Sentences"
                         android:textColor="#101B42"
-                        android:textSize="17sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="Fill in the missing word · 30 questions"
+                        android:layout_marginTop="4dp"
+                        android:text="Reading Part 5 · Fill in missing words"
                         android:textColor="#596783"
                         android:textSize="13sp" />
 
                 </LinearLayout>
 
                 <TextView
-                    android:layout_width="20dp"
+                    android:id="@+id/tvStatusPart5"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="#2585F7"
-                    android:textSize="30sp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="Chưa làm"
+                    android:textColor="#757575"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
                     android:gravity="center" />
 
             </LinearLayout>
 
-            <!-- PART 6: TEXT COMPLETION -->
+            <!-- PART 6 -->
             <LinearLayout
                 android:id="@+id/itemPart6"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="110dp"
                 android:layout_marginBottom="12dp"
                 android:background="@drawable/bg_white_card"
                 android:gravity="center_vertical"
@@ -500,7 +526,7 @@
 
                 <LinearLayout
                     android:layout_width="75dp"
-                    android:layout_height="100dp"
+                    android:layout_height="86dp"
                     android:background="@drawable/bg_primary_button"
                     android:gravity="center"
                     android:orientation="vertical">
@@ -510,7 +536,7 @@
                         android:layout_height="wrap_content"
                         android:text="PART"
                         android:textColor="#FFFFFF"
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -518,25 +544,16 @@
                         android:layout_height="wrap_content"
                         android:text="6"
                         android:textColor="#FFFFFF"
-                        android:textSize="32sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
-
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="📝"
-                    android:textColor="#101B42"
-                    android:textSize="27sp"
-                    android:gravity="center" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="14dp"
                     android:orientation="vertical">
 
                     <TextView
@@ -544,34 +561,38 @@
                         android:layout_height="wrap_content"
                         android:text="Text Completion"
                         android:textColor="#101B42"
-                        android:textSize="17sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="Complete short texts and emails · 30 questions"
+                        android:layout_marginTop="4dp"
+                        android:text="Reading Part 6 · Text passages"
                         android:textColor="#596783"
-                        android:textSize="15sp" />
+                        android:textSize="13sp" />
 
                 </LinearLayout>
 
                 <TextView
-                    android:layout_width="20dp"
+                    android:id="@+id/tvStatusPart6"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="#2585F7"
-                    android:textSize="30sp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="Chưa làm"
+                    android:textColor="#757575"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
                     android:gravity="center" />
 
             </LinearLayout>
 
-            <!-- PART 7: READING COMPREHENSION -->
+            <!-- PART 7 -->
             <LinearLayout
                 android:id="@+id/itemPart7"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="110dp"
                 android:layout_marginBottom="12dp"
                 android:background="@drawable/bg_white_card"
                 android:gravity="center_vertical"
@@ -581,7 +602,7 @@
 
                 <LinearLayout
                     android:layout_width="75dp"
-                    android:layout_height="100dp"
+                    android:layout_height="86dp"
                     android:background="@drawable/bg_primary_button"
                     android:gravity="center"
                     android:orientation="vertical">
@@ -591,7 +612,7 @@
                         android:layout_height="wrap_content"
                         android:text="PART"
                         android:textColor="#FFFFFF"
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -599,25 +620,16 @@
                         android:layout_height="wrap_content"
                         android:text="7"
                         android:textColor="#FFFFFF"
-                        android:textSize="32sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                 </LinearLayout>
-
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="📖"
-                    android:textColor="#101B42"
-                    android:textSize="27sp"
-                    android:gravity="center" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="14dp"
                     android:orientation="vertical">
 
                     <TextView
@@ -625,28 +637,46 @@
                         android:layout_height="wrap_content"
                         android:text="Reading Comprehension"
                         android:textColor="#101B42"
-                        android:textSize="17sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="Single, double and triple passages · 30 questions"
+                        android:layout_marginTop="4dp"
+                        android:text="Reading Part 7 · Multiple passages"
                         android:textColor="#596783"
-                        android:textSize="15sp" />
+                        android:textSize="13sp" />
 
                 </LinearLayout>
 
                 <TextView
-                    android:layout_width="20dp"
+                    android:id="@+id/tvStatusPart7"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="#2585F7"
-                    android:textSize="30sp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="6dp"
+                    android:text="Chưa làm"
+                    android:textColor="#757575"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
                     android:gravity="center" />
 
             </LinearLayout>
+
+            <!-- SUBMIT BUTTON -->
+            <Button
+                android:id="@+id/btnSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="24dp"
+                android:backgroundTint="#2585F7"
+                android:text="Nộp bài"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:elevation="3dp" />
 
         </LinearLayout>
 
