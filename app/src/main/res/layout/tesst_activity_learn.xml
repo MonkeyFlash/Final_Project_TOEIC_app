@@ -195,15 +195,6 @@
                         android:textSize="15sp"
                         android:textStyle="bold"/>
 
-                    <TextView
-                        android:id="@+id/btnBookmark"
-                        android:layout_width="35dp"
-                        android:layout_height="35dp"
-                        android:gravity="center"
-                        android:text="♧"
-                        android:textColor="#1678EF"
-                        android:textSize="24sp"/>
-
                 </LinearLayout>
 
                 <!-- ANSWERS -->

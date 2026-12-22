@@ -17,6 +17,11 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.finalproject.R;
 
 import java.util.Locale;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class TestPart extends AppCompatActivity {
     private TextView tvListeningTimer, tvReadingTimer;
@@ -52,7 +57,11 @@ public class TestPart extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        if (testId > 0) showTimers();
+
+        if (testId > 0) {
+            showTimers();
+            updateStatus();
+        }
     }
 
     private void showTimers() {
@@ -92,6 +101,29 @@ public class TestPart extends AppCompatActivity {
 
         itemPart6.setOnClickListener(v -> ReadingTimer.startTimer(this, testId));
         itemPart7.setOnClickListener(v -> ReadingTimer.startTimer(this, testId));
+    }
+    private void updateStatus() {
+
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+
+        String uid = user == null ? "guest" : user.getUid();
+
+        String key = "MockTest_" + uid + "_" + testId + "_part5";
+
+        SharedPreferences pref = getSharedPreferences(key, MODE_PRIVATE);
+
+        if (pref.contains("totalCount")) {
+
+            tvStatusPart5.setText("✓");
+            tvStatusPart5.setTextColor(Color.parseColor("#16A34A"));
+            tvStatusPart5.setTextSize(24);
+
+        } else {
+
+            tvStatusPart5.setText("Chưa làm");
+            tvStatusPart5.setTextColor(Color.parseColor("#757575"));
+            tvStatusPart5.setTextSize(13);
+        }
     }
 
     private void initViews() {
