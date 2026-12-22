@@ -42,11 +42,11 @@ public class GrammarLesson extends AppCompatActivity {
         ganSuKienTenBai(R.id.tenseFuturePerfectContinuous, R.layout.grammar_tlhttd, "future_perfect_continuous");
 
         // Khớp với id mới trên grammar_list_word_forms.xml
-        ganSuKienTenBai(R.id.Noun, R.layout.grammar_danh_tu, "noun");
+        ganSuKienTenBai(R.id.Noun, R.layout.grammar_danh_tu, "nouns");
         ganSuKienTenBai(R.id.Verb, R.layout.grammar_dong_tu, "verb_forms");
         ganSuKienTenBai(R.id.ModalVerbs, R.layout.grammar_dong_tu_khuyet_thieu, "modal_verbs");
         ganSuKienTenBai(R.id.Adjective, R.layout.grammar_tinh_tu, "adjectives");
-        ganSuKienTenBai(R.id.Adverb, R.layout.grammar_trang_tu, "adverb");
+        ganSuKienTenBai(R.id.Adverb, R.layout.grammar_trang_tu, "adverbs");
 
     }
 
