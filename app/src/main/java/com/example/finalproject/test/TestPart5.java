@@ -1,10 +1,14 @@
 package com.example.finalproject.test;
 
-import android.os.CountDownTimer;
 import android.os.Bundle;
+import android.os.CountDownTimer;
+import android.view.View;
+import android.widget.RadioButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -12,11 +16,29 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.finalproject.R;
+import com.example.finalproject.model.Question;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class TestPart5 extends AppCompatActivity {
     private CountDownTimer countdown;
+    private AlertDialog submitDialog;
+    private int testId, currentIndex;
+    private boolean submitted;
+    private TextView tvQuestion, tvQuestionNumber, btnNext, btnPrevious;
+    private TextView tvAnswerA, tvAnswerB, tvAnswerC, tvAnswerD;
+    private RadioButton rbA, rbB, rbC, rbD;
+
+    private final ArrayList<Question> listQuestions = new ArrayList<>();
+    private final ArrayList<String> questionIds = new ArrayList<>();
+    // Lưu lựa chọn theo ID câu hỏi, kể cả khi xoay màn hình.
+    private Bundle userAnswers = new Bundle();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,18 +50,230 @@ public class TestPart5 extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+
+        testId = getIntent().getIntExtra("testId", -1);
+        if (testId <= 0) {
+            finish();
+            return;
+        }
+        if (savedInstanceState != null && savedInstanceState.containsKey("answers")) {
+            userAnswers = savedInstanceState.getBundle("answers");
+            currentIndex = savedInstanceState.getInt("index");
+        }
+
+        initViews();
+        setupNavigation();
+        answer();
+        questionFromDatabase();
+    }
+
+    private void initViews() {
+        tvQuestion = findViewById(R.id.tvQuestion);
+        tvQuestionNumber = findViewById(R.id.tvQuestionNumber);
+        tvAnswerA = findViewById(R.id.tvAnswerA);
+        tvAnswerB = findViewById(R.id.tvAnswerB);
+        tvAnswerC = findViewById(R.id.tvAnswerC);
+        tvAnswerD = findViewById(R.id.tvAnswerD);
+        rbA = findViewById(R.id.rbA);
+        rbB = findViewById(R.id.rbB);
+        rbC = findViewById(R.id.rbC);
+        rbD = findViewById(R.id.rbD);
+        btnNext = findViewById(R.id.btnNext);
+        btnPrevious = findViewById(R.id.btnPrevious);
+        findViewById(R.id.explanationBox).setVisibility(View.GONE);
+    }
+
+    private void setupNavigation() {
+        findViewById(R.id.btnBack).setOnClickListener(v -> showSubmitDialog());
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                showSubmitDialog();
+            }
+        });
+
+        btnPrevious.setOnClickListener(v -> {
+            if (currentIndex > 0) {
+                currentIndex--;
+                displayQuestion();
+            }
+        });
+
+        btnNext.setOnClickListener(v -> {
+            if (listQuestions.isEmpty()) {
+                questionFromDatabase();
+            } else if (currentIndex < listQuestions.size() - 1) {
+                currentIndex++;
+                displayQuestion();
+            } else {
+                showSubmitDialog();
+            }
+        });
+    }
+
+    private void answer() {
+        findViewById(R.id.optionA).setOnClickListener(v -> selectAnswer("A"));
+        findViewById(R.id.optionB).setOnClickListener(v -> selectAnswer("B"));
+        findViewById(R.id.optionC).setOnClickListener(v -> selectAnswer("C"));
+        findViewById(R.id.optionD).setOnClickListener(v -> selectAnswer("D"));
+    }
+
+    private void selectAnswer(String choice) {
+        if (submitted || listQuestions.isEmpty() || ReadingTimer.getTimeLeft(this, testId) == 0) return;
+        userAnswers.putString(questionIds.get(currentIndex), choice);
+        showSelection(choice);
+    }
+
+    private void showSelection(String choice) {
+        rbA.setChecked("A".equals(choice));
+        rbB.setChecked("B".equals(choice));
+        rbC.setChecked("C".equals(choice));
+        rbD.setChecked("D".equals(choice));
+    }
+
+    private void displayQuestion() {
+        Question q = listQuestions.get(currentIndex);
+        tvQuestion.setText(q.getQuestion());
+        tvAnswerA.setText(q.getOptionA());
+        tvAnswerB.setText(q.getOptionB());
+        tvAnswerC.setText(q.getOptionC());
+        tvAnswerD.setText(q.getOptionD());
+        showSelection(userAnswers.getString(questionIds.get(currentIndex)));
+        tvQuestionNumber.setText("Question " + (currentIndex + 1) + "/" + listQuestions.size());
+        btnPrevious.setEnabled(currentIndex > 0);
+        btnPrevious.setAlpha(currentIndex > 0 ? 1f : 0.5f);
+        btnNext.setText(currentIndex == listQuestions.size() - 1 ? "Nộp bài" : "Next");
+    }
+
+    private void questionFromDatabase() {
+        tvQuestionNumber.setText("Part 5");
+        tvQuestion.setText("Đang tải câu hỏi...");
+        findViewById(R.id.rgAnswers).setVisibility(View.GONE);
+        btnPrevious.setEnabled(false);
+        btnNext.setEnabled(false);
+        btnNext.setText("...");
+
+        FirebaseFirestore.getInstance().collection("mock_test_part5")
+                .whereEqualTo("testId", testId)
+                .get()
+                .addOnSuccessListener(snapshot -> {
+                    if (isFinishing() || isDestroyed() || submitted) return;
+                    List<DocumentSnapshot> docs = new ArrayList<>(snapshot.getDocuments());
+                    // Nếu thiếu số thứ tự, giữ thứ tự ID mặc định của Firestore.
+                    docs.sort((a, b) -> Long.compare(questionNumber(a), questionNumber(b)));
+                    for (DocumentSnapshot doc : docs) {
+                        Question q;
+                        try {
+                            q = doc.toObject(Question.class);
+                        } catch (RuntimeException e) {
+                            showLoadError("Sai dữ liệu câu hỏi " + doc.getId());
+                            return;
+                        }
+                        if (q == null || q.getQuestion() == null || q.getOptionA() == null
+                                || q.getOptionB() == null || q.getOptionC() == null || q.getOptionD() == null
+                                || q.getCorrectAnswer() == null || !q.getCorrectAnswer().trim().matches("[a-dA-D]")) {
+                            showLoadError("Kiểm tra lại câu hỏi " + doc.getId());
+                            return;
+                        }
+                        listQuestions.add(q);
+                        questionIds.add(doc.getId());
+                        if (listQuestions.size() == 30) break;
+                    }
+                    if (listQuestions.isEmpty()) {
+                        showLoadError("Đề " + testId + " chưa có câu hỏi Part 5.");
+                        return;
+                    }
+                    if (submitDialog != null) submitDialog.dismiss();
+                    currentIndex = Math.min(currentIndex, listQuestions.size() - 1);
+                    findViewById(R.id.rgAnswers).setVisibility(View.VISIBLE);
+                    btnNext.setEnabled(true);
+                    displayQuestion();
+                })
+                .addOnFailureListener(e -> {
+                    if (!isFinishing() && !isDestroyed() && !submitted) {
+                        showLoadError("Không tải được câu hỏi. Vui lòng thử lại.");
+                    }
+                });
+    }
+
+    private long questionNumber(DocumentSnapshot doc) {
+        Object number = doc.get("questionNumber");
+        return number instanceof Number ? ((Number) number).longValue() : Long.MAX_VALUE;
+    }
+
+    private void showLoadError(String message) {
+        listQuestions.clear();
+        questionIds.clear();
+        tvQuestion.setText(message);
+        btnNext.setText("Tải lại");
+        btnNext.setEnabled(true);
+    }
+
+    private void showSubmitDialog() {
+        if (submitted || (submitDialog != null && submitDialog.isShowing())) return;
+        boolean empty = listQuestions.isEmpty();
+        submitDialog = new AlertDialog.Builder(this)
+                .setTitle(empty ? "Chưa tải được đề" : "Nộp bài")
+                .setMessage(empty ? "Thoát mà không ghi điểm?" :
+                        "Bạn cần nộp bài trước khi thoát. Bạn có muốn nộp bài không?")
+                .setNegativeButton("Tiếp tục làm bài", null)
+                .setPositiveButton(empty ? "Thoát" : "Nộp bài", (dialog, which) -> {
+                    if (empty) finish();
+                    else submitTest();
+                }).show();
+    }
+
+    private int calculateScore() {
+        int correct = 0;
+        for (int i = 0; i < listQuestions.size(); i++) {
+            String choice = userAnswers.getString(questionIds.get(i), "");
+            if (choice.equalsIgnoreCase(listQuestions.get(i).getCorrectAnswer().trim())) {
+                correct++;
+            }
+        }
+        return correct;
+    }
+
+    private void submitTest() {
+        if (submitted) return;
+        submitted = true;
+        if (submitDialog != null) submitDialog.dismiss();
+        if (countdown != null) countdown.cancel();
+
+        if (!listQuestions.isEmpty()) {
+            int total = listQuestions.size();
+            int correct = calculateScore();
+            int unanswered = 0;
+            for (String id : questionIds) {
+                if (!userAnswers.containsKey(id)) unanswered++;
+            }
+            int wrong = total - correct - unanswered;
+
+            FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+            String uid = user == null ? "guest" : user.getUid();
+            String key = "MockTest_" + uid + "_" + testId + "_part5";
+            getSharedPreferences(key, MODE_PRIVATE).edit()
+                    .putInt("correctCount", correct)
+                    .putInt("wrongCount", wrong)
+                    .putInt("unansweredCount", unanswered)
+                    .putInt("totalCount", total)
+                    .apply();
+            Toast.makeText(this, "Đã nộp Part 5", Toast.LENGTH_SHORT).show();
+        }
+        finish();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        outState.putBundle("answers", userAnswers);
+        outState.putInt("index", currentIndex);
+        super.onSaveInstanceState(outState);
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        int testId = getIntent().getIntExtra("testId", -1);
-        if (testId <= 0) {
-            finish();
-            return;
-        }
-
+        if (testId <= 0 || submitted) return;
         TextView timer = findViewById(R.id.tvTimer);
         long remaining = ReadingTimer.getTimeLeft(this, testId);
         countdown = new CountDownTimer(remaining, 1000) {
@@ -54,7 +288,7 @@ public class TestPart5 extends AppCompatActivity {
                 timer.setText("00:00");
                 Toast.makeText(TestPart5.this,
                         R.string.reading_time_up, Toast.LENGTH_SHORT).show();
-                finish();
+                submitTest();
             }
         }.start();
     }
