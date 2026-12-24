@@ -110,6 +110,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".listening.ListeningMultiIntro"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".listening.ListeningIntro"
             android:exported="false" />
         <activity

@@ -4,14 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F0F7FF">
+    android:background="@color/listening_surface">
 
     <!-- HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="155dp"
         android:orientation="vertical"
-        android:background="@drawable/bg_blue_gradient"
+        android:background="@drawable/bg_listening_blue_gradient"
         android:padding="20dp">
 
         <!-- TITLE BAR -->
@@ -35,7 +35,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="Listening Practice"
+                android:text="Listening YBM"
                 android:textColor="#FFFFFF"
                 android:textSize="23sp"
                 android:textStyle="bold" />
@@ -51,7 +51,7 @@
             android:layout_width="match_parent"
             android:layout_height="35dp"
             android:gravity="center"
-            android:text="TOEIC Listening · Parts 1–4"
+            android:text="Đề 01–10 · Part 1–4"
             android:textColor="#FFFFFF"
             android:textSize="16sp" />
 
@@ -75,7 +75,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="96dp"
-                android:background="@drawable/bg_white_card"
+                android:background="@drawable/bg_listening_card"
                 android:orientation="horizontal"
                 android:gravity="center"
                 android:padding="8dp"
@@ -94,15 +94,15 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0/0"
-                        android:textColor="#2585F7"
+                        android:textColor="@color/listening_accent"
                         android:textSize="25sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Questions"
-                        android:textColor="#596783"
+                        android:text="Câu đúng / Tổng số"
+                        android:textColor="@color/listening_secondary_text"
                         android:textSize="14sp" />
 
                 </LinearLayout>
@@ -110,7 +110,7 @@
                 <View
                     android:layout_width="1dp"
                     android:layout_height="60dp"
-                    android:background="#DCE5F2" />
+                    android:background="@color/listening_divider" />
 
                 <!-- ACCURACY -->
                 <LinearLayout
@@ -125,31 +125,41 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0%"
-                        android:textColor="#2585F7"
+                        android:textColor="@color/listening_accent"
                         android:textSize="25sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Accuracy"
-                        android:textColor="#596783"
+                        android:text="Tỷ lệ đúng tích lũy"
+                        android:textColor="@color/listening_secondary_text"
                         android:textSize="14sp" />
 
                 </LinearLayout>
 
             </LinearLayout>
 
-            <!-- SECTION TITLE -->
-            <TextView
+            <Button
+                android:id="@+id/listeningCombined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:layout_marginBottom="14dp"
-                android:text="Choose a part"
-                android:textColor="#101B42"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="16dp"
+                android:text="Luyện kết hợp"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/listeningFull"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Luyện toàn bộ · 100 câu"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/listeningByPart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false" />
 
             <!-- PART 1: PHOTOGRAPHS -->
             <LinearLayout
@@ -157,7 +167,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="140dp"
                 android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_white_card"
+                android:background="@drawable/bg_listening_card"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="12dp"
@@ -166,7 +176,7 @@
                 <LinearLayout
                     android:layout_width="75dp"
                     android:layout_height="100dp"
-                    android:background="@drawable/bg_primary_button"
+                    android:background="@drawable/bg_listening_primary_button"
                     android:gravity="center"
                     android:orientation="vertical">
 
@@ -193,7 +203,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:text="▧"
-                    android:textColor="#101B42"
+                    android:textColor="@color/listening_text"
                     android:textSize="27sp"
                     android:gravity="center" />
 
@@ -208,7 +218,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Photographs"
-                        android:textColor="#101B42"
+                        android:textColor="@color/listening_text"
                         android:textSize="17sp"
                         android:textStyle="bold" />
 
@@ -217,7 +227,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:text="Look at a photo, choose the best description"
-                        android:textColor="#596783"
+                        android:textColor="@color/listening_secondary_text"
                         android:textSize="12sp" />
 
                     <ProgressBar
@@ -228,8 +238,8 @@
                         android:layout_marginTop="12dp"
                         android:max="100"
                         android:progress="0"
-                        android:progressTint="#2585F7"
-                        android:progressBackgroundTint="#E4ECF7"
+                        android:progressTint="@color/listening_accent"
+                        android:progressBackgroundTint="@color/listening_divider"
                 android:visibility="gone" />
 
                     <TextView
@@ -238,7 +248,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:text="Luyện tập demo"
-                        android:textColor="#596783"
+                        android:textColor="@color/listening_secondary_text"
                         android:textSize="13sp" />
 
                 </LinearLayout>
@@ -247,7 +257,7 @@
                     android:layout_width="20dp"
                     android:layout_height="wrap_content"
                     android:text="›"
-                    android:textColor="#2585F7"
+                    android:textColor="@color/listening_accent"
                     android:textSize="30sp"
                     android:gravity="center" />
 
@@ -259,7 +269,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="140dp"
                 android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_white_card"
+                android:background="@drawable/bg_listening_card"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="12dp"
@@ -268,7 +278,7 @@
                 <LinearLayout
                     android:layout_width="75dp"
                     android:layout_height="100dp"
-                    android:background="@drawable/bg_primary_button"
+                    android:background="@drawable/bg_listening_primary_button"
                     android:gravity="center"
                     android:orientation="vertical">
 
@@ -295,7 +305,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:text="☏"
-                    android:textColor="#101B42"
+                    android:textColor="@color/listening_text"
                     android:textSize="27sp"
                     android:gravity="center" />
 
@@ -310,7 +320,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Question–Response"
-                        android:textColor="#101B42"
+                        android:textColor="@color/listening_text"
                         android:textSize="17sp"
                         android:textStyle="bold" />
 
@@ -319,7 +329,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:text="Choose the best reply to a question"
-                        android:textColor="#596783"
+                        android:textColor="@color/listening_secondary_text"
                         android:textSize="12sp" />
 
                     <ProgressBar
@@ -330,8 +340,8 @@
                         android:layout_marginTop="12dp"
                         android:max="100"
                         android:progress="0"
-                        android:progressTint="#2585F7"
-                        android:progressBackgroundTint="#E4ECF7"
+                        android:progressTint="@color/listening_accent"
+                        android:progressBackgroundTint="@color/listening_divider"
                 android:visibility="gone" />
 
                     <TextView
@@ -340,7 +350,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:text="Luyện tập demo"
-                        android:textColor="#596783"
+                        android:textColor="@color/listening_secondary_text"
                         android:textSize="13sp" />
 
                 </LinearLayout>
@@ -349,7 +359,7 @@
                     android:layout_width="20dp"
                     android:layout_height="wrap_content"
                     android:text="›"
-                    android:textColor="#2585F7"
+                    android:textColor="@color/listening_accent"
                     android:textSize="30sp"
                     android:gravity="center" />
 
@@ -361,7 +371,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="140dp"
                 android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_white_card"
+                android:background="@drawable/bg_listening_card"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="12dp"
@@ -370,7 +380,7 @@
                 <LinearLayout
                     android:layout_width="75dp"
                     android:layout_height="100dp"
-                    android:background="@drawable/bg_primary_button"
+                    android:background="@drawable/bg_listening_primary_button"
                     android:gravity="center"
                     android:orientation="vertical">
 
@@ -397,7 +407,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:text="♧"
-                    android:textColor="#101B42"
+                    android:textColor="@color/listening_text"
                     android:textSize="27sp"
                     android:gravity="center" />
 
@@ -412,7 +422,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Conversations"
-                        android:textColor="#101B42"
+                        android:textColor="@color/listening_text"
                         android:textSize="17sp"
                         android:textStyle="bold" />
 
@@ -421,7 +431,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:text="Short conversations between 2–3 people"
-                        android:textColor="#596783"
+                        android:textColor="@color/listening_secondary_text"
                         android:textSize="12sp" />
 
                     <ProgressBar
@@ -432,8 +442,8 @@
                         android:layout_marginTop="12dp"
                         android:max="100"
                         android:progress="0"
-                        android:progressTint="#2585F7"
-                        android:progressBackgroundTint="#E4ECF7"
+                        android:progressTint="@color/listening_accent"
+                        android:progressBackgroundTint="@color/listening_divider"
                 android:visibility="gone" />
 
                     <TextView
@@ -442,7 +452,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:text="Luyện tập demo"
-                        android:textColor="#596783"
+                        android:textColor="@color/listening_secondary_text"
                         android:textSize="13sp" />
 
                 </LinearLayout>
@@ -451,7 +461,7 @@
                     android:layout_width="20dp"
                     android:layout_height="wrap_content"
                     android:text="›"
-                    android:textColor="#2585F7"
+                    android:textColor="@color/listening_accent"
                     android:textSize="30sp"
                     android:gravity="center" />
 
@@ -463,7 +473,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="140dp"
                 android:layout_marginBottom="12dp"
-                android:background="@drawable/bg_white_card"
+                android:background="@drawable/bg_listening_card"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="12dp"
@@ -472,7 +482,7 @@
                 <LinearLayout
                     android:layout_width="75dp"
                     android:layout_height="100dp"
-                    android:background="@drawable/bg_primary_button"
+                    android:background="@drawable/bg_listening_primary_button"
                     android:gravity="center"
                     android:orientation="vertical">
 
@@ -499,7 +509,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:text="♩"
-                    android:textColor="#101B42"
+                    android:textColor="@color/listening_text"
                     android:textSize="27sp"
                     android:gravity="center" />
 
@@ -514,7 +524,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Talks"
-                        android:textColor="#101B42"
+                        android:textColor="@color/listening_text"
                         android:textSize="17sp"
                         android:textStyle="bold" />
 
@@ -523,7 +533,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:text="Short talks by a single speaker"
-                        android:textColor="#596783"
+                        android:textColor="@color/listening_secondary_text"
                         android:textSize="12sp" />
 
                     <ProgressBar
@@ -534,8 +544,8 @@
                         android:layout_marginTop="12dp"
                         android:max="100"
                         android:progress="0"
-                        android:progressTint="#2585F7"
-                        android:progressBackgroundTint="#E4ECF7"
+                        android:progressTint="@color/listening_accent"
+                        android:progressBackgroundTint="@color/listening_divider"
                 android:visibility="gone" />
 
                     <TextView
@@ -544,7 +554,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:text="Luyện tập demo"
-                        android:textColor="#596783"
+                        android:textColor="@color/listening_secondary_text"
                         android:textSize="13sp" />
 
                 </LinearLayout>
@@ -553,7 +563,7 @@
                     android:layout_width="20dp"
                     android:layout_height="wrap_content"
                     android:text="›"
-                    android:textColor="#2585F7"
+                    android:textColor="@color/listening_accent"
                     android:textSize="30sp"
                     android:gravity="center" />
 

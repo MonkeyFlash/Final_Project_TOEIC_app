@@ -15,6 +15,7 @@ import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.bumptech.glide.Glide;
@@ -275,6 +276,8 @@ public class ListeningMock extends AppCompatActivity {
             RadioButton option = new RadioButton(this);
             option.setId(View.generateViewId());
             option.setText(unit.part < 3 ? letter : letter + "  " + question.option(i));
+            option.setTextColor(ContextCompat.getColorStateList(this, R.color.listening_field_text));
+            option.setButtonTintList(ContextCompat.getColorStateList(this, R.color.listening_choice));
             option.setMinHeight(dp(46));
             option.setEnabled(false);
             options.addView(option, new RadioGroup.LayoutParams(unit.part < 3 ? 0 : -1, -2,
@@ -367,7 +370,7 @@ public class ListeningMock extends AppCompatActivity {
         TextView view = new TextView(this);
         view.setText(label);
         view.setTextSize(size);
-        view.setTextColor(0xff143054);
+        view.setTextColor(getColor(R.color.listening_text));
         view.setPadding(0, dp(8), 0, dp(8));
         return view;
     }

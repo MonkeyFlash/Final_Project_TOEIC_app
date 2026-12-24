@@ -1,22 +1,28 @@
 package com.example.finalproject.listening;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.finalproject.R;
 
 public class ListeningList extends AppCompatActivity {
 
+    private static final int[] PART_ITEMS = {R.id.itemPart1, R.id.itemPart2, R.id.itemPart3, R.id.itemPart4};
+    private boolean partsExpanded;
     TextView tvTotalQuestions, tvAccuracy;
+    private ListeningStats stats;
+    private final ListeningStats.Observer renderStats = (correct, total) -> {
+        tvTotalQuestions.setText(correct + "/" + total);
+        tvAccuracy.setText((total > 0 ? (long) (100.0 * correct / total) : 0) + "%");
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +36,7 @@ public class ListeningList extends AppCompatActivity {
             return insets;
         });
 
+        partsExpanded = savedInstanceState != null && savedInstanceState.getBoolean("partsExpanded");
         initViews();
         setupEvents();
     }
@@ -43,36 +50,45 @@ public class ListeningList extends AppCompatActivity {
     }
 
     private void setupEvents() {
-        int[] ids = {R.id.itemPart1, R.id.itemPart2, R.id.itemPart3, R.id.itemPart4};
-        for (int i = 0; i < ids.length; i++) {
+        findViewById(R.id.listeningCombined).setOnClickListener(v -> openMulti(false));
+        findViewById(R.id.listeningFull).setOnClickListener(v -> openMulti(true));
+        findViewById(R.id.listeningByPart).setOnClickListener(v -> {
+            partsExpanded = !partsExpanded;
+            renderParts();
+        });
+        for (int i = 0; i < PART_ITEMS.length; i++) {
             final int part = i + 1;
-            if (findViewById(ids[i]) != null) {
-                findViewById(ids[i]).setOnClickListener(v -> startActivity(
-                        new Intent(this, ListeningIntro.class).putExtra("part", part)));
-            }
+            findViewById(PART_ITEMS[i]).setOnClickListener(v -> startActivity(
+                    new Intent(this, ListeningIntro.class).putExtra("part", part)));
         }
+        renderParts();
+    }
+
+    private void openMulti(boolean full) {
+        startActivity(new Intent(this, ListeningMultiIntro.class).putExtra(ListeningMultiIntro.EXTRA_FULL, full));
+    }
+
+    private void renderParts() {
+        for (int id : PART_ITEMS) findViewById(id).setVisibility(partsExpanded ? View.VISIBLE : View.GONE);
+        ((TextView) findViewById(R.id.listeningByPart)).setText(
+                partsExpanded ? "Luyện từng Part ▴" : "Luyện từng Part ▾");
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        out.putBoolean("partsExpanded", partsExpanded);
+        super.onSaveInstanceState(out);
     }
 
     @Override
-    protected void onResume() {
-        super.onResume();
-        loadListeningStats();
+    protected void onStart() {
+        super.onStart();
+        stats = ListeningStats.get(this);
+        stats.observe(renderStats);
     }
 
-    private void loadListeningStats() {
-        SharedPreferences pref = getSharedPreferences("ListeningStats", MODE_PRIVATE);
-        int total = pref.getInt("total_questions", 0);
-        int correct = pref.getInt("total_correct", 0);
-
-        if (tvTotalQuestions != null && tvAccuracy != null) {
-            if (total > 0) {
-                int accuracy = (correct * 100) / total;
-                tvTotalQuestions.setText(correct + "/" + total);
-                tvAccuracy.setText(accuracy + "%");
-            } else {
-                tvTotalQuestions.setText("0/0");
-                tvAccuracy.setText("0%");
-            }
-        }
+    @Override
+    protected void onStop() {
+        stats.remove(renderStats);
+        super.onStop();
     }
 }

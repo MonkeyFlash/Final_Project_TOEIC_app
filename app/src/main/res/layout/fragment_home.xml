@@ -280,7 +280,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Listening"
+                        android:text="Listening YBM"
                         android:textColor="#101B42"
                         android:textSize="16sp"
                         android:textStyle="bold"
@@ -289,7 +289,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Train listening skills"
+                        android:text="Đề 01–10 · Part 1–4"
                         android:textColor="#596783"
                         android:textSize="11sp" />
 
@@ -369,13 +369,6 @@
                         android:textColor="#101B42"
                         android:textSize="16sp"
                         android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/listening_mock_sample"
-                        android:textColor="#596783"
-                        android:textSize="11sp" />
 
                 </LinearLayout>
 

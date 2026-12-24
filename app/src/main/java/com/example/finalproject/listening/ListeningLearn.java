@@ -1,51 +1,86 @@
 package com.example.finalproject.listening;
 
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.target.Target;
 import com.example.finalproject.R;
+
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.Objects;
+import java.util.UUID;
 
 public class ListeningLearn extends AppCompatActivity {
+    private static final int READ_MS = 10_000;
+    private final Handler clock = new Handler(Looper.getMainLooper());
     private ListeningAttempt attempt;
     private String attemptId;
+    private String statsAttemptId, statsOwner;
     private ArrayList<String> answers;
     private int index;
+    private int breakTarget = -1;
+    private int filter;
     private int[] positions;
-    private boolean playerStarted;
+    private int[] readingLeft;
+    private boolean[] started;
+    private boolean[] completed;
+    private boolean[] positionLost;
+    private long readingDeadline;
+    private long startedAt;
+    private boolean active;
     private boolean review;
+    private boolean replayAllowed;
+    private boolean ready;
+    private boolean imageReady, imageFailed;
+    private int imageRequest;
+    private boolean playing;
+    private boolean resumePlayback;
+    private boolean startingPlayback;
+    private boolean submitted;
+    private boolean transcriptOpen;
+    private boolean translationOpen;
     private float speed = 1f;
+    private float swipeX, swipeY;
+    private boolean swipeCandidate;
+    private String playerMessage;
     private ListeningAudioPlayer audio;
-    private TextView play, audioStatus, audioTime;
+    private TextView play, audioStatus, audioTime, listenNow;
     private SeekBar seek;
     private final int[] optionIds = {R.id.optionA, R.id.optionB, R.id.optionC, R.id.optionD};
     private final int[] radioIds = {R.id.rbA, R.id.rbB, R.id.rbC, R.id.rbD};
     private final int[] textIds = {R.id.tvAnswerA, R.id.tvAnswerB, R.id.tvAnswerC, R.id.tvAnswerD};
+    private final Runnable tick = this::updateReading;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        WindowCompat.enableEdgeToEdge(getWindow());
-        setContentView(R.layout.listening_activity_learn);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom); return insets;
-        });
-        Bundle input = state != null ? state : getIntent().getExtras();
+        Bundle input = state == null ? getIntent().getExtras() : state;
         attempt = ListeningAttempt.read(this, input);
         if (attempt == null || !attempt.isValid()) {
             Toast.makeText(this, "Không khôi phục được lượt luyện. Hãy mở bài lại.", Toast.LENGTH_LONG).show();
@@ -53,170 +88,583 @@ public class ListeningLearn extends AppCompatActivity {
             return;
         }
         attemptId = input.getString(ListeningAttempt.EXTRA_ID);
+        statsAttemptId = attemptId != null ? attemptId : input.getString("statsAttemptId");
+        if (statsAttemptId == null) statsAttemptId = UUID.randomUUID().toString();
         answers = input.getStringArrayList("answers");
         if (answers == null || answers.size() != attempt.questionCount()) {
             answers = new ArrayList<>();
             for (int i = 0; i < attempt.questionCount(); i++) answers.add("");
         }
-        index = Math.max(0, Math.min(input.getInt("index", 0), attempt.questionCount() - 1));
-        review = input.getBoolean("review", false);
-        positions = input.getIntArray("positions");
-        if (positions == null || positions.length != attempt.unitCount()) positions = new int[attempt.unitCount()];
+        index = Math.max(0, Math.min(input.getInt("index"), attempt.questionCount() - 1));
+        breakTarget = input.getInt("breakTarget", -1);
+        filter = input.getInt("filter", -1);
+        review = input.getBoolean("review");
+        if (!review) statsOwner = state == null ? ListeningStats.currentUid() : state.getString("statsOwner");
+        replayAllowed = review || input.getBoolean(ListeningIntro.EXTRA_REPLAY, true);
         speed = input.getFloat("speed", 1f);
-        ((TextView) findViewById(R.id.tvPartTitle)).setText(ListeningIntro.partName(attempt.part));
+        int units = attempt.unitCount();
+        positions = input.getIntArray("positions");
+        started = input.getBooleanArray("started");
+        completed = input.getBooleanArray("completed");
+        positionLost = input.getBooleanArray("positionLost");
+        readingLeft = input.getIntArray("readingLeft");
+        if (positions == null) positions = new int[units];
+        if (started == null) started = new boolean[units];
+        if (completed == null) completed = new boolean[units];
+        if (positionLost == null) positionLost = new boolean[units];
+        if (readingLeft == null) {
+            readingLeft = new int[units];
+            if (!review) {
+                for (int i = 0; i < units; i++) {
+                    if (attempt.unit(i).part >= 3) readingLeft[i] = READ_MS;
+                }
+            }
+        }
+        startedAt = input.getLong("startedAt", SystemClock.elapsedRealtime());
+        resumePlayback = input.getBoolean("resumePlayback");
+        transcriptOpen = input.getBoolean("transcriptOpen");
+        translationOpen = input.getBoolean("translationOpen");
+        setupViews();
+        if (breakTarget < 0) displayImage();
+        displayQuestion();
+        renderBreak();
+    }
+
+    private void setupViews() {
+        WindowCompat.enableEdgeToEdge(getWindow());
+        setContentView(R.layout.listening_activity_learn);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return insets;
+        });
         play = findViewById(R.id.btnPlayAudio);
         audioStatus = findViewById(R.id.tvAudioStatus);
         audioTime = findViewById(R.id.tvAudioTime);
+        listenNow = findViewById(R.id.btnListenNow);
         seek = findViewById(R.id.seekAudio);
         audio = new ListeningAudioPlayer(this, new ListeningAudioPlayer.Listener() {
-            public void state(String message, boolean ready, boolean playing, boolean error) {
-                audioStatus.setText(message); play.setText(playing ? "Ⅱ" : "▶");
-                play.setEnabled(ready); seek.setEnabled(ready);
-                findViewById(R.id.btnReplay).setEnabled(ready);
-                findViewById(R.id.btnSpeed).setEnabled(ready);
-                findViewById(R.id.btnRetryAudio).setVisibility(error ? View.VISIBLE : View.GONE);
+            public void state(String message, boolean isReady, boolean isPlaying, boolean error) {
+                if (error && playing && !review) resumePlayback = true;
+                if (error && started[unit()] && !replayAllowed && audio.position() <= 0) {
+                    positionLost[unit()] = true;
+                }
+                playerMessage = message;
+                ready = isReady;
+                playing = isPlaying;
+                if (playing) {
+                    started[unit()] = true;
+                    completed[unit()] = false;
+                }
+                findViewById(R.id.btnRetryAudio).setVisibility(error && !positionLost[unit()]
+                        ? View.VISIBLE : View.GONE);
+                renderPlayback();
+                if (ready && !playing && !error && (resumePlayback || !started[unit()])) {
+                    maybeAutoplay();
+                }
             }
+
             public void progress(int position, int duration) {
-                seek.setMax(duration); seek.setProgress(position);
-                audioTime.setText(time(position) + " / " + time(duration));
+                seek.setMax(duration);
+                seek.setProgress(position);
+                audioTime.setText(formatTime(position) + " / " + formatTime(duration));
+            }
+
+            public void completed() {
+                completed[unit()] = true;
+                positions[unit()] = 0;
+                renderPlayback();
             }
         });
-        play.setOnClickListener(v -> audio.toggle());
-        findViewById(R.id.btnReplay).setOnClickListener(v -> audio.replay());
-        findViewById(R.id.btnRetryAudio).setOnClickListener(v -> { rememberPosition(); prepareAudio(); });
+        listenNow.setOnClickListener(v -> finishReading());
+        play.setOnClickListener(v -> {
+            if (canPlay()) audio.toggle();
+        });
+        findViewById(R.id.btnReplay).setVisibility(replayAllowed ? View.VISIBLE : View.GONE);
+        findViewById(R.id.btnReplay).setOnClickListener(v -> {
+            if (canPlay() && replayAllowed) audio.replay();
+        });
+        findViewById(R.id.btnRetryAudio).setOnClickListener(v -> {
+            rememberPosition();
+            prepareAudio();
+        });
+        findViewById(R.id.btnRetryImage).setOnClickListener(v -> displayImage());
+        findViewById(R.id.btnSpeed).setVisibility(review ? View.VISIBLE : View.GONE);
         findViewById(R.id.btnSpeed).setOnClickListener(v -> new AlertDialog.Builder(this)
-                .setTitle("Tốc độ nghe").setItems(new String[]{"0.75x", "1.0x", "1.25x", "1.5x"}, (dialog, which) -> {
-                    speed = new float[]{0.75f, 1f, 1.25f, 1.5f}[which];
-                    audio.setSpeed(speed); updateSpeed();
-                }).show());
+                .setTitle("Tốc độ nghe").setItems(new String[]{"0.75×", "1×", "1.25×", "1.5×"},
+                        (dialog, which) -> {
+                            speed = new float[]{0.75f, 1f, 1.25f, 1.5f}[which];
+                            audio.setSpeed(speed);
+                            updateSpeed();
+                        }).show());
+        updateSpeed();
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) { if (fromUser) audio.seek(progress); }
+            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                if (fromUser && replayAllowed && canPlay()) {
+                    completed[unit()] = false;
+                    audio.seek(progress);
+                }
+            }
             public void onStartTrackingTouch(SeekBar bar) {}
             public void onStopTrackingTouch(SeekBar bar) {}
         });
         for (int i = 0; i < optionIds.length; i++) {
             final String letter = String.valueOf((char) ('A' + i));
             findViewById(optionIds[i]).setOnClickListener(v -> {
-                if (!review) { answers.set(index, letter); displayQuestion(); }
+                if (!review) {
+                    answers.set(index, letter);
+                    displayQuestion();
+                }
             });
         }
-        findViewById(R.id.btnListeningPrevious).setOnClickListener(v -> { if (index > 0) moveTo(index - 1); });
+        findViewById(R.id.btnContinueListeningPart).setOnClickListener(v -> {
+            if (breakTarget >= 0) moveTo(breakTarget);
+        });
+        findViewById(R.id.btnListeningPrevious).setOnClickListener(v -> navigate(-1));
         findViewById(R.id.btnListeningNext).setOnClickListener(v -> {
-            if (index + 1 < attempt.questionCount()) moveTo(index + 1);
+            if (!review && adjacent(1) < 0) confirmSubmit();
+            else navigate(1);
         });
-        findViewById(R.id.btnSubmit).setOnClickListener(v -> {
-            if (review) { finish(); return; }
-            int skipped = attempt.score(answers)[2];
-            new AlertDialog.Builder(this).setTitle("Nộp bài?")
-                    .setMessage("Còn " + skipped + " câu chưa trả lời. Sau khi nộp bạn có thể xem lại, nhưng không sửa đáp án.")
-                    .setNegativeButton("Tiếp tục làm", null).setPositiveButton("Nộp bài", (dialog, which) -> {
-                        audio.pause();
-                        Intent result = new Intent(this, ListeningResult.class).putStringArrayListExtra("answers", answers);
-                        if (attemptId != null) result.putExtra(ListeningAttempt.EXTRA_ID, attemptId);
-                        else result.putExtra("session", attempt.unitAt(0));
-                        startActivity(result);
-                        finish();
-                    }).show();
-        });
+        findViewById(R.id.btnSubmit).setOnClickListener(v -> confirmSubmit());
         findViewById(R.id.btnBack).setOnClickListener(v -> leave());
+        findViewById(R.id.btnTranscript).setOnClickListener(v -> {
+            transcriptOpen = !transcriptOpen;
+            displayReview();
+        });
+        findViewById(R.id.btnTranslation).setOnClickListener(v -> {
+            translationOpen = !translationOpen;
+            displayReview();
+        });
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() { leave(); }
         });
-        displayImage();
-        updateSpeed(); displayQuestion();
     }
 
-    private void moveTo(int nextIndex) {
-        boolean changingUnit = attempt.unitIndex(index) != attempt.unitIndex(nextIndex);
-        if (changingUnit) rememberPosition();
-        index = nextIndex;
-        if (changingUnit) {
+    private int unit() { return attempt.unitIndex(index); }
+    private int currentPart() { return attempt.unit(unit()).part; }
+
+    private boolean canPlay() {
+        return breakTarget < 0 && ready && (currentPart() != 1 || imageReady)
+                && readingLeft[unit()] == 0 && (replayAllowed || !completed[unit()]);
+    }
+
+    private void renderPlayback() {
+        boolean reading = readingLeft[unit()] > 0;
+        listenNow.setVisibility(reading ? View.VISIBLE : View.GONE);
+        play.setText(playing ? "Ⅱ" : "▶");
+        play.setContentDescription(playing ? "Tạm dừng" : "Phát audio");
+        play.setEnabled(canPlay());
+        seek.setEnabled(canPlay() && replayAllowed);
+        findViewById(R.id.btnReplay).setEnabled(canPlay() && replayAllowed);
+        findViewById(R.id.btnSpeed).setEnabled(ready);
+        String message = playerMessage;
+        if (currentPart() == 1 && !imageReady) {
+            message = imageFailed ? "Không tải được ảnh câu hỏi." : "Đang tải ảnh câu hỏi…";
+        }
+        if (reading) message = "Đọc trước · " + ((readingLeft[unit()] + 999) / 1000) + " giây";
+        if (completed[unit()] && !replayAllowed) message = "Đã nghe hết đoạn.";
+        if (positionLost[unit()]) message = "Mất vị trí đã nghe. Đoạn này không thể phát tiếp khi tắt nghe lại.";
+        audioStatus.setText(message);
+    }
+
+    private void maybeAutoplay() {
+        if (!active || submitted || review || !canPlay() || playing || startingPlayback) return;
+        if (started[unit()] && !resumePlayback) return;
+        startingPlayback = true;
+        if (audio.playOnce()) resumePlayback = false;
+        startingPlayback = false;
+    }
+
+    private void updateReading() {
+        if (!active || readingDeadline == 0) return;
+        readingLeft[unit()] = (int) Math.max(0, readingDeadline - SystemClock.elapsedRealtime());
+        if (readingLeft[unit()] == 0) finishReading();
+        else {
+            renderPlayback();
+            clock.postDelayed(tick, 200);
+        }
+    }
+
+    private void finishReading() {
+        clock.removeCallbacks(tick);
+        readingDeadline = 0;
+        readingLeft[unit()] = 0;
+        renderPlayback();
+        maybeAutoplay();
+    }
+
+    private void startReadingClock() {
+        if (readingLeft[unit()] <= 0) return;
+        readingDeadline = SystemClock.elapsedRealtime() + readingLeft[unit()];
+        clock.post(tick);
+    }
+
+    private void rememberReading() {
+        if (readingDeadline != 0) {
+            readingLeft[unit()] = (int) Math.max(0, readingDeadline - SystemClock.elapsedRealtime());
+            readingDeadline = 0;
+        }
+        clock.removeCallbacks(tick);
+    }
+
+    private int adjacent(int direction) {
+        for (int next = index + direction; next >= 0 && next < attempt.questionCount(); next += direction) {
+            if (!review || filter < 0 || attempt.questionStatus(next, answers) == filter) return next;
+        }
+        return -1;
+    }
+
+    private void navigate(int direction) {
+        int next = adjacent(direction);
+        if (next < 0) return;
+        if (!review && direction > 0 && crossesPart(next)) {
+            rememberPosition();
+            rememberReading();
+            resumePlayback = resumePlayback || playing;
+            breakTarget = next;
+            audio.release();
+            ready = false;
+            playing = false;
+            renderBreak();
+            return;
+        }
+        moveTo(next);
+    }
+
+    private void renderBreak() {
+        boolean resting = breakTarget >= 0;
+        findViewById(R.id.listeningPartBreak).setVisibility(resting ? View.VISIBLE : View.GONE);
+        findViewById(R.id.listeningContent).setVisibility(resting ? View.GONE : View.VISIBLE);
+        findViewById(R.id.listeningNavigation).setVisibility(resting ? View.GONE : View.VISIBLE);
+        if (resting) {
+            ((TextView) findViewById(R.id.listeningBreakTitle)).setText(
+                    "Nghỉ giữa các Part\n\nTiếp theo: " + ListeningIntro.partName(attempt.unitAt(breakTarget).part));
+        }
+    }
+
+    private void moveTo(int next) {
+        boolean newUnit = attempt.unitIndex(next) != unit();
+        if (newUnit) {
+            if (breakTarget < 0) {
+                rememberPosition();
+                rememberReading();
+            }
+            resumePlayback = false;
+            transcriptOpen = false;
+            translationOpen = false;
+        }
+        boolean newPart = crossesPart(next);
+        index = next;
+        breakTarget = -1;
+        renderBreak();
+        if (newUnit) {
+            if ((newPart || currentPart() == 1) && !review) findViewById(R.id.listeningContent).scrollTo(0, 0);
             displayImage();
             prepareAudio();
+            startReadingClock();
         }
         displayQuestion();
     }
 
+    @Override public boolean dispatchTouchEvent(MotionEvent event) {
+        if (attempt != null && breakTarget < 0 && currentPart() >= 3) {
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                swipeX = event.getX();
+                swipeY = event.getY();
+                View seekBar = findViewById(R.id.seekAudio);
+                android.graphics.Rect bounds = new android.graphics.Rect();
+                seekBar.getGlobalVisibleRect(bounds);
+                swipeCandidate = !bounds.contains((int) event.getRawX(), (int) event.getRawY());
+            } else if (event.getActionMasked() == MotionEvent.ACTION_UP && swipeCandidate) {
+                float dx = event.getX() - swipeX;
+                float dy = event.getY() - swipeY;
+                int next = adjacent(dx < 0 ? 1 : -1);
+                if (Math.abs(dx) > 64 * getResources().getDisplayMetrics().density
+                        && Math.abs(dx) > 1.5f * Math.abs(dy)
+                        && next >= 0 && attempt.unitIndex(next) == unit()) {
+                    MotionEvent cancel = MotionEvent.obtain(event);
+                    cancel.setAction(MotionEvent.ACTION_CANCEL);
+                    super.dispatchTouchEvent(cancel);
+                    cancel.recycle();
+                    moveTo(next);
+                    return true;
+                }
+            }
+        }
+        return super.dispatchTouchEvent(event);
+    }
+
     private void displayImage() {
+        int request = ++imageRequest;
         ImageView image = findViewById(R.id.imgListening);
         Glide.with(this).clear(image);
-        ListeningSession session = attempt.unitAt(index);
-        if (session.imageUrl != null && !session.imageUrl.isEmpty()) {
-            image.setVisibility(View.VISIBLE);
-            Glide.with(this).load(session.imageUrl).error(android.R.drawable.ic_menu_report_image).into(image);
-        } else image.setVisibility(View.GONE);
+        String url = attempt.unitAt(index).imageUrl;
+        boolean hasImage = url != null && !url.isEmpty();
+        imageReady = false;
+        imageFailed = false;
+        View retry = findViewById(R.id.btnRetryImage);
+        retry.setVisibility(View.GONE);
+        image.setOnClickListener(null);
+        image.setClickable(false);
+        image.setVisibility(hasImage ? View.VISIBLE : View.GONE);
+        renderPlayback();
+        if (!hasImage) return;
+        Glide.with(this).load(url).timeout(20_000)
+                .placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_report_image)
+                .listener(new RequestListener<Drawable>() {
+                    @Override public boolean onLoadFailed(@Nullable GlideException error, Object model,
+                                                          Target<Drawable> target, boolean first) {
+                        if (request != imageRequest) return true;
+                        imageFailed = true;
+                        retry.setVisibility(View.VISIBLE);
+                        renderPlayback();
+                        return false;
+                    }
+
+                    @Override public boolean onResourceReady(Drawable photo, Object model, Target<Drawable> target,
+                                                             DataSource source, boolean first) {
+                        if (request != imageRequest) return true;
+                        // Glide attaches the photo to the view after this callback returns.
+                        clock.post(() -> {
+                            if (request != imageRequest || isFinishing()) return;
+                            imageReady = true;
+                            enableImageZoom(image);
+                            renderPlayback();
+                            maybeAutoplay();
+                        });
+                        return false;
+                    }
+                }).into(image);
+    }
+
+    private void enableImageZoom(ImageView image) {
+        image.setContentDescription("Phóng to ảnh câu hỏi");
+        image.setOnClickListener(v -> {
+            ImageView large = new ImageView(this);
+            large.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            large.setMinimumHeight(getResources().getDisplayMetrics().heightPixels / 2);
+            large.setContentDescription("Ảnh câu hỏi");
+            Drawable photo = image.getDrawable();
+            if (photo == null || photo.getConstantState() == null) return;
+            large.setImageDrawable(photo.getConstantState().newDrawable(getResources()));
+            new AlertDialog.Builder(this).setView(large).setPositiveButton("Đóng", null).show();
+        });
     }
 
     private void displayQuestion() {
+        ((TextView) findViewById(R.id.tvPartTitle)).setText(ListeningIntro.partName(currentPart()));
         ListeningSubQuestion q = attempt.questionAt(index);
-        String testLabel = ListeningCatalogEntry.testLabel(attempt.unitAt(index).documentId);
+        String label = attempt.unitAt(index).ybmLabel();
         ((TextView) findViewById(R.id.tvQuestionNumber)).setText("Câu " + (index + 1) + "/" + attempt.questionCount()
-                + (testLabel.isEmpty() ? "" : " · " + testLabel)
+                + (label.isEmpty() ? "" : " · " + label)
                 + (q.questionNumber > 0 ? " · Số gốc " + q.questionNumber : ""));
-        ((TextView) findViewById(R.id.tvListeningQuestion)).setText(attempt.part >= 3 ? q.question
-                : attempt.part == 1 ? "Nghe và chọn mô tả phù hợp với ảnh." : "Nghe và chọn phản hồi phù hợp.");
+        ((TextView) findViewById(R.id.tvListeningQuestion)).setText(currentPart() >= 3 ? q.question
+                : currentPart() == 1 ? "Nghe và chọn mô tả phù hợp với ảnh." : "Nghe và chọn phản hồi phù hợp.");
         for (int i = 0; i < optionIds.length; i++) {
             String letter = String.valueOf((char) ('A' + i));
             View option = findViewById(optionIds[i]);
-            option.setVisibility(attempt.part == 2 && i == 3 ? View.GONE : View.VISIBLE);
+            option.setVisibility(currentPart() == 2 && i == 3 ? View.GONE : View.VISIBLE);
             option.setEnabled(!review);
             boolean selected = letter.equals(answers.get(index));
             ((RadioButton) findViewById(radioIds[i])).setChecked(selected);
-            option.setBackgroundResource(selected ? R.drawable.bg_answer_selected : R.drawable.bg_answer_option);
-            ((TextView) findViewById(textIds[i])).setText(review || attempt.part >= 3 ? q.option(i) : "");
+            option.setBackgroundResource(selected ? R.drawable.bg_listening_answer_selected : R.drawable.bg_listening_answer_option);
+            ((TextView) findViewById(textIds[i])).setText(review || currentPart() >= 3 ? q.option(i) : "");
         }
-        findViewById(R.id.btnListeningPrevious).setEnabled(index > 0);
-        findViewById(R.id.btnListeningNext).setEnabled(index + 1 < attempt.questionCount());
-        ((TextView) findViewById(R.id.btnSubmit)).setText(review ? "Kết thúc xem lại" : "Nộp bài");
+        TextView previous = findViewById(R.id.btnListeningPrevious);
+        int previousIndex = adjacent(-1);
+        boolean canGoBack = previousIndex >= 0;
+        previous.setEnabled(canGoBack);
+        previous.setText(crossesPart(previousIndex) ? "Part trước" : crossesSegment(previousIndex) ? "Đoạn trước" : "Câu trước");
+        int nextIndex = adjacent(1);
+        boolean canAdvance = nextIndex >= 0;
+        TextView next = findViewById(R.id.btnListeningNext);
+        next.setEnabled(canAdvance || !review);
+        boolean last = !canAdvance && !review;
+        next.setText(last ? "Nộp bài" : crossesPart(nextIndex) ? "Part tiếp"
+                : crossesSegment(nextIndex) ? "Đoạn tiếp" : "Câu tiếp");
+        next.setBackgroundResource(last ? R.drawable.bg_listening_button_blue : 0);
+        next.setTextColor(getColor(last ? R.color.listening_on_button
+                : next.isEnabled() ? R.color.listening_text : R.color.listening_muted_text));
+        TextView submit = findViewById(R.id.btnSubmit);
+        submit.setText("Về kết quả");
+        submit.setVisibility(review ? View.VISIBLE : View.GONE);
         findViewById(R.id.listeningExplanation).setVisibility(review ? View.VISIBLE : View.GONE);
-        if (review) {
-            String chosen = answers.get(index);
-            String result = chosen.isEmpty() ? "Bạn đã bỏ qua câu này." : "Bạn chọn " + chosen
-                    + (chosen.equals(q.correctAnswer) ? " · Chính xác!" : " · Chưa chính xác.");
-            String explanation = q.explanation == null || q.explanation.isEmpty() ? "Chưa có giải thích chi tiết." : q.explanation;
-            ListeningSession session = attempt.unitAt(index);
-            String transcript = session.audioText == null || session.audioText.isEmpty() ? "Chưa có transcript." : session.audioText;
-            ((TextView) findViewById(R.id.tvListeningExplanation)).setText(result + "\nĐáp án đúng: " + q.correctAnswer
-                    + "\n\n" + explanation + "\n\n" + transcript);
+        if (review) displayReview();
+    }
+
+    private boolean crossesPart(int target) {
+        return target >= 0 && attempt.unitAt(target).part != currentPart();
+    }
+
+    private boolean crossesSegment(int target) {
+        return currentPart() >= 3 && target >= 0 && attempt.unitIndex(target) != unit();
+    }
+
+    private void displayReview() {
+        ListeningSession session = attempt.unitAt(index);
+        ListeningSubQuestion q = attempt.questionAt(index);
+        String chosen = answers.get(index);
+        String explanation = hasText(q.explanation) ? q.explanation : "Chưa có lời giải.";
+        ((TextView) findViewById(R.id.tvListeningExplanation)).setText(
+                "Bạn chọn: " + (chosen.isEmpty() ? "Trống" : chosen)
+                        + "\nĐáp án đúng: " + q.correctAnswer + "\n\n" + explanation);
+        String source = session.transcriptSource;
+        String vietnamese = session.transcriptVietnamese;
+        if (!hasText(source) || !hasText(vietnamese)) {
+            JSONObject local = ListeningTranslations.lookup(this, session);
+            if (local != null) {
+                if (!hasText(source)) source = local.optString("source");
+                if (!hasText(vietnamese)) vietnamese = local.optString("vi");
+            }
         }
+        if (!hasText(source)) source = "Dữ liệu bài nghe";
+        showReviewSection(R.id.btnTranscript, R.id.tvTranscript, "Transcript",
+                hasText(session.audioText) ? "Nguồn: " + source + "\n\n" + session.audioText : null,
+                transcriptOpen);
+        showReviewSection(R.id.btnTranslation, R.id.tvTranslation, "Bản dịch tiếng Việt",
+                vietnamese, translationOpen);
+    }
+
+    private boolean hasText(String value) { return value != null && !value.trim().isEmpty(); }
+
+    private void showReviewSection(int buttonId, int contentId, String title, String body, boolean open) {
+        TextView button = findViewById(buttonId);
+        TextView content = findViewById(contentId);
+        button.setVisibility(hasText(body) ? View.VISIBLE : View.GONE);
+        button.setText(title + (open ? " ▴" : " ▾"));
+        content.setVisibility(hasText(body) && open ? View.VISIBLE : View.GONE);
+        content.setText(body);
+    }
+
+    private void confirmSubmit() {
+        if (submitted || breakTarget >= 0) return;
+        if (review) { finish(); return; }
+        int[] score = attempt.score(answers);
+        new AlertDialog.Builder(this).setTitle("Nộp bài?")
+                .setMessage("Đã làm: " + (attempt.questionCount() - score[2]) + " câu\nTrống: " + score[2] + " câu")
+                .setNegativeButton("Tiếp tục làm", null)
+                .setPositiveButton("Nộp bài", (dialog, which) -> submit(score)).show();
+    }
+
+    private void submit(int[] score) {
+        if (submitted) return;
+        if (!Objects.equals(statsOwner, ListeningStats.currentUid())) {
+            Toast.makeText(this, "Hãy dùng tài khoản đã mở lượt luyện để nộp bài.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (!ListeningStats.get(this).record(statsAttemptId, score[0], attempt.questionCount())) {
+            Toast.makeText(this, "Chưa lưu được thống kê. Hãy thử nộp lại.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        submitted = true;
+        audio.pause();
+        Intent result = carryAttempt(new Intent(this, ListeningResult.class))
+                .putStringArrayListExtra("answers", answers)
+                .putExtra("elapsed", Math.max(0L, SystemClock.elapsedRealtime() - startedAt))
+                .putExtra(ListeningIntro.EXTRA_REPLAY, replayAllowed);
+        startActivity(result);
+        finish();
+    }
+
+    private Intent carryAttempt(Intent intent) {
+        if (attemptId != null) return intent.putExtra(ListeningAttempt.EXTRA_ID, attemptId);
+        return intent.putExtra("session", attempt.unitAt(0));
     }
 
     private void leave() {
+        if (breakTarget >= 0) {
+            breakTarget = -1;
+            renderBreak();
+            prepareAudio();
+            startReadingClock();
+            return;
+        }
         if (review) { finish(); return; }
         new AlertDialog.Builder(this).setTitle("Thoát bài luyện tập?")
                 .setMessage("Bài làm chưa nộp sẽ không được lưu.")
                 .setNegativeButton("Ở lại", null).setPositiveButton("Thoát", (dialog, which) -> finish()).show();
     }
 
-    private void updateSpeed() { ((TextView) findViewById(R.id.btnSpeed)).setText(speed + "x ▾"); }
+    private void updateSpeed() { ((TextView) findViewById(R.id.btnSpeed)).setText(speed + "× ▾"); }
+
     private void prepareAudio() {
+        ready = false;
+        playing = false;
         seek.setMax(0);
-        seek.setProgress(0);
-        audioTime.setText(time(0) + " / " + time(0));
-        audio.prepare(attempt.unitAt(index).audioUrl, positions[attempt.unitIndex(index)], speed);
+        audioTime.setText("0:00 / 0:00");
+        if (!replayAllowed && (completed[unit()] || positionLost[unit()])) {
+            audio.release();
+            findViewById(R.id.btnRetryAudio).setVisibility(View.GONE);
+            renderPlayback();
+            return;
+        }
+        audio.prepare(attempt.unitAt(index).audioUrl, positions[unit()], speed, true);
     }
 
     private void rememberPosition() {
-        if (playerStarted) positions[attempt.unitIndex(index)] = audio.position();
+        if (active && breakTarget < 0 && (!completed[unit()] || playing)) positions[unit()] = audio.position();
     }
-    private static String time(int ms) { return String.format(Locale.US, "%d:%02d", ms / 60000, ms / 1000 % 60); }
-    @Override protected void onStart() { super.onStart(); if (audio != null) { playerStarted = true; prepareAudio(); } }
-    @Override protected void onStop() {
-        if (audio != null) {
+
+    static String formatTime(long ms) {
+        long seconds = ms / 1000;
+        return String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (audio == null) return;
+        active = true;
+        if (breakTarget >= 0) return;
+        prepareAudio();
+        startReadingClock();
+    }
+
+    @Override protected void onPause() {
+        if (active) {
             rememberPosition();
-            playerStarted = false;
+            rememberReading();
+            resumePlayback = !review && (resumePlayback || playing);
+            active = false;
             audio.release();
         }
-        super.onStop();
+        super.onPause();
     }
+
     @Override protected void onSaveInstanceState(Bundle out) {
-        if (attempt == null) { super.onSaveInstanceState(out); return; }
+        super.onSaveInstanceState(out);
+        if (attempt == null) return;
+        rememberPosition();
         if (attemptId != null) out.putString(ListeningAttempt.EXTRA_ID, attemptId);
         else out.putSerializable("session", attempt.unitAt(0));
+        out.putString("statsAttemptId", statsAttemptId);
+        out.putString("statsOwner", statsOwner);
         out.putStringArrayList("answers", answers);
-        out.putInt("index", index); out.putBoolean("review", review);
-        rememberPosition();
+        out.putInt("index", index);
+        out.putInt("breakTarget", breakTarget);
+        out.putInt("filter", filter);
+        out.putBoolean("review", review);
+        out.putBoolean(ListeningIntro.EXTRA_REPLAY, replayAllowed);
         out.putIntArray("positions", positions);
-        out.putFloat("speed", speed); super.onSaveInstanceState(out);
+        int[] savedReading = readingLeft.clone();
+        if (readingDeadline != 0) {
+            savedReading[unit()] = (int) Math.max(0, readingDeadline - SystemClock.elapsedRealtime());
+        }
+        out.putIntArray("readingLeft", savedReading);
+        out.putBooleanArray("started", started);
+        out.putBooleanArray("completed", completed);
+        out.putBooleanArray("positionLost", positionLost);
+        out.putBoolean("resumePlayback", !review && (resumePlayback || (active && playing)));
+        out.putLong("startedAt", startedAt);
+        out.putFloat("speed", speed);
+        out.putBoolean("transcriptOpen", transcriptOpen);
+        out.putBoolean("translationOpen", translationOpen);
+    }
+
+    @Override protected void onDestroy() {
+        imageRequest++;
+        clock.removeCallbacksAndMessages(null);
+        if (isFinishing() && !review && !submitted) ListeningAttempt.discard(this, attemptId);
+        super.onDestroy();
     }
 }

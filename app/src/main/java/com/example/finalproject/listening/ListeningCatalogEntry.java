@@ -18,27 +18,28 @@ public final class ListeningCatalogEntry {
     public final String testCode;
     public final String label;
     final int part;
-    private final int firstNumber;
+    final int ybmNumber;
+    private final String transcriptSource, transcriptVietnamese;
+    final int firstNumber;
     private final String audioUrl, audioText, imageUrl;
     private final ListeningSession singleQuestion;
 
     private ListeningCatalogEntry(int part, String documentId, String testCode, int firstNumber,
                                   String audioUrl, String audioText, String imageUrl,
-                                  ListeningSubQuestion flatQuestion) {
+                                  ListeningSubQuestion flatQuestion, Map<String, Object> fields) {
         this.part = part;
         this.documentId = documentId;
         this.testCode = testCode;
+        ybmNumber = ListeningYbm.number(documentId, fields.get("ybmTestNumber"));
+        transcriptSource = string(fields, "transcriptSource");
+        transcriptVietnamese = string(fields, "transcriptVietnamese");
         this.firstNumber = firstNumber;
         this.audioUrl = audioUrl;
         this.audioText = audioText;
         this.imageUrl = imageUrl;
-        String test = "Đề " + testCode.substring(1);
+        String test = ybmNumber > 0 ? ListeningYbm.label(ybmNumber) : "Đề " + testCode.substring(1);
         label = test + (part >= 3 ? " · Bộ từ câu " : " · Câu ") + firstNumber;
         singleQuestion = flatQuestion == null ? null : session(Collections.singletonList(flatQuestion));
-    }
-
-    public static String testLabel(String documentId) {
-        return hasCurrentId(documentId) ? "Đề " + documentId.substring(1, 3) : "";
     }
 
     static boolean hasCurrentId(String documentId) {
@@ -46,16 +47,17 @@ public final class ListeningCatalogEntry {
     }
 
     static ListeningCatalogEntry read(int part, String id, Map<String, Object> fields) {
+        if (part < 1 || part > 4 || id == null || fields == null) return null;
         Matcher match = DOCUMENT_ID.matcher(id);
-        if (part < 1 || part > 4 || !match.matches()
-                || integer(fields.get("part")) != part) return null;
+        if (!match.matches() || integer(fields.get("part")) != part) return null;
         int number = Integer.parseInt(match.group(2));
         if (number == 0 || (part >= 3 && number > 997)) return null;
         String audio = string(fields, "audioUrl");
         String transcript = string(fields, "audioText");
         String image = part == 2 ? "" : string(fields, "imageUrl");
         if (!https(audio) || (fields.containsKey("audioText") && !(fields.get("audioText") instanceof String))
-                || (part == 1 && !https(image)) || (part >= 3 && fields.containsKey("imageUrl") && !https(image))) {
+                || (part == 1 && !https(image)) || (part >= 3 && fields.containsKey("imageUrl")
+                && (!(fields.get("imageUrl") instanceof String) || (!image.isEmpty() && !https(image))))) {
             return null;
         }
         if (part <= 2 && integer(fields.get("questionNumber")) != number) return null;
@@ -63,7 +65,7 @@ public final class ListeningCatalogEntry {
         ListeningSubQuestion question = part <= 2 ? readQuestion(id, number, fields, part) : null;
         ListeningCatalogEntry entry = new ListeningCatalogEntry(
                 part, id, match.group(1), number, audio, transcript.trim().isEmpty() ? "" : transcript,
-                image, question);
+                image, question, fields);
         return part >= 3 || entry.singleQuestion.isValid() ? entry : null;
     }
 
@@ -78,13 +80,20 @@ public final class ListeningCatalogEntry {
             questions.add(readQuestion(child.getKey(), number, child.getValue(), part));
         }
         questions.sort(Comparator.comparingInt(question -> question.questionNumber));
-        if (questions.get(0).questionNumber != firstNumber) return null;
+        for (int i = 0; i < questions.size(); i++) {
+            if (questions.get(i).questionNumber != firstNumber + i) return null;
+        }
         ListeningSession resolved = session(questions);
         return resolved.isValid() ? resolved : null;
     }
 
     private ListeningSession session(List<ListeningSubQuestion> questions) {
-        return new ListeningSession(part, documentId, label, audioUrl, audioText, imageUrl, "", questions);
+        ListeningSession session = new ListeningSession(part, documentId, label, audioUrl, audioText,
+                imageUrl, "", questions);
+        session.ybmNumber = ybmNumber;
+        session.transcriptSource = transcriptSource;
+        session.transcriptVietnamese = transcriptVietnamese;
+        return session;
     }
 
     private static ListeningSubQuestion readQuestion(String id, int number, Map<String, Object> fields,

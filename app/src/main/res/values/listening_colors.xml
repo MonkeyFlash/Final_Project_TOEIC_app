@@ -1,0 +1,22 @@
+<resources>
+    <color name="listening_surface">#F0F7FF</color>
+    <color name="listening_card">#FFFFFF</color>
+    <color name="listening_text">#101B42</color>
+    <color name="listening_secondary_text">#4F5D77</color>
+    <color name="listening_muted_text">#596783</color>
+    <color name="listening_accent">#155AB5</color>
+    <color name="listening_unplayed_track">#909090</color>
+    <color name="listening_control_outline">#536480</color>
+    <color name="listening_divider">#DCE5F2</color>
+    <color name="listening_image_placeholder">#DCEAF5</color>
+    <color name="listening_selected_surface">#E2F0FF</color>
+    <color name="listening_selected_outline">#4584CC</color>
+    <color name="listening_explanation_surface">#F1F8F4</color>
+    <color name="listening_explanation_outline">#CDE8D5</color>
+    <color name="listening_correct">#146442</color>
+    <color name="listening_wrong">#A12629</color>
+    <color name="listening_button">#155AB5</color>
+    <color name="listening_on_button">#FFFFFF</color>
+    <color name="listening_action">@color/listening_button</color>
+    <color name="listening_on_action">@color/listening_on_button</color>
+</resources>

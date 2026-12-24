@@ -1,9 +1,11 @@
 package com.example.finalproject.listening;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
-import android.widget.ProgressBar;
+import android.view.View;
+import android.widget.Button;
+import android.widget.GridLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -14,86 +16,159 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.finalproject.R;
-import com.example.finalproject.ui.MainActivity;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.firestore.FieldValue;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.SetOptions;
 
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class ListeningResult extends AppCompatActivity {
-    @Override
-    protected void onCreate(Bundle state) {
+    private static final int COLUMNS = 5;
+    private static final String[] STATUSES = {"Đúng", "Sai", "Trống"};
+
+    private ListeningAttempt attempt;
+    private String attemptId;
+    private ArrayList<String> answers;
+    private int filter;
+    private boolean allowReplay;
+    private GridLayout grid;
+
+    @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        attempt = ListeningAttempt.read(this, getIntent().getExtras());
+        attemptId = getIntent().getStringExtra(ListeningAttempt.EXTRA_ID);
+        answers = getIntent().getStringArrayListExtra("answers");
+        if (attempt == null || !attempt.isValid() || answers == null || answers.size() != attempt.questionCount()) {
+            Toast.makeText(this, "Không khôi phục được kết quả lượt luyện.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
+        filter = state == null ? -1 : state.getInt("filter", -1);
+        allowReplay = getIntent().getBooleanExtra(ListeningIntro.EXTRA_REPLAY, true);
         WindowCompat.enableEdgeToEdge(getWindow());
-        setContentView(R.layout.activity_part5_result);
+        setContentView(R.layout.activity_listening_ybm_result);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return insets;
         });
-        ListeningAttempt session = ListeningAttempt.read(this, getIntent().getExtras());
-        String attemptId = getIntent().getStringExtra(ListeningAttempt.EXTRA_ID);
-        ArrayList<String> answers = getIntent().getStringArrayListExtra("answers");
-        if (session == null || !session.isValid() || answers == null || answers.size() != session.questionCount()) {
-            Toast.makeText(this, "Không khôi phục được kết quả lượt luyện.", Toast.LENGTH_LONG).show();
-            finish();
-            return;
+
+        Set<Integer> numbers = new TreeSet<>();
+        for (int i = 0; i < attempt.unitCount(); i++) {
+            ListeningSession unit = attempt.unit(i);
+            int number = unit.ybmNumber > 0 ? unit.ybmNumber : ListeningYbm.number(unit.documentId, null);
+            if (number > 0) numbers.add(number);
         }
-        ((TextView) findViewById(R.id.tvResultTitle)).setText(getString(R.string.listening_result_title, session.part));
-        int[] score = session.score(answers);
-        int total = session.questionCount(), percentage = score[0] * 100 / total;
-
-        // Lưu kết quả luyện nghe vào SharedPreferences và Firestore
-        saveListeningProgress(score[0], total);
-
-        ((TextView) findViewById(R.id.tvScore)).setText(score[0] + "/" + total);
-        ((TextView) findViewById(R.id.tvPercentage)).setText(percentage + "%");
-        ((ProgressBar) findViewById(R.id.progressCircle)).setProgress(percentage);
-        ((TextView) findViewById(R.id.tvCorrect)).setText("Số câu đúng: " + score[0]);
-        ((TextView) findViewById(R.id.tvWrong)).setText("Số câu sai: " + score[1]);
-        ((TextView) findViewById(R.id.tvUnanswered)).setText("Chưa trả lời: " + score[2]);
-        ((TextView) findViewById(R.id.tvEncouragement)).setText(percentage >= 80
-                ? "Làm tốt lắm! Tiếp tục luyện nghe nhé." : "Hãy nghe lại và xem các câu cần cải thiện.");
+        ArrayList<String> labels = new ArrayList<>();
+        for (int number : numbers) labels.add(ListeningYbm.label(number));
+        ((TextView) findViewById(R.id.listeningResultPart)).setText(
+                (attempt.multiPart() ? "Luyện nhiều Part" : ListeningIntro.partName(attempt.part))
+                + (labels.isEmpty() ? "" : "\n" + String.join(" · ", labels)));
+        int[] score = attempt.score(answers);
+        int total = attempt.questionCount();
+        String duration = ListeningLearn.formatTime(getIntent().getLongExtra("elapsed", 0));
+        ((TextView) findViewById(R.id.listeningResultScore)).setText(
+                score[0] + "/" + total + " · " + (score[0] * 100 / total) + "% · " + duration);
+        ((TextView) findViewById(R.id.listeningResultDetails)).setText(
+                "Đúng " + score[0] + "    Sai " + score[1] + "    Trống " + score[2]);
+        if (attempt.multiPart()) renderPartScores();
+        grid = findViewById(R.id.listeningReviewGrid);
+        grid.setColumnCount(COLUMNS);
+        int[] filters = {R.id.filterListeningAll, R.id.filterListeningCorrect,
+                R.id.filterListeningWrong, R.id.filterListeningBlank};
+        for (int i = 0; i < filters.length; i++) {
+            final int status = i - 1;
+            findViewById(filters[i]).setOnClickListener(v -> {
+                filter = status;
+                renderGrid();
+            });
+        }
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
-        findViewById(R.id.btnReview).setOnClickListener(v -> {
-            Intent review = new Intent(this, ListeningLearn.class).putExtra("review", true)
-                    .putStringArrayListExtra("answers", answers);
-            if (attemptId != null) review.putExtra(ListeningAttempt.EXTRA_ID, attemptId);
-            else review.putExtra("session", session.unitAt(0));
-            startActivity(review);
-        });
-        findViewById(R.id.btnHome).setOnClickListener(v -> {
-            startActivity(new Intent(this, MainActivity.class)
-                    .setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
-            finish();
-        });
+        findViewById(R.id.retryListeningAll).setOnClickListener(v -> retry(false));
+        View retryMistakes = findViewById(R.id.retryListeningMistakes);
+        retryMistakes.setEnabled(score[1] + score[2] > 0);
+        retryMistakes.setOnClickListener(v -> retry(true));
+        renderGrid();
     }
 
-    private void saveListeningProgress(int correct, int total) {
-        SharedPreferences pref = getSharedPreferences("ListeningStats", MODE_PRIVATE);
-        int oldTotal = pref.getInt("total_questions", 0);
-        int oldCorrect = pref.getInt("total_correct", 0);
-
-        SharedPreferences.Editor editor = pref.edit();
-        editor.putInt("total_questions", oldTotal + total);
-        editor.putInt("total_correct", oldCorrect + correct);
-        editor.apply();
-
-        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        if (currentUser != null) {
-            String uid = currentUser.getUid();
-            FirebaseFirestore db = FirebaseFirestore.getInstance();
-
-            Map<String, Object> data = new HashMap<>();
-            data.put("listening_total_questions", FieldValue.increment(total));
-            data.put("listening_correct_questions", FieldValue.increment(correct));
-
-            db.collection("users").document(uid).set(data, SetOptions.merge());
+    private void renderPartScores() {
+        int[][] scores = attempt.scoreByPart(answers);
+        ArrayList<String> lines = new ArrayList<>();
+        for (int part = 1; part <= 4; part++) {
+            int[] score = scores[part];
+            int total = score[0] + score[1] + score[2];
+            if (total == 0) continue;
+            lines.add("Part " + part + " · " + score[0] + "/" + total
+                    + "    Sai " + score[1] + "    Trống " + score[2]);
         }
+        TextView breakdown = findViewById(R.id.listeningResultBreakdown);
+        breakdown.setText(String.join("\n", lines));
+        breakdown.setVisibility(View.VISIBLE);
+    }
+
+    private void renderGrid() {
+        grid.removeAllViews();
+        int[] filters = {R.id.filterListeningAll, R.id.filterListeningCorrect,
+                R.id.filterListeningWrong, R.id.filterListeningBlank};
+        for (int i = 0; i < filters.length; i++) {
+            View button = findViewById(filters[i]);
+            button.setSelected(i - 1 == filter);
+        }
+        int[] statusColors = {R.color.listening_correct, R.color.listening_wrong, R.color.listening_secondary_text};
+        int cell = 0;
+        for (int i = 0; i < attempt.questionCount(); i++) {
+            int status = attempt.questionStatus(i, answers);
+            if (filter >= 0 && filter != status) continue;
+            Button button = new Button(this);
+            button.setText(String.valueOf(i + 1));
+            button.setContentDescription("Câu " + (i + 1) + " · " + STATUSES[status]);
+            button.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.listening_card)));
+            button.setTextColor(getColor(statusColors[status]));
+            GridLayout.LayoutParams params = new GridLayout.LayoutParams(
+                    GridLayout.spec(cell / COLUMNS), GridLayout.spec(cell % COLUMNS, 1f));
+            params.width = 0;
+            button.setLayoutParams(params);
+            cell++;
+            final int index = i;
+            button.setOnClickListener(v -> review(index));
+            grid.addView(button);
+        }
+        findViewById(R.id.listeningEmptyFilter).setVisibility(cell == 0 ? View.VISIBLE : View.GONE);
+    }
+
+    private void review(int index) {
+        Intent intent = new Intent(this, ListeningLearn.class)
+                .putExtra("review", true)
+                .putExtra("index", index)
+                .putExtra("filter", filter)
+                .putStringArrayListExtra("answers", answers);
+        if (attemptId != null) intent.putExtra(ListeningAttempt.EXTRA_ID, attemptId);
+        else intent.putExtra("session", attempt.unitAt(0));
+        startActivity(intent);
+    }
+
+    private void retry(boolean mistakesOnly) {
+        if (isFinishing()) return;
+        ListeningAttempt retry = attempt.retry(answers, mistakesOnly);
+        if (!retry.isValid()) return;
+        try {
+            startActivity(new Intent(this, ListeningLearn.class)
+                    .putExtra(ListeningAttempt.EXTRA_ID, retry.save(this))
+                    .putExtra(ListeningIntro.EXTRA_REPLAY, allowReplay));
+            finish();
+        } catch (IOException error) {
+            Toast.makeText(this, "Không mở được lượt luyện lại. Hãy thử lại.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putInt("filter", filter);
+    }
+
+    @Override protected void onDestroy() {
+        if (isFinishing()) ListeningAttempt.discard(this, attemptId);
+        super.onDestroy();
     }
 }
