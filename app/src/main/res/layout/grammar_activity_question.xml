@@ -97,7 +97,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="10dp"
-                android:text="Choose the correct answer"
+                android:text="Chọn câu trả lời đúng"
                 android:textColor="#71809B"
                 android:textSize="13sp"
                 android:textStyle="bold" />

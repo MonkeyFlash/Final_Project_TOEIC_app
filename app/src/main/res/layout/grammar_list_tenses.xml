@@ -45,19 +45,7 @@
 
         </LinearLayout>
 
-        <!-- SEARCH -->
-        <!--<EditText
-            android:id="@+id/edtSearchGrammar"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/bg_search"
-            android:hint="Search grammar topics..."
-            android:padding="12dp"
-            android:textColor="#101B42"
-            android:textColorHint="#E4DDDD"
-            android:textSize="14sp"
-            android:singleLine="true" />-->
+
 
     </LinearLayout>
 
@@ -750,14 +738,6 @@
                     android:gravity="center" />
 
             </LinearLayout>
-
-
-
-
-
-
-
-
 
         </LinearLayout>
 
