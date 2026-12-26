@@ -117,8 +117,8 @@ public class TestPart extends AppCompatActivity {
 
             case 5: return TestPart5.class;
 
-            // case 6: return TestPart6.class;
-            // case 7: return TestPart7.class;
+             case 6: return TestPart6.class;
+             case 7: return TestPart7.class;
 
             default: return null;
         }
