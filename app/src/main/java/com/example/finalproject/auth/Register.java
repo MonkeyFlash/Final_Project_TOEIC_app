@@ -105,7 +105,6 @@ public class Register extends AppCompatActivity {
 
                                     Map<String, Object> data = new HashMap<>();
                                     data.put("email", email);
-                                    data.put("avatar_url", "");
                                     data.put("role", "user");
                                     data.put("status", "active");
                                     data.put("created_at", FieldValue.serverTimestamp());

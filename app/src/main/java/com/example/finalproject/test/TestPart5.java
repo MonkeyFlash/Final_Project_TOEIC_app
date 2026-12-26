@@ -30,6 +30,7 @@ public class TestPart5 extends AppCompatActivity {
     private CountDownTimer countdown;
     private AlertDialog submitDialog;
     private int testId, currentIndex;
+    private String attemptId;
     private boolean submitted;
     private TextView tvQuestion, tvQuestionNumber, btnNext, btnPrevious;
     private TextView tvAnswerA, tvAnswerB, tvAnswerC, tvAnswerD;
@@ -52,7 +53,11 @@ public class TestPart5 extends AppCompatActivity {
         });
 
         testId = getIntent().getIntExtra("testId", -1);
-        if (testId <= 0) {
+        attemptId = getIntent().getStringExtra("attemptId");
+
+        if (testId <= 0 || attemptId == null || attemptId.isEmpty()) {
+            Toast.makeText(this, "Không tìm thấy lượt thi",
+                    Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -153,8 +158,12 @@ public class TestPart5 extends AppCompatActivity {
         btnNext.setEnabled(false);
         btnNext.setText("...");
 
-        FirebaseFirestore.getInstance().collection("mock_test_part5")
-                .whereEqualTo("testId", testId)
+        String testName = String.format(Locale.US, "test%02d", testId);
+
+        FirebaseFirestore.getInstance()
+                .collection("mock_tests")
+                .document(testName)
+                .collection("part05")
                 .get()
                 .addOnSuccessListener(snapshot -> {
                     if (isFinishing() || isDestroyed() || submitted) return;
@@ -235,34 +244,66 @@ public class TestPart5 extends AppCompatActivity {
     }
 
     private void submitTest() {
+
         if (submitted) return;
+
+        if (listQuestions.isEmpty()) {
+            finish();
+            return;
+        }
+
+        FirebaseUser user = FirebaseAuth.getInstance()
+                .getCurrentUser();
+
+        if (user == null) {
+            Toast.makeText(this, "Vui lòng đăng nhập",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         submitted = true;
+
         if (submitDialog != null) submitDialog.dismiss();
         if (countdown != null) countdown.cancel();
 
-        if (!listQuestions.isEmpty()) {
-            int total = listQuestions.size();
-            int correct = calculateScore();
-            int unanswered = 0;
-            for (String id : questionIds) {
-                if (!userAnswers.containsKey(id)) unanswered++;
+        String uid = user.getUid();
+
+        int correct = calculateScore();
+        int total = listQuestions.size();
+
+        int unanswered = 0;
+
+        for (String id : questionIds) {
+            if (!userAnswers.containsKey(id)) {
+                unanswered++;
             }
-            int wrong = total - correct - unanswered;
-
-            FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-            String uid = user == null ? "guest" : user.getUid();
-            String key = "MockTest_" + uid + "_" + testId + "_part5";
-            getSharedPreferences(key, MODE_PRIVATE).edit()
-                    .putInt("correctCount", correct)
-                    .putInt("wrongCount", wrong)
-                    .putInt("unansweredCount", unanswered)
-                    .putInt("totalCount", total)
-                    .apply();
-            Toast.makeText(this, "Đã nộp Part 5", Toast.LENGTH_SHORT).show();
         }
-        finish();
-    }
 
+        int wrong = total - correct - unanswered;
+
+        FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(uid)
+                .collection("mock_test_results")
+                .document(attemptId)
+                .update("part5", correct)
+                .addOnSuccessListener(unused -> {
+
+            Toast.makeText(this,
+                    "Đã nộp bài: " + correct + "/" + total,
+                    Toast.LENGTH_SHORT).show();
+
+            finish();
+        })
+                .addOnFailureListener(e -> {
+
+                    submitted = false;
+
+                    Toast.makeText(this,
+                            "Lỗi lưu kết quả: " + e.getMessage(),
+                            Toast.LENGTH_LONG).show();
+                });
+    }
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         outState.putBundle("answers", userAnswers);
