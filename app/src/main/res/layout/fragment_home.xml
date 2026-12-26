@@ -373,7 +373,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/listening_mock_sample"
+                        android:text="Đề thi thử TOEIC full part"
                         android:textColor="#596783"
                         android:textSize="11sp" />
 
