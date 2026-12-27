@@ -17,6 +17,20 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.finalproject.R;
 
 import java.util.Locale;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FieldValue;
+
+import android.widget.Toast;
+
+import java.util.HashMap;
+import java.util.Map;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.Source;
 
 public class TestPart extends AppCompatActivity {
     private TextView tvListeningTimer, tvReadingTimer;
@@ -25,6 +39,11 @@ public class TestPart extends AppCompatActivity {
     LinearLayout itemPart1,itemPart2,itemPart3,itemPart4,itemPart5,itemPart6,itemPart7;
     TextView tvStatusPart1,tvStatusPart2,tvStatusPart3,tvStatusPart4,tvStatusPart5,tvStatusPart6,tvStatusPart7;
     int testId;
+
+    FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+    String attemptId;
+    boolean isLoading = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,7 +71,11 @@ public class TestPart extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        if (testId > 0) showTimers();
+
+        if (testId > 0) {
+            showTimers();
+            updateStatus();
+        }
     }
 
     private void showTimers() {
@@ -73,25 +96,226 @@ public class TestPart extends AppCompatActivity {
     }
 
     private void goTest() {
-        View.OnClickListener listening = v -> ListeningTimer.startTimer(this, testId);
-        itemPart1.setOnClickListener(listening);
-        itemPart2.setOnClickListener(listening);
-        itemPart3.setOnClickListener(listening);
-        itemPart4.setOnClickListener(listening);
 
-        itemPart5.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                ReadingTimer.startTimer(TestPart.this, testId);
+        itemPart1.setOnClickListener(v -> checkAttempt(1));
+        itemPart2.setOnClickListener(v -> checkAttempt(2));
+        itemPart3.setOnClickListener(v -> checkAttempt(3));
+        itemPart4.setOnClickListener(v -> checkAttempt(4));
+        itemPart5.setOnClickListener(v -> checkAttempt(5));
+        itemPart6.setOnClickListener(v -> checkAttempt(6));
+        itemPart7.setOnClickListener(v -> checkAttempt(7));
 
-                Intent intent = new Intent(TestPart.this, TestPart5.class);
-                intent.putExtra("testId", testId);
-                startActivity(intent);
-            }
-        });
+    }
+    private Class<?> getPartActivity(int part) {
 
-        itemPart6.setOnClickListener(v -> ReadingTimer.startTimer(this, testId));
-        itemPart7.setOnClickListener(v -> ReadingTimer.startTimer(this, testId));
+        switch (part) {
+
+            // case 1: return TestPart1.class;
+            // case 2: return TestPart2.class;
+            // case 3: return TestPart3.class;
+            // case 4: return TestPart4.class;
+
+            case 5: return TestPart5.class;
+
+             case 6: return TestPart6.class;
+             case 7: return TestPart7.class;
+
+            default: return null;
+        }
+    }
+    private void checkAttempt(int part) {
+
+        if (isLoading) return;
+
+        if (getPartActivity(part) == null) {
+            Toast.makeText(this, "Part này chưa hoàn thiện",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        FirebaseUser user = FirebaseAuth.getInstance()
+                .getCurrentUser();
+
+        if (user == null) {
+            Toast.makeText(this, "Vui lòng đăng nhập",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        isLoading = true;
+
+        String uid = user.getUid();
+
+        db.collection("users")
+                .document(uid)
+                .collection("mock_test_results")
+                .whereEqualTo("testId", testId)
+                .whereEqualTo("status", "in_progress")
+                .limit(1)
+                .get(com.google.firebase.firestore.Source.SERVER)
+                .addOnSuccessListener(snapshot -> {
+
+                    if (!snapshot.isEmpty()) {
+
+                        DocumentSnapshot doc = snapshot.getDocuments().get(0);
+
+                        attemptId = doc.getId();
+
+                        // Kiểm tra Part đã nộp chưa
+                        if (doc.getLong("part" + part) != null) {
+
+                            isLoading = false;
+
+                            Toast.makeText(this,
+                                    "Bạn đã hoàn thành Part " + part + "!",
+                                    Toast.LENGTH_SHORT).show();
+
+                            return;
+                        }
+
+                        openPart(part);
+
+                    } else {
+                            // tạo lượt thi mưới
+                        createAttempt(uid, part);
+                    }
+                })
+                .addOnFailureListener(e -> {
+
+                    isLoading = false;
+
+                    Toast.makeText(this, e.getMessage(),
+                            Toast.LENGTH_LONG).show();
+                });
+    }
+    private void createAttempt(String uid, int part) {
+
+        Map<String, Object> data = new HashMap<>();
+
+        data.put("testId", testId);
+        data.put("status", "in_progress");
+
+        for (int i = 1; i <= 7; i++) {
+            data.put("part" + i, null);
+        }
+
+        data.put("listeningScore", null);
+        data.put("readingScore", null);
+        data.put("totalScore", null);
+
+        data.put("startedAt", FieldValue.serverTimestamp());
+        data.put("submittedAt", null);
+
+        db.collection("users")
+                .document(uid)
+                .collection("mock_test_results")
+                .add(data)
+                .addOnSuccessListener(documentReference -> {
+
+                    attemptId = documentReference.getId();
+
+                    openPart(part);
+                })
+                .addOnFailureListener(e -> {
+
+                    isLoading = false;
+
+                    Toast.makeText(this, e.getMessage(),
+                            Toast.LENGTH_LONG).show();
+                });
+    }
+    private void openPart(int part) {
+
+        isLoading = false;
+
+        Class<?> activity = getPartActivity(part);
+
+        if (activity == null || isFinishing() || isDestroyed()) {
+            return;
+        }
+
+        // Part 1 đến 4: Listening
+        if (part <= 4) {
+
+            ListeningTimer.startTimer(this, testId);
+
+        } else {
+
+            // Part 5 đến 7: Reading
+            ReadingTimer.startTimer(this, testId);
+        }
+
+        Intent intent = new Intent(this, activity);
+
+        intent.putExtra("testId", testId);
+        intent.putExtra("attemptId", attemptId);
+        intent.putExtra("part", part);
+
+        startActivity(intent);
+    }
+    private void updateStatus() {
+
+        FirebaseUser user = FirebaseAuth.getInstance()
+                .getCurrentUser();
+
+        if (user == null) return;
+
+        String uid = user.getUid();
+
+        db.collection("users")
+                .document(uid)
+                .collection("mock_test_results")
+                .whereEqualTo("testId", testId)
+                .whereEqualTo("status", "in_progress")
+                .limit(1)
+                .get(Source.SERVER)
+                .addOnSuccessListener(snapshot -> {
+
+                    DocumentSnapshot doc = null;
+
+                    if (!snapshot.isEmpty()) {
+                        doc = snapshot.getDocuments().get(0);
+                    }
+
+                    showPartStatus(doc, "part1", 6, tvStatusPart1);
+                    showPartStatus(doc, "part2", 25, tvStatusPart2);
+                    showPartStatus(doc, "part3", 39, tvStatusPart3);
+                    showPartStatus(doc, "part4", 30, tvStatusPart4);
+                    showPartStatus(doc, "part5", 30, tvStatusPart5);
+                    showPartStatus(doc, "part6", 16, tvStatusPart6);
+                    showPartStatus(doc, "part7", 54, tvStatusPart7);
+
+                })
+                .addOnFailureListener(e -> {
+
+                    Toast.makeText(this, "Lỗi tải kết quả: "
+                            + e.getMessage(), Toast.LENGTH_SHORT).show();
+
+                });
+    }
+
+    private void showPartStatus(DocumentSnapshot doc,
+                                String part, int total,
+                                TextView tvStatus) {
+
+        Long correct = null;
+
+        if (doc != null) {
+            correct = doc.getLong(part);
+        }
+
+        if (correct != null) {
+
+            tvStatus.setText("✓ " + correct + "/" + total);
+            tvStatus.setTextColor(Color.parseColor("#16A34A"));
+            tvStatus.setTextSize(16);
+
+        } else {
+
+            tvStatus.setText("Chưa làm");
+            tvStatus.setTextColor(Color.parseColor("#757575"));
+            tvStatus.setTextSize(13);
+        }
     }
 
     private void initViews() {

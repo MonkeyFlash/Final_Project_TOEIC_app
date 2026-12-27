@@ -154,12 +154,18 @@
 
                 <TextView
                     android:id="@+id/tvTargetScore"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="9dp"
-                    android:text="Target 750 · Current 620"
-                    android:textColor="#596783"
-                    android:textSize="12sp" />
+                    android:text="Target -- · Current -- ✎"
+                    android:textColor="#2585F7"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:background="?attr/selectableItemBackground" />
 
             </LinearLayout>
 
@@ -280,7 +286,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/listening_home_title"
+                        android:text="Listening"
                         android:textColor="#101B42"
                         android:textSize="16sp"
                         android:textStyle="bold"
@@ -289,7 +295,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/listening_home_description"
+                        android:text="Train listening skills"
                         android:textColor="#596783"
                         android:textSize="11sp" />
 
@@ -369,6 +375,13 @@
                         android:textColor="#101B42"
                         android:textSize="16sp"
                         android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Đề thi thử TOEIC full part"
+                        android:textColor="#596783"
+                        android:textSize="11sp" />
 
                 </LinearLayout>
 

@@ -16,10 +16,10 @@ public class ReadingTimer {
 
         long endTime = pref.getLong("endTime_" + testId, 0);
 
-        // Chỉ tạo thời gian khi chưa bắt đầu
-        if (endTime == 0) {
-
-            endTime = System.currentTimeMillis() + TOTAL_TIME;
+        // Chỉ bắt đầu lượt mới khi chọn Part lần đầu hoặc lượt trước đã hết giờ.
+        long now = System.currentTimeMillis();
+        if (endTime <= now) {
+            endTime = now + TOTAL_TIME;
 
             pref.edit()
                     .putLong("endTime_" + testId, endTime)
