@@ -55,7 +55,7 @@ public class VocabQuiz extends AppCompatActivity {
     boolean answered = false;
 
     // Lớp lưu 1 câu hỏi trắc nghiệm gồm từ vựng, 4 đáp án và vị trí đáp án đúng
-    class QuizQuestion {
+    private static class QuizQuestion {
         VocabularyItem wordItem;
         ArrayList<String> options;
         int correctIndex;
