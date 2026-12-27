@@ -170,6 +170,7 @@
 
     </androidx.core.widget.NestedScrollView>
 
+
     <!-- BOTTOM ACTION BUTTONS -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -209,7 +210,5 @@
             android:textStyle="bold" />
 
     </LinearLayout>
-
-    <!-- BOTTOM NAVIGATION -->
 
 </LinearLayout>
