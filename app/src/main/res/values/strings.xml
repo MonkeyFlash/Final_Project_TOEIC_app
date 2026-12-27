@@ -48,4 +48,8 @@
     <string name="test_listening_label">Listening · 1–4</string>
     <string name="test_reading_label">Reading · 5–7</string>
     <string name="reading_time_up">Reading time is up.</string>
+    <string name="flag_question">Cắm cờ câu này</string>
+    <string name="unflag_question">Bỏ cờ câu này</string>
+    <string name="no_flags">Chưa có câu nào được cắm cờ</string>
+    <string name="flagged_questions">Câu đã cắm cờ\n%1$s</string>
 </resources>

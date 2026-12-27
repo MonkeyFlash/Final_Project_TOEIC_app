@@ -17,7 +17,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.finalproject.R;
 
 import java.util.Locale;
-import android.content.SharedPreferences;
+import androidx.appcompat.app.AlertDialog;
+import com.google.firebase.firestore.Query;
 import android.graphics.Color;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -42,6 +43,11 @@ public class TestPart extends AppCompatActivity {
 
     FirebaseFirestore db = FirebaseFirestore.getInstance();
 
+    private SectionClock clock = new SectionClock(0, 0);
+    private TextView sectionHint;
+    private TextView tvFlaggedQuestions;
+    private LinearLayout[] partViews;
+    private int statusVersion;
     String attemptId;
     boolean isLoading = false;
 
@@ -73,15 +79,46 @@ public class TestPart extends AppCompatActivity {
         super.onStart();
 
         if (testId > 0) {
+            String uid = FirebaseAuth.getInstance().getUid();
+            if (uid != null && attemptId != null) {
+                showFlags(new ReadingDraft(this, uid, attemptId));
+            }
             showTimers();
             updateStatus();
         }
     }
 
     private void showTimers() {
-        tvListeningTimer.setText(formatTime(ListeningTimer.getTimeLeft(this, testId)));
-        tvReadingTimer.setText(formatTime(ReadingTimer.getTimeLeft(this, testId)));
+        renderSections();
         handler.postDelayed(updateTimers, 1000);
+    }
+
+    private void renderSections() {
+        long now = System.currentTimeMillis();
+        tvListeningTimer.setText(formatTime(clock.remaining(1, now)));
+        tvReadingTimer.setText(formatTime(clock.remaining(5, now)));
+        for (int i = 0; i < partViews.length; i++) {
+            partViews[i].setAlpha(clock.locked(i + 1, now) ? 0.45f : 1f);
+        }
+        String hint;
+        if (clock.listeningEnd > now) hint = "Đang làm Listening · Reading bị khóa";
+        else if (clock.readingEnd > now) hint = "Đang làm Reading · Listening bị khóa";
+        else if (clock.expired(1, now) && clock.expired(5, now)) hint = "Hết giờ · Hãy nộp bài";
+        else if (clock.expired(5, now)) hint = "Reading đã kết thúc";
+        else if (clock.expired(1, now)) hint = "Listening đã kết thúc";
+        else hint = "Chọn Part để bắt đầu";
+        if (!hint.contentEquals(sectionHint.getText())) sectionHint.setText(hint);
+    }
+
+    private static SectionClock clockFrom(DocumentSnapshot doc) {
+        Long listening = doc == null ? null : doc.getLong("listeningEndMs");
+        Long reading = doc == null ? null : doc.getLong("readingEndMs");
+        return new SectionClock(listening == null ? 0 : listening, reading == null ? 0 : reading);
+    }
+
+    private static void putClock(Map<String, Object> fields, SectionClock value) {
+        fields.put("listeningEndMs", value.listeningEnd);
+        fields.put("readingEndMs", value.readingEnd);
     }
 
     private String formatTime(long millis) {
@@ -97,6 +134,7 @@ public class TestPart extends AppCompatActivity {
 
     private void goTest() {
 
+        findViewById(R.id.btnSubmit).setOnClickListener(v -> confirmSubmission());
         itemPart1.setOnClickListener(v -> checkAttempt(1));
         itemPart2.setOnClickListener(v -> checkAttempt(2));
         itemPart3.setOnClickListener(v -> checkAttempt(3));
@@ -117,17 +155,36 @@ public class TestPart extends AppCompatActivity {
 
             case 5: return TestPart5.class;
 
-             case 6: return TestPart6.class;
-             case 7: return TestPart7.class;
+            case 6: return TestPart6.class;
+            case 7: return TestPart7.class;
 
             default: return null;
         }
     }
+    private Query pendingAttempt(String uid) {
+        return db.collection("users").document(uid)
+                .collection("mock_test_results")
+                .whereEqualTo("testId", testId)
+                .whereEqualTo("status", "in_progress")
+                .limit(1);
+    }
+
     private void checkAttempt(int part) {
 
         if (isLoading) return;
 
+        long now = System.currentTimeMillis();
+        if (clock.expired(part, now)) {
+            Toast.makeText(this, "Phần thi này đã kết thúc.", Toast.LENGTH_SHORT).show();
+            return;
+        }
         if (getPartActivity(part) == null) {
+            if (clock.otherRunning(part, now)) {
+                String active = SectionClock.isListening(part) ? "Reading" : "Listening";
+                Toast.makeText(this, "Bạn đang làm " + active + ". Phần còn lại đang khóa.",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
             Toast.makeText(this, "Part này chưa hoàn thiện",
                     Toast.LENGTH_SHORT).show();
             return;
@@ -146,37 +203,33 @@ public class TestPart extends AppCompatActivity {
 
         String uid = user.getUid();
 
-        db.collection("users")
-                .document(uid)
-                .collection("mock_test_results")
-                .whereEqualTo("testId", testId)
-                .whereEqualTo("status", "in_progress")
-                .limit(1)
-                .get(com.google.firebase.firestore.Source.SERVER)
+        pendingAttempt(uid).get(Source.SERVER)
                 .addOnSuccessListener(snapshot -> {
 
                     if (!snapshot.isEmpty()) {
 
+                        if (isFinishing() || isDestroyed()) return;
                         DocumentSnapshot doc = snapshot.getDocuments().get(0);
-
-                        attemptId = doc.getId();
-
-                        // Kiểm tra Part đã nộp chưa
-                        if (doc.getLong("part" + part) != null) {
-
+                        clock = clockFrom(doc);
+                        renderSections();
+                        long time = System.currentTimeMillis();
+                        if (clock.expired(part, time)) {
+                            entryFailed("Phần thi này đã kết thúc.");
+                        } else if (clock.otherRunning(part, time)) {
                             isLoading = false;
-
-                            Toast.makeText(this,
-                                    "Bạn đã hoàn thành Part " + part + "!",
-                                    Toast.LENGTH_SHORT).show();
-
-                            return;
+                            String active = SectionClock.isListening(part) ? "Reading" : "Listening";
+                            new AlertDialog.Builder(this)
+                                    .setTitle("Kết thúc " + active + "?")
+                                    .setMessage("Sau khi chuyển phần, bạn không thể quay lại sửa "
+                                            + active + ". Đáp án được giữ đến khi nộp bài chung.")
+                                    .setNegativeButton("Ở lại", null)
+                                    .setPositiveButton("Kết thúc và chuyển", (dialog, which) ->
+                                            enterSection(doc, part, uid, true))
+                                    .show();
+                        } else {
+                            enterSection(doc, part, uid, false);
                         }
-
-                        openPart(part);
-
                     } else {
-                            // tạo lượt thi mưới
                         createAttempt(uid, part);
                     }
                 })
@@ -188,12 +241,46 @@ public class TestPart extends AppCompatActivity {
                             Toast.LENGTH_LONG).show();
                 });
     }
+    private void entryFailed(String message) {
+        isLoading = false;
+        if (isFinishing() || isDestroyed()) return;
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+        updateStatus();
+    }
+
+    private void enterSection(DocumentSnapshot doc, int part, String uid, boolean finishOther) {
+        isLoading = true;
+        db.runTransaction(tx -> {
+            DocumentSnapshot latest = tx.get(doc.getReference());
+            if (!"in_progress".equals(latest.getString("status"))) {
+                throw new IllegalStateException("Lượt thi đã kết thúc.");
+            }
+            SectionClock before = clockFrom(latest);
+            SectionClock after = before.enter(part, System.currentTimeMillis(), finishOther);
+            if (before != after) {
+                Map<String, Object> changes = new HashMap<>();
+                putClock(changes, after);
+                tx.update(doc.getReference(), changes);
+            }
+            return after;
+        }).addOnSuccessListener(updated -> {
+            if (isFinishing() || isDestroyed()) return;
+            clock = updated;
+            attemptId = doc.getId();
+            Bundle draft = new Bundle();
+            new ReadingDraft(this, uid, attemptId).choices(doc, part).forEach(draft::putString);
+            openPart(part, draft);
+        }).addOnFailureListener(e -> entryFailed(e.getMessage()));
+    }
+
     private void createAttempt(String uid, int part) {
 
         Map<String, Object> data = new HashMap<>();
 
         data.put("testId", testId);
         data.put("status", "in_progress");
+        SectionClock initial = new SectionClock(0, 0).enter(part, System.currentTimeMillis(), false);
+        putClock(data, initial);
 
         for (int i = 1; i <= 7; i++) {
             data.put("part" + i, null);
@@ -212,9 +299,10 @@ public class TestPart extends AppCompatActivity {
                 .add(data)
                 .addOnSuccessListener(documentReference -> {
 
+                    clock = initial;
                     attemptId = documentReference.getId();
 
-                    openPart(part);
+                    openPart(part, new Bundle());
                 })
                 .addOnFailureListener(e -> {
 
@@ -224,7 +312,7 @@ public class TestPart extends AppCompatActivity {
                             Toast.LENGTH_LONG).show();
                 });
     }
-    private void openPart(int part) {
+    private void openPart(int part, Bundle draft) {
 
         isLoading = false;
 
@@ -234,15 +322,10 @@ public class TestPart extends AppCompatActivity {
             return;
         }
 
-        // Part 1 đến 4: Listening
-        if (part <= 4) {
-
-            ListeningTimer.startTimer(this, testId);
-
-        } else {
-
-            // Part 5 đến 7: Reading
-            ReadingTimer.startTimer(this, testId);
+        statusVersion++;
+        if (clock.locked(part, System.currentTimeMillis())) {
+            entryFailed("Phần thi đang khóa hoặc đã hết giờ.");
+            return;
         }
 
         Intent intent = new Intent(this, activity);
@@ -250,6 +333,8 @@ public class TestPart extends AppCompatActivity {
         intent.putExtra("testId", testId);
         intent.putExtra("attemptId", attemptId);
         intent.putExtra("part", part);
+        intent.putExtra("sectionEndMs", clock.deadline(part));
+        intent.putExtra("draft", draft);
 
         startActivity(intent);
     }
@@ -262,28 +347,28 @@ public class TestPart extends AppCompatActivity {
 
         String uid = user.getUid();
 
-        db.collection("users")
-                .document(uid)
-                .collection("mock_test_results")
-                .whereEqualTo("testId", testId)
-                .whereEqualTo("status", "in_progress")
-                .limit(1)
-                .get(Source.SERVER)
+        int version = ++statusVersion;
+        pendingAttempt(uid).get(Source.SERVER)
                 .addOnSuccessListener(snapshot -> {
 
+                    if (version != statusVersion || isDestroyed() || isFinishing()) return;
                     DocumentSnapshot doc = null;
 
                     if (!snapshot.isEmpty()) {
                         doc = snapshot.getDocuments().get(0);
                     }
 
-                    showPartStatus(doc, "part1", 6, tvStatusPart1);
-                    showPartStatus(doc, "part2", 25, tvStatusPart2);
-                    showPartStatus(doc, "part3", 39, tvStatusPart3);
-                    showPartStatus(doc, "part4", 30, tvStatusPart4);
-                    showPartStatus(doc, "part5", 30, tvStatusPart5);
-                    showPartStatus(doc, "part6", 16, tvStatusPart6);
-                    showPartStatus(doc, "part7", 54, tvStatusPart7);
+                    clock = clockFrom(doc);
+                    renderSections();
+                    ReadingDraft local = doc == null ? null : new ReadingDraft(this, uid, doc.getId());
+                    showFlags(local);
+                    showPartStatus(doc, local, 1, tvStatusPart1);
+                    showPartStatus(doc, local, 2, tvStatusPart2);
+                    showPartStatus(doc, local, 3, tvStatusPart3);
+                    showPartStatus(doc, local, 4, tvStatusPart4);
+                    showPartStatus(doc, local, 5, tvStatusPart5);
+                    showPartStatus(doc, local, 6, tvStatusPart6);
+                    showPartStatus(doc, local, 7, tvStatusPart7);
 
                 })
                 .addOnFailureListener(e -> {
@@ -294,28 +379,82 @@ public class TestPart extends AppCompatActivity {
                 });
     }
 
-    private void showPartStatus(DocumentSnapshot doc,
-                                String part, int total,
-                                TextView tvStatus) {
+    private void showFlags(ReadingDraft local) {
+        String flags = local == null ? "" : local.flaggedQuestions();
+        tvFlaggedQuestions.setText(flags.isEmpty() ? getString(R.string.no_flags)
+                : getString(R.string.flagged_questions, flags));
+        tvFlaggedQuestions.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                flags.isEmpty() ? R.drawable.ic_question_flag : R.drawable.ic_question_flagged, 0, 0, 0);
+    }
 
-        Long correct = null;
-
-        if (doc != null) {
-            correct = doc.getLong(part);
+    private void showPartStatus(DocumentSnapshot doc, ReadingDraft local, int part, TextView status) {
+        int count = local == null ? 0 : local.choices(doc, part).size();
+        // Lượt cũ chỉ lưu điểm, không có đáp án để khôi phục.
+        if (count == 0 && doc != null && doc.get("part" + part) != null) {
+            count = AttemptProgress.total(part);
         }
+        status.setText(AttemptProgress.status(part, count));
+        status.setTextColor(Color.parseColor(count == 0 ? "#757575"
+                : count >= AttemptProgress.total(part) ? "#15803D" : "#B45309"));
+    }
 
-        if (correct != null) {
-
-            tvStatus.setText("✓ " + correct + "/" + total);
-            tvStatus.setTextColor(Color.parseColor("#16A34A"));
-            tvStatus.setTextSize(16);
-
-        } else {
-
-            tvStatus.setText("Chưa làm");
-            tvStatus.setTextColor(Color.parseColor("#757575"));
-            tvStatus.setTextSize(13);
+    private void confirmSubmission() {
+        if (isLoading) return;
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid == null) {
+            Toast.makeText(this, "Vui lòng đăng nhập", Toast.LENGTH_SHORT).show();
+            return;
         }
+        isLoading = true;
+        pendingAttempt(uid).get(Source.SERVER)
+                .addOnSuccessListener(snapshot -> {
+                    isLoading = false;
+                    if (isDestroyed() || isFinishing()) return;
+                    if (snapshot.isEmpty()) {
+                        Toast.makeText(this, "Bạn chưa bắt đầu lượt thi", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    DocumentSnapshot doc = snapshot.getDocuments().get(0);
+                    ReadingDraft local = new ReadingDraft(this, uid, doc.getId());
+                    ReadingSubmission submission = new ReadingSubmission(doc, testId, local);
+                    new AlertDialog.Builder(this)
+                            .setTitle("Nộp bài chung?")
+                            .setMessage(submission.summary())
+                            .setNegativeButton("Tiếp tục làm", null)
+                            .setPositiveButton("Nộp bài", (dialog, which) -> submitAttempt(submission, local))
+                            .show();
+                })
+                .addOnFailureListener(this::submissionFailed);
+    }
+
+    private void submitAttempt(ReadingSubmission submission, ReadingDraft local) {
+        if (isLoading) return;
+        isLoading = true;
+        TextView button = findViewById(R.id.btnSubmit);
+        button.setEnabled(false);
+        button.setText("Đang chấm bài…");
+        submission.submit().addOnSuccessListener(message -> {
+            local.clear();
+            ReadingTimer.resetTimer(getApplicationContext(), testId);
+            ListeningTimer.resetTimer(getApplicationContext(), testId);
+            if (isFinishing() || isDestroyed()) return;
+            new AlertDialog.Builder(this)
+                    .setTitle("Kết quả bài làm")
+                    .setMessage(message)
+                    .setPositiveButton("Xong", (dialog, which) -> finish())
+                    .setCancelable(false)
+                    .show();
+        }).addOnFailureListener(this::submissionFailed);
+    }
+
+    private void submissionFailed(Exception error) {
+        isLoading = false;
+        if (isFinishing() || isDestroyed()) return;
+        TextView button = findViewById(R.id.btnSubmit);
+        button.setEnabled(true);
+        button.setText("Nộp bài");
+        Toast.makeText(this, "Chưa nộp được bài: " + error.getMessage(), Toast.LENGTH_LONG).show();
+        updateStatus();
     }
 
     private void initViews() {
@@ -328,6 +467,10 @@ public class TestPart extends AppCompatActivity {
         itemPart5 = findViewById(R.id.itemPart5);
         itemPart6 = findViewById(R.id.itemPart6);
         itemPart7 = findViewById(R.id.itemPart7);
+        sectionHint = findViewById(R.id.tvSectionHint);
+        tvFlaggedQuestions = findViewById(R.id.tvFlaggedQuestions);
+        partViews = new LinearLayout[]{itemPart1, itemPart2, itemPart3, itemPart4,
+                itemPart5, itemPart6, itemPart7};
         tvStatusPart1 = findViewById(R.id.tvStatusPart1);
         tvStatusPart2 = findViewById(R.id.tvStatusPart2);
         tvStatusPart3 = findViewById(R.id.tvStatusPart3);
