@@ -14,8 +14,11 @@ public class ListeningSession implements Serializable {
     public String transcriptSource, transcriptVietnamese;
 
     String ybmLabel() {
-        int number = ybmNumber > 0 ? ybmNumber : ListeningYbm.number(documentId, null);
-        return ListeningYbm.label(number);
+        return ListeningYbm.label(testNumber());
+    }
+
+    int testNumber() {
+        return ybmNumber > 0 ? ybmNumber : ListeningYbm.number(documentId, null);
     }
     public ArrayList<ListeningSubQuestion> questions;
 

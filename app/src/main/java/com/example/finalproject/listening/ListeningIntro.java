@@ -1,22 +1,19 @@
 package com.example.finalproject.listening;
 
+import android.app.Application;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.CheckBox;
-import android.widget.NumberPicker;
+import android.widget.CompoundButton;
+import android.widget.LinearLayout;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.finalproject.R;
@@ -28,11 +25,14 @@ public class ListeningIntro extends AppCompatActivity {
     static final String EXTRA_REPLAY = "allowReplay";
 
     private IntroState model;
-    private int part, selectedTest, selectedCount;
+    private ListeningSetupUi ui;
+    private int part, selectedTest;
     private boolean choosingTest;
-    private TextView status, start, testButton, countLabel;
-    private CheckBox replay;
-    private NumberPicker count;
+    private TextView status, start, total;
+    private CompoundButton replay;
+    private ListeningSetupUi.Quantity count;
+    private LinearLayout tests, randomPanel;
+    private final TextView[] testButtons = new TextView[ListeningRepository.YBM_TEST_COUNT];
 
     public static String partName(int part) {
         String[] names = {"", "Photographs", "Question–Response", "Conversations", "Talks"};
@@ -44,104 +44,134 @@ public class ListeningIntro extends AppCompatActivity {
         part = getIntent().getIntExtra("part", 0);
         if (part < 1 || part > 4) { finish(); return; }
         model = new ViewModelProvider(this).get(IntroState.class);
-        WindowCompat.enableEdgeToEdge(getWindow());
-        setContentView(R.layout.activity_listening_intro);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-            return insets;
-        });
+        ui = new ListeningSetupUi(this, R.layout.activity_listening_intro);
         status = findViewById(R.id.tvIntroStatus);
         start = findViewById(R.id.btnStartListening);
-        testButton = findViewById(R.id.btnBrowseListening);
-        countLabel = findViewById(R.id.listeningCountLabel);
-        count = findViewById(R.id.listeningCount);
+        total = findViewById(R.id.listeningMultiTotal);
         replay = findViewById(R.id.listeningAllowReplay);
-        choosingTest = state != null && state.getBoolean("choosingTest");
+        choosingTest = state == null || state.getBoolean("choosingTest");
         selectedTest = state == null ? 1 : state.getInt("test", 1);
-        selectedCount = state == null ? ListeningAttempt.unitLimit(part) : state.getInt("count");
         replay.setChecked(state == null || state.getBoolean(EXTRA_REPLAY, true));
-        ((TextView) findViewById(R.id.tvIntroPart)).setText(partName(part));
-        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
-        findViewById(R.id.listeningInfo).setOnClickListener(v -> showInfo());
+        ui.setHeader(getString(R.string.listening_part_heading, part), R.string.listening_part_details);
+        LinearLayout banner = findViewById(R.id.b5PartBanner);
+        banner.setBackgroundResource(R.drawable.b5_card);
+        banner.addView(ui.partCard(part, 61));
+
+        bindInfo(ui);
         findViewById(R.id.btnRetryListening).setOnClickListener(v -> {
             if (model.catalog == null || model.catalog.entries.isEmpty()) model.load(part, true);
             else prepare();
         });
-        android.widget.RadioGroup mode = findViewById(R.id.listeningMode);
+        tests = findViewById(R.id.b5TestPanel);
+        configurePanel(tests, ui);
+        addTests(ui);
+        randomPanel = findViewById(R.id.b5CountPanel);
+        configurePanel(randomPanel, ui);
+        randomPanel.addView(ui.text(getString(part < 3 ? R.string.listening_questions_to_practice
+                : R.string.listening_passages_to_practice), 15, R.color.b5_text, true));
+        randomPanel.addView(ui.text(part >= 3 ? getString(R.string.listening_passage_detail)
+                : getString(R.string.listening_random_detail), 12, R.color.b5_muted, false));
+        String initial = String.valueOf(ListeningAttempt.unitLimit(part));
+        if (state != null) initial = state.getString("countText", initial);
+        count = new ListeningSetupUi.Quantity(ui, part, initial, this::render);
+        count.input.setId(R.id.listeningCount);
+        randomPanel.addView(count.view);
+
+        RadioGroup mode = findViewById(R.id.listeningMode);
         mode.check(choosingTest ? R.id.listeningByTest : R.id.listeningRandom);
         mode.setOnCheckedChangeListener((group, id) -> {
             choosingTest = id == R.id.listeningByTest;
+            if (choosingTest && count.input.hasFocus()) {
+                count.input.clearFocus();
+                androidx.core.view.WindowInsetsControllerCompat controller =
+                        androidx.core.view.ViewCompat.getWindowInsetsController(count.input);
+                if (controller != null) controller.hide(androidx.core.view.WindowInsetsCompat.Type.ime());
+            }
             render();
         });
-        count.setMinValue(1);
-        count.setMaxValue(ListeningAttempt.catalogLimit(part));
-        count.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
-                view.setVerticalFadingEdgeEnabled(false));
-        count.setDescendantFocusability(NumberPicker.FOCUS_BLOCK_DESCENDANTS);
-        count.setValue(selectedCount);
-        count.setOnValueChangedListener((picker, oldValue, newValue) -> {
-            selectedCount = newValue;
-            render();
-        });
-        testButton.setOnClickListener(v -> showTests());
         start.setOnClickListener(v -> prepare());
         model.changed.observe(this, ignored -> render());
         if (!model.requested) model.load(part, false);
         render();
     }
 
-    private void showInfo() {
-        String detail;
-        switch (part) {
-            case 1: detail = "Nghe bốn mô tả và chọn câu phù hợp với ảnh."; break;
-            case 2: detail = "Nghe câu hỏi và ba phản hồi. Chọn A, B hoặc C."; break;
-            case 3: detail = "Đọc trước 10 giây rồi nghe hội thoại. Vuốt giữa ba câu của cùng đoạn."; break;
-            default: detail = "Đọc trước 10 giây rồi nghe bài nói. Vuốt giữa ba câu của cùng đoạn."; break;
-        }
-        new AlertDialog.Builder(this).setTitle(partName(part)).setMessage(detail
-                        + "\n\nBật nghe lại để tua và phát lại thủ công. Khi tắt, bạn vẫn có thể tạm dừng và tiếp tục.")
-                .setPositiveButton("Đóng", null).show();
+    private void configurePanel(LinearLayout panel, ListeningSetupUi ui) {
+        panel.setBackgroundResource(R.drawable.b5_card);
+        panel.setPadding(ui.dp(11), ui.dp(10), ui.dp(11), ui.dp(8));
     }
 
-    private void showTests() {
-        String[] labels = new String[ListeningRepository.YBM_TEST_COUNT];
-        for (int i = 0; i < labels.length; i++) labels[i] = ListeningYbm.label(i + 1);
-        new AlertDialog.Builder(this).setTitle("Chọn đề")
-                .setSingleChoiceItems(labels, selectedTest - 1, (dialog, which) -> {
-                    selectedTest = which + 1;
-                    render();
-                    dialog.dismiss();
-                }).setNegativeButton("Đóng", null).show();
+    private void addTests(ListeningSetupUi ui) {
+        tests.addView(ui.text(getString(R.string.listening_select_test), 15, R.color.b5_text, true));
+        tests.addView(ui.text(getString(R.string.listening_test_detail, part), 12, R.color.b5_muted, false));
+        LinearLayout row = null;
+        for (int i = 0; i < testButtons.length; i++) {
+            if (i % 5 == 0) {
+                row = new LinearLayout(this);
+                tests.addView(row);
+            }
+            int number = i + 1;
+            android.widget.ToggleButton button = new android.widget.ToggleButton(this);
+            String label = getString(R.string.listening_test_number, number);
+            button.setTextOn(label);
+            button.setTextOff(label);
+            button.setText(label);
+            button.setTextSize(11);
+            button.setAllCaps(false);
+            button.setGravity(android.view.Gravity.CENTER);
+            button.setTextColor(getColor(R.color.b5_text));
+            button.setPadding(0, 0, 0, 0);
+            button.setMinWidth(0);
+            button.setMinimumWidth(0);
+            button.setBackgroundTintList(null);
+            button.setStateListAnimator(null);
+            button.setBackgroundResource(R.drawable.b5_choice);
+            ui.interaction(button);
+            LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
+            size.setMargins(ui.dp(2), ui.dp(5), ui.dp(2), 0);
+            row.addView(button, size);
+            testButtons[i] = button;
+            button.setOnClickListener(v -> {
+                selectedTest = number;
+                render();
+            });
+        }
+    }
+
+    private void bindInfo(ListeningSetupUi ui) {
+        String detail;
+        switch (part) {
+            case 1: detail = getString(R.string.listening_hint_p1); break;
+            case 2: detail = getString(R.string.listening_hint_p2); break;
+            case 3: detail = getString(R.string.listening_hint_p3); break;
+            default: detail = getString(R.string.listening_hint_p4); break;
+        }
+        ui.bindInfo(detail);
     }
 
     private void render() {
         boolean preparing = model.preparing || model.pending != null;
-        testButton.setVisibility(choosingTest ? View.VISIBLE : View.GONE);
-        testButton.setText(ListeningYbm.label(selectedTest) + " ▾");
-        testButton.setEnabled(!preparing);
-        count.setEnabled(!preparing);
+        boolean hasCatalog = model.catalog != null && !model.catalog.entries.isEmpty();
+        tests.setVisibility(choosingTest ? View.VISIBLE : View.GONE);
+        randomPanel.setVisibility(choosingTest ? View.GONE : View.VISIBLE);
+        for (int i = 0; i < testButtons.length; i++) {
+            ((CompoundButton) testButtons[i]).setChecked(i + 1 == selectedTest);
+            testButtons[i].setEnabled(!preparing);
+        }
         replay.setEnabled(!preparing);
         findViewById(R.id.listeningByTest).setEnabled(!preparing);
         findViewById(R.id.listeningRandom).setEnabled(!preparing);
-        count.setVisibility(choosingTest ? View.GONE : View.VISIBLE);
-        countLabel.setVisibility(choosingTest ? View.GONE : View.VISIBLE);
-        if (model.catalog != null && !model.catalog.entries.isEmpty()) {
-            int available = Math.min(model.catalog.entries.size(), ListeningAttempt.catalogLimit(part));
-            selectedCount = Math.min(selectedCount, available);
-            count.setMaxValue(available);
-            count.setValue(selectedCount);
-        }
-        countLabel.setText(part <= 2 ? selectedCount + " câu" : selectedCount + " đoạn · "
-                + selectedCount * 3 + " câu");
-        start.setText(choosingTest ? "Luyện trọn Part" : "Luyện ngẫu nhiên");
-        start.setEnabled(!model.loading && !preparing && model.catalog != null && !model.catalog.entries.isEmpty());
+        int limit = ListeningAttempt.catalogLimit(part);
+        if (hasCatalog) limit = Math.min(limit, model.catalog.entries.size());
+        boolean valid = count.render(part, limit, !preparing, !choosingTest);
+        int units = choosingTest ? ListeningAttempt.unitLimit(part) : count.value();
+        total.setText(choosingTest || valid
+                ? ui.countLabel(part, units) : getString(R.string.listening_check_count));
+        start.setEnabled(!model.loading && !preparing && hasCatalog && (choosingTest || valid));
         status.setText(model.message);
+        status.setVisibility(model.message.isEmpty() ? View.GONE : View.VISIBLE);
         findViewById(R.id.btnRetryListening).setVisibility(model.retryAvailable ? View.VISIBLE : View.GONE);
         if (model.pending != null && getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)
-                && !isFinishing()) {
-            launchAttempt();
-        }
+                && !isFinishing()) launchAttempt();
     }
 
     private void launchAttempt() {
@@ -153,12 +183,12 @@ public class ListeningIntro extends AppCompatActivity {
                     .putExtra(ListeningAttempt.EXTRA_ID, attempt.save(this))
                     .putExtra(EXTRA_REPLAY, model.attemptReplay));
         } catch (IOException error) {
-            Toast.makeText(this, "Không mở được lượt luyện.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.listening_open_failed), Toast.LENGTH_LONG).show();
         }
     }
 
     private void prepare() {
-        model.prepare(choosingTest, selectedTest, selectedCount, replay.isChecked());
+        if (start.isEnabled()) model.prepare(choosingTest, selectedTest, count.value(), replay.isChecked());
     }
 
     @Override protected void onPostResume() {
@@ -167,14 +197,18 @@ public class ListeningIntro extends AppCompatActivity {
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
-        out.putBoolean("choosingTest", choosingTest);
-        out.putInt("test", selectedTest);
-        out.putInt("count", selectedCount);
-        out.putBoolean(EXTRA_REPLAY, replay.isChecked());
+        if (model != null) {
+            out.putBoolean("choosingTest", choosingTest);
+            out.putInt("test", selectedTest);
+            out.putString("countText", count.input.getText().toString());
+            out.putBoolean(EXTRA_REPLAY, replay.isChecked());
+        }
         super.onSaveInstanceState(out);
     }
 
-    public static final class IntroState extends ViewModel {
+    public static final class IntroState extends AndroidViewModel {
+        public IntroState(Application application) { super(application); }
+
         final MutableLiveData<Boolean> changed = new MutableLiveData<>();
         final ListeningRepository repository = new ListeningRepository();
         ListeningRepository.Catalog catalog;
@@ -188,7 +222,7 @@ public class ListeningIntro extends AppCompatActivity {
             requested = true;
             loading = true;
             retryAvailable = false;
-            message = "Đang tải kho đề…";
+            message = getApplication().getString(R.string.listening_loading_catalog);
             changed.setValue(true);
             ListeningRepository.CatalogCallback callback = new ListeningRepository.CatalogCallback() {
                 public void loaded(ListeningRepository.Catalog result) {
@@ -197,12 +231,12 @@ public class ListeningIntro extends AppCompatActivity {
                     retryTimedOut = false;
                     cancelRetry = null;
                     retryAvailable = result.entries.isEmpty();
-                    message = retryAvailable ? ListeningRepository.INVALID_CATALOG : "";
+                    message = retryAvailable ? getApplication().getString(R.string.listening_invalid_catalog) : "";
                     changed.setValue(true);
                 }
 
-                public void failed(String reason) { fail(reason, false); }
-                public void timedOut(String reason) { fail(reason, true); }
+                public void failed(int reason) { fail(reason, false); }
+                public void timedOut(int reason) { fail(reason, true); }
             };
             if (retry) cancelRetry = repository.retryCatalog(part, retryTimedOut, callback);
             else repository.loadCatalog(part, callback);
@@ -213,7 +247,7 @@ public class ListeningIntro extends AppCompatActivity {
             preparing = true;
             retryAvailable = false;
             attemptReplay = replay;
-            message = "Đang tải câu hỏi…";
+            message = getApplication().getString(R.string.listening_loading_questions);
             changed.setValue(true);
             ListeningRepository.AttemptCallback callback = new ListeningRepository.AttemptCallback() {
                 public void loaded(ListeningAttempt attempt) {
@@ -223,19 +257,19 @@ public class ListeningIntro extends AppCompatActivity {
                     changed.setValue(true);
                 }
 
-                public void failed(String reason) { fail(reason, false); }
+                public void failed(int reason, int part) { fail(reason, false); }
             };
             if (byTest) repository.loadTest(catalog, test, callback);
             else repository.loadRandom(catalog, count, new Random(), callback);
         }
 
-        private void fail(String reason, boolean timedOut) {
+        private void fail(int reason, boolean timedOut) {
             cancelRetry = null;
             retryTimedOut = timedOut;
             loading = false;
             preparing = false;
             retryAvailable = true;
-            message = reason;
+            message = getApplication().getString(reason);
             changed.setValue(true);
         }
 

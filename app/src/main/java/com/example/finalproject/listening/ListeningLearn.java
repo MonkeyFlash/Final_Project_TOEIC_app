@@ -83,7 +83,7 @@ public class ListeningLearn extends AppCompatActivity {
         Bundle input = state == null ? getIntent().getExtras() : state;
         attempt = ListeningAttempt.read(this, input);
         if (attempt == null || !attempt.isValid()) {
-            Toast.makeText(this, "Không khôi phục được lượt luyện. Hãy mở bài lại.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.listening_restore_attempt_failed), Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -143,7 +143,7 @@ public class ListeningLearn extends AppCompatActivity {
         audioTime = findViewById(R.id.tvAudioTime);
         listenNow = findViewById(R.id.btnListenNow);
         seek = findViewById(R.id.seekAudio);
-        audio = new ListeningAudioPlayer(this, new ListeningAudioPlayer.Listener() {
+        audio = new ListeningAudioPlayer(this, true, new ListeningAudioPlayer.Listener() {
             public void state(String message, boolean isReady, boolean isPlaying, boolean error) {
                 if (error && playing && !review) resumePlayback = true;
                 if (error && started[unit()] && !replayAllowed && audio.position() <= 0) {
@@ -167,7 +167,7 @@ public class ListeningLearn extends AppCompatActivity {
             public void progress(int position, int duration) {
                 seek.setMax(duration);
                 seek.setProgress(position);
-                audioTime.setText(formatTime(position) + " / " + formatTime(duration));
+                audioTime.setText(getString(R.string.listening_audio_time, formatTime(position), formatTime(duration)));
             }
 
             public void completed() {
@@ -191,7 +191,7 @@ public class ListeningLearn extends AppCompatActivity {
         findViewById(R.id.btnRetryImage).setOnClickListener(v -> displayImage());
         findViewById(R.id.btnSpeed).setVisibility(review ? View.VISIBLE : View.GONE);
         findViewById(R.id.btnSpeed).setOnClickListener(v -> new AlertDialog.Builder(this)
-                .setTitle("Tốc độ nghe").setItems(new String[]{"0.75×", "1×", "1.25×", "1.5×"},
+                .setTitle(R.string.listening_playback_speed).setItems(R.array.listening_speeds,
                         (dialog, which) -> {
                             speed = new float[]{0.75f, 1f, 1.25f, 1.5f}[which];
                             audio.setSpeed(speed);
@@ -252,18 +252,18 @@ public class ListeningLearn extends AppCompatActivity {
         boolean reading = readingLeft[unit()] > 0;
         listenNow.setVisibility(reading ? View.VISIBLE : View.GONE);
         play.setText(playing ? "Ⅱ" : "▶");
-        play.setContentDescription(playing ? "Tạm dừng" : "Phát audio");
+        play.setContentDescription(playing ? getString(R.string.listening_pause_audio) : getString(R.string.listening_play_audio));
         play.setEnabled(canPlay());
         seek.setEnabled(canPlay() && replayAllowed);
         findViewById(R.id.btnReplay).setEnabled(canPlay() && replayAllowed);
         findViewById(R.id.btnSpeed).setEnabled(ready);
         String message = playerMessage;
         if (currentPart() == 1 && !imageReady) {
-            message = imageFailed ? "Không tải được ảnh câu hỏi." : "Đang tải ảnh câu hỏi…";
+            message = imageFailed ? getString(R.string.listening_image_failed) : getString(R.string.listening_image_loading);
         }
-        if (reading) message = "Đọc trước · " + ((readingLeft[unit()] + 999) / 1000) + " giây";
-        if (completed[unit()] && !replayAllowed) message = "Đã nghe hết đoạn.";
-        if (positionLost[unit()]) message = "Mất vị trí đã nghe. Đoạn này không thể phát tiếp khi tắt nghe lại.";
+        if (reading) message = getString(R.string.listening_read_first, (readingLeft[unit()] + 999) / 1000);
+        if (completed[unit()] && !replayAllowed) message = getString(R.string.listening_passage_finished);
+        if (positionLost[unit()]) message = getString(R.string.listening_position_lost);
         audioStatus.setText(message);
     }
 
@@ -338,7 +338,8 @@ public class ListeningLearn extends AppCompatActivity {
         findViewById(R.id.listeningNavigation).setVisibility(resting ? View.GONE : View.VISIBLE);
         if (resting) {
             ((TextView) findViewById(R.id.listeningBreakTitle)).setText(
-                    "Nghỉ giữa các Part\n\nTiếp theo: " + ListeningIntro.partName(attempt.unitAt(breakTarget).part));
+                    getString(R.string.listening_part_break,
+                            ListeningSetupUi.partTitle(this, attempt.unitAt(breakTarget).part)));
         }
     }
 
@@ -439,28 +440,29 @@ public class ListeningLearn extends AppCompatActivity {
     }
 
     private void enableImageZoom(ImageView image) {
-        image.setContentDescription("Phóng to ảnh câu hỏi");
+        image.setContentDescription(getString(R.string.listening_zoom_photo));
         image.setOnClickListener(v -> {
             ImageView large = new ImageView(this);
             large.setScaleType(ImageView.ScaleType.FIT_CENTER);
             large.setMinimumHeight(getResources().getDisplayMetrics().heightPixels / 2);
-            large.setContentDescription("Ảnh câu hỏi");
+            large.setContentDescription(getString(R.string.listening_question_photo));
             Drawable photo = image.getDrawable();
             if (photo == null || photo.getConstantState() == null) return;
             large.setImageDrawable(photo.getConstantState().newDrawable(getResources()));
-            new AlertDialog.Builder(this).setView(large).setPositiveButton("Đóng", null).show();
+            new AlertDialog.Builder(this).setView(large).setPositiveButton(getString(R.string.listening_close), null).show();
         });
     }
 
     private void displayQuestion() {
-        ((TextView) findViewById(R.id.tvPartTitle)).setText(ListeningIntro.partName(currentPart()));
+        ((TextView) findViewById(R.id.practiceHeaderTitle)).setText(ListeningSetupUi.partTitle(this, currentPart()));
         ListeningSubQuestion q = attempt.questionAt(index);
-        String label = attempt.unitAt(index).ybmLabel();
-        ((TextView) findViewById(R.id.tvQuestionNumber)).setText("Câu " + (index + 1) + "/" + attempt.questionCount()
-                + (label.isEmpty() ? "" : " · " + label)
-                + (q.questionNumber > 0 ? " · Số gốc " + q.questionNumber : ""));
+        int test = attempt.unitAt(index).testNumber();
+        String position = getString(R.string.listening_question_position, index + 1, attempt.questionCount());
+        if (test > 0) position += getString(R.string.listening_with_test_number, test);
+        if (q.questionNumber > 0) position += getString(R.string.listening_original_number, q.questionNumber);
+        ((TextView) findViewById(R.id.tvQuestionNumber)).setText(position);
         ((TextView) findViewById(R.id.tvListeningQuestion)).setText(currentPart() >= 3 ? q.question
-                : currentPart() == 1 ? "Nghe và chọn mô tả phù hợp với ảnh." : "Nghe và chọn phản hồi phù hợp.");
+                : currentPart() == 1 ? getString(R.string.listening_prompt_p1) : getString(R.string.listening_prompt_p2));
         for (int i = 0; i < optionIds.length; i++) {
             String letter = String.valueOf((char) ('A' + i));
             View option = findViewById(optionIds[i]);
@@ -475,19 +477,23 @@ public class ListeningLearn extends AppCompatActivity {
         int previousIndex = adjacent(-1);
         boolean canGoBack = previousIndex >= 0;
         previous.setEnabled(canGoBack);
-        previous.setText(crossesPart(previousIndex) ? "Part trước" : crossesSegment(previousIndex) ? "Đoạn trước" : "Câu trước");
+        previous.setText(crossesPart(previousIndex) ? R.string.listening_previous_part
+                : crossesSegment(previousIndex) ? R.string.listening_previous_passage
+                : R.string.listening_previous_question);
         int nextIndex = adjacent(1);
         boolean canAdvance = nextIndex >= 0;
         TextView next = findViewById(R.id.btnListeningNext);
         next.setEnabled(canAdvance || !review);
         boolean last = !canAdvance && !review;
-        next.setText(last ? "Nộp bài" : crossesPart(nextIndex) ? "Part tiếp"
-                : crossesSegment(nextIndex) ? "Đoạn tiếp" : "Câu tiếp");
+        next.setText(last ? R.string.listening_submit
+                : crossesPart(nextIndex) ? R.string.listening_next_part
+                : crossesSegment(nextIndex) ? R.string.listening_next_passage
+                : R.string.listening_next_question);
         next.setBackgroundResource(last ? R.drawable.bg_listening_button_blue : 0);
         next.setTextColor(getColor(last ? R.color.listening_on_button
                 : next.isEnabled() ? R.color.listening_text : R.color.listening_muted_text));
         TextView submit = findViewById(R.id.btnSubmit);
-        submit.setText("Về kết quả");
+        submit.setText(getString(R.string.listening_back_to_results));
         submit.setVisibility(review ? View.VISIBLE : View.GONE);
         findViewById(R.id.listeningExplanation).setVisibility(review ? View.VISIBLE : View.GONE);
         if (review) displayReview();
@@ -505,10 +511,11 @@ public class ListeningLearn extends AppCompatActivity {
         ListeningSession session = attempt.unitAt(index);
         ListeningSubQuestion q = attempt.questionAt(index);
         String chosen = answers.get(index);
-        String explanation = hasText(q.explanation) ? q.explanation : "Chưa có lời giải.";
+        String explanation = hasText(q.explanation) ? q.explanation : getString(R.string.listening_no_explanation);
         ((TextView) findViewById(R.id.tvListeningExplanation)).setText(
-                "Bạn chọn: " + (chosen.isEmpty() ? "Trống" : chosen)
-                        + "\nĐáp án đúng: " + q.correctAnswer + "\n\n" + explanation);
+                getString(R.string.listening_explanation,
+                        chosen.isEmpty() ? getString(R.string.listening_unanswered) : chosen,
+                        q.correctAnswer, explanation));
         String source = session.transcriptSource;
         String vietnamese = session.transcriptVietnamese;
         if (!hasText(source) || !hasText(vietnamese)) {
@@ -518,11 +525,11 @@ public class ListeningLearn extends AppCompatActivity {
                 if (!hasText(vietnamese)) vietnamese = local.optString("vi");
             }
         }
-        if (!hasText(source)) source = "Dữ liệu bài nghe";
-        showReviewSection(R.id.btnTranscript, R.id.tvTranscript, "Transcript",
-                hasText(session.audioText) ? "Nguồn: " + source + "\n\n" + session.audioText : null,
+        if (!hasText(source)) source = getString(R.string.listening_audio_source);
+        showReviewSection(R.id.btnTranscript, R.id.tvTranscript, getString(R.string.listening_transcript),
+                hasText(session.audioText) ? getString(R.string.listening_transcript_caption, source, session.audioText) : null,
                 transcriptOpen);
-        showReviewSection(R.id.btnTranslation, R.id.tvTranslation, "Bản dịch tiếng Việt",
+        showReviewSection(R.id.btnTranslation, R.id.tvTranslation, getString(R.string.listening_vietnamese_translation),
                 vietnamese, translationOpen);
     }
 
@@ -532,7 +539,7 @@ public class ListeningLearn extends AppCompatActivity {
         TextView button = findViewById(buttonId);
         TextView content = findViewById(contentId);
         button.setVisibility(hasText(body) ? View.VISIBLE : View.GONE);
-        button.setText(title + (open ? " ▴" : " ▾"));
+        button.setText(getString(open ? R.string.listening_collapse_label : R.string.listening_expand_label, title));
         content.setVisibility(hasText(body) && open ? View.VISIBLE : View.GONE);
         content.setText(body);
     }
@@ -541,20 +548,20 @@ public class ListeningLearn extends AppCompatActivity {
         if (submitted || breakTarget >= 0) return;
         if (review) { finish(); return; }
         int[] score = attempt.score(answers);
-        new AlertDialog.Builder(this).setTitle("Nộp bài?")
-                .setMessage("Đã làm: " + (attempt.questionCount() - score[2]) + " câu\nTrống: " + score[2] + " câu")
-                .setNegativeButton("Tiếp tục làm", null)
-                .setPositiveButton("Nộp bài", (dialog, which) -> submit(score)).show();
+        new AlertDialog.Builder(this).setTitle(getString(R.string.listening_confirm_submit))
+                .setMessage(getString(R.string.listening_submit_summary, attempt.questionCount() - score[2], score[2]))
+                .setNegativeButton(getString(R.string.listening_keep_practicing), null)
+                .setPositiveButton(getString(R.string.listening_submit), (dialog, which) -> submit(score)).show();
     }
 
     private void submit(int[] score) {
         if (submitted) return;
         if (!Objects.equals(statsOwner, ListeningStats.currentUid())) {
-            Toast.makeText(this, "Hãy dùng tài khoản đã mở lượt luyện để nộp bài.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.listening_submit_account), Toast.LENGTH_LONG).show();
             return;
         }
         if (!ListeningStats.get(this).record(statsAttemptId, score[0], attempt.questionCount())) {
-            Toast.makeText(this, "Chưa lưu được thống kê. Hãy thử nộp lại.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.listening_stats_failed), Toast.LENGTH_LONG).show();
             return;
         }
         submitted = true;
@@ -581,18 +588,22 @@ public class ListeningLearn extends AppCompatActivity {
             return;
         }
         if (review) { finish(); return; }
-        new AlertDialog.Builder(this).setTitle("Thoát bài luyện tập?")
-                .setMessage("Bài làm chưa nộp sẽ không được lưu.")
-                .setNegativeButton("Ở lại", null).setPositiveButton("Thoát", (dialog, which) -> finish()).show();
+        new AlertDialog.Builder(this).setTitle(getString(R.string.listening_confirm_leave))
+                .setMessage(getString(R.string.listening_confirm_leave_detail))
+                .setNegativeButton(getString(R.string.listening_stay), null).setPositiveButton(getString(R.string.listening_leave), (dialog, which) -> finish()).show();
     }
 
-    private void updateSpeed() { ((TextView) findViewById(R.id.btnSpeed)).setText(speed + "× ▾"); }
+    private void updateSpeed() {
+        TextView button = findViewById(R.id.btnSpeed);
+        button.setText(getString(R.string.listening_speed_value, speed));
+        button.setContentDescription(getString(R.string.listening_speed_description, speed));
+    }
 
     private void prepareAudio() {
         ready = false;
         playing = false;
         seek.setMax(0);
-        audioTime.setText("0:00 / 0:00");
+        audioTime.setText(getString(R.string.listening_audio_time_initial));
         if (!replayAllowed && (completed[unit()] || positionLost[unit()])) {
             audio.release();
             findViewById(R.id.btnRetryAudio).setVisibility(View.GONE);

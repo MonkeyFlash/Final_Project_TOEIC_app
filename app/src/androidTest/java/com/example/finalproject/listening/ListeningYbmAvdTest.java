@@ -30,7 +30,9 @@ import com.google.firebase.FirebaseOptions;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldPath;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.Source;
 
 import org.json.JSONObject;
@@ -131,31 +133,30 @@ public class ListeningYbmAvdTest {
         Intent intro = new Intent(context, ListeningIntro.class).putExtra("part", 3);
         try (ActivityScenario<ListeningIntro> scenario = ActivityScenario.launch(intro)) {
             await(() -> onView(withId(R.id.btnStartListening)).check(matches(isEnabled())));
-            onView(withId(R.id.listeningCountLabel)).check(matches(withText("13 đoạn · 39 câu")));
-            onView(withId(R.id.listeningInfo)).perform(click());
-            onView(withText(containsString("10 giây"))).check(matches(isDisplayed()));
-            onView(withText("Đóng")).perform(click());
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("13 passages · 39 questions")));
+            onView(withId(R.id.listeningInfo)).perform(scrollTo(), click());
+            onView(withText(containsString("10 seconds"))).check(matches(isDisplayed()));
+            onView(withText("Close")).perform(click());
             onView(withId(R.id.listeningByTest)).perform(click());
-            onView(withId(R.id.btnBrowseListening)).perform(click());
-            onView(withText("Đề 01")).check(matches(isDisplayed()));
+            onView(withText("Test 01")).check(matches(isDisplayed()));
             screenshot("01-chon-de");
-            onView(withText("Đề 08")).perform(click());
+            onView(withText("Test 08")).perform(click());
             scenario.recreate();
-            onView(withId(R.id.btnBrowseListening)).check(matches(withText(containsString("Đề 08"))));
+            onView(withText("Test 08")).check(matches(isChecked()));
             onView(withId(R.id.listeningAllowReplay)).check(matches(isChecked()));
             scenario.onActivity(activity -> activity.findViewById(R.id.btnStartListening).performClick());
             await(() -> onView(withId(R.id.tvQuestionNumber))
-                    .check(matches(withText(containsString("1/39 · Đề 08")))));
+                    .check(matches(withText(containsString("1/39 · Test 08")))));
             androidx.test.espresso.Espresso.pressBack();
-            onView(withText("Thoát")).perform(click());
+            onView(withText("Leave")).perform(click());
             await(() -> onView(withId(R.id.listeningRandom)).check(matches(isDisplayed())));
             onView(withId(R.id.listeningRandom)).perform(click());
             onView(withId(R.id.listeningAllowReplay)).perform(click());
-            onView(withId(R.id.listeningCount)).perform(swipeDown());
-            onView(withId(R.id.listeningCountLabel)).check(matches(not(withText("13 đoạn · 39 câu"))));
+            onView(withId(R.id.listeningCount)).perform(replaceText("5"), closeSoftKeyboard());
+            onView(withId(R.id.listeningMultiTotal)).check(matches(not(withText("13 passages · 39 questions"))));
             int[] selected = new int[1];
-            scenario.onActivity(activity -> selected[0] = ((android.widget.NumberPicker)
-                    activity.findViewById(R.id.listeningCount)).getValue());
+            scenario.onActivity(activity -> selected[0] = Integer.parseInt(((android.widget.EditText)
+                    activity.findViewById(R.id.listeningCount)).getText().toString()));
             scenario.recreate();
             onView(withId(R.id.listeningAllowReplay)).check(matches(not(isChecked())));
             screenshot("02-ngau-nhien");
@@ -164,7 +165,7 @@ public class ListeningYbmAvdTest {
                     .check(matches(withText(containsString("1/" + 3 * selected[0] + " ·")))));
             onView(withId(R.id.btnReplay)).check(matches(not(isDisplayed())));
             androidx.test.espresso.Espresso.pressBack();
-            onView(withText("Thoát")).perform(click());
+            onView(withText("Leave")).perform(click());
         }
     }
 
@@ -172,7 +173,7 @@ public class ListeningYbmAvdTest {
         org.junit.Assume.assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("localAuth")));
         Tasks.await(FirebaseAuth.getInstance().signInAnonymously(), 15, TimeUnit.SECONDS);
         try (ActivityScenario<MainActivity> home = ActivityScenario.launch(MainActivity.class)) {
-            onView(withText("Listening YBM")).check(matches(isDisplayed()));
+            onView(withText("Listening")).check(matches(isDisplayed()));
             screenshot("20-home-listening-ybm");
             home.onActivity(activity -> activity.findViewById(R.id.cardListening).performClick());
             await(() -> onView(withId(R.id.listeningByPart)).check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
@@ -180,10 +181,11 @@ public class ListeningYbmAvdTest {
             await(() -> onView(withId(R.id.itemPart4)).check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
             onView(withId(R.id.itemPart4)).perform(scrollTo(), click());
             await(() -> onView(withId(R.id.btnStartListening)).check(matches(isEnabled())));
-            onView(withId(R.id.listeningCountLabel)).check(matches(withText("10 đoạn · 30 câu")));
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("10 passages · 30 questions")));
             screenshot("11-part-4-cau-hinh");
             androidx.test.espresso.Espresso.pressBack();
             await(() -> onView(withId(R.id.itemPart4)).check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
+            androidx.test.espresso.Espresso.pressBack();
             androidx.test.espresso.Espresso.pressBack();
             await(() -> onView(withId(R.id.cardReading)).check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
             home.onActivity(activity -> activity.findViewById(R.id.cardReading).performClick());
@@ -210,6 +212,7 @@ public class ListeningYbmAvdTest {
     }
 
     @Test public void countdownSwipeRotationSubmitFiltersReviewAndRetry() throws Exception {
+        FirebaseAuth.getInstance().signOut();
         Context context = context();
         SharedPreferences stats = context.getSharedPreferences("ListeningStats", Context.MODE_PRIVATE);
         int totalBefore = stats.getInt("total_questions", 0);
@@ -220,7 +223,7 @@ public class ListeningYbmAvdTest {
             screenshot("03-doc-truoc");
             onView(withId(R.id.optionA)).perform(scrollTo(), click());
             onView(withId(R.id.tvListeningQuestion)).perform(scrollTo(), swipeLeft());
-            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Câu 2/6"))));
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
             onView(withId(R.id.btnListenNow)).check(matches(isDisplayed()));
             onView(withId(R.id.optionB)).perform(scrollTo(), click());
             rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
@@ -230,13 +233,13 @@ public class ListeningYbmAvdTest {
             onView(withId(R.id.btnListenNow)).check(matches(withEffectiveVisibility(Visibility.GONE)));
             for (int i = 0; i < 4; i++) {
                 scenario.onActivity(activity -> activity.findViewById(R.id.btnListeningNext).performClick());
-                onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Câu " + (i + 3) + "/6"))));
+                onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question " + (i + 3) + "/6"))));
                 if (i == 0) {
-                    onView(withId(R.id.btnListeningNext)).check(matches(withText("Đoạn tiếp")));
+                    onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Passage")));
                     screenshot("fix-doan-tiep");
                 }
                 if (i == 1) {
-                    onView(withId(R.id.btnListeningPrevious)).check(matches(withText("Đoạn trước")));
+                    onView(withId(R.id.btnListeningPrevious)).check(matches(withText("Previous Passage")));
                     screenshot("fix-doan-truoc");
                 }
                 if (i > 0) {
@@ -244,32 +247,32 @@ public class ListeningYbmAvdTest {
                     onView(withId(R.id.rbA)).check(matches(isChecked()));
                 }
             }
-            onView(withId(R.id.btnListeningNext)).check(matches(withText("Nộp bài"))).perform(click());
-            onView(withText(containsString("Đã làm: 5 câu"))).check(matches(withText(containsString("Trống: 1 câu"))));
+            onView(withId(R.id.btnListeningNext)).check(matches(withText("Submit"))).perform(click());
+            onView(withText(containsString("Answered: 5"))).check(matches(withText(containsString("Blank: 1"))));
             screenshot("04-xac-nhan");
-            onView(withText("Tiếp tục làm")).perform(click());
+            onView(withText("Keep Practicing")).perform(click());
             onView(withId(R.id.rbA)).check(matches(isChecked()));
             onView(withId(R.id.btnListeningNext)).perform(click());
-            onView(withText("Nộp bài")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
+            onView(withText("Submit")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
         }
-        onView(withId(R.id.listeningResultDetails)).check(matches(withText("Đúng 4    Sai 1    Trống 1")));
+        onView(withId(R.id.listeningResultDetails)).check(matches(withText("Correct 4 · Incorrect 1 · Blank 1")));
         selectResultFilter(R.id.filterListeningCorrect);
-        onView(withContentDescription("Câu 1 · Đúng")).check(matches(isDisplayed()));
+        onView(withContentDescription("Question 1 · Correct")).check(matches(isDisplayed()));
         selectResultFilter(R.id.filterListeningBlank);
-        onView(withContentDescription("Câu 3 · Trống")).check(matches(isDisplayed()));
+        onView(withContentDescription("Question 3 · Blank")).check(matches(isDisplayed()));
         selectResultFilter(R.id.filterListeningAll);
-        onView(withContentDescription("Câu 2 · Sai")).check(matches(isDisplayed()));
+        onView(withContentDescription("Question 2 · Incorrect")).check(matches(isDisplayed()));
         selectResultFilter(R.id.filterListeningWrong);
         rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
         rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         onView(withId(R.id.filterListeningWrong)).check(matches(isSelected()));
         screenshot("05-ket-qua-loc");
-        onView(withContentDescription("Câu 2 · Sai")).perform(scrollTo(), click());
-        onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Câu 2/6"))));
+        onView(withContentDescription("Question 2 · Incorrect")).perform(scrollTo(), click());
+        onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
         onView(withId(R.id.tvListeningExplanation)).perform(scrollTo())
-                .check(matches(withText(containsString("Bạn chọn: B"))));
+                .check(matches(withText(containsString("Your answer: B"))));
         onView(withId(R.id.btnTranscript)).perform(scrollTo(), click());
-        onView(withId(R.id.tvTranscript)).check(matches(withText(containsString("Nguồn: Fixture AVD"))));
+        onView(withId(R.id.tvTranscript)).check(matches(withText(containsString("Source: Fixture AVD"))));
         onView(withId(R.id.btnTranslation)).perform(scrollTo(), click());
         onView(withId(R.id.tvTranslation)).check(matches(withText("Bản dịch fixture.")));
         rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
@@ -277,7 +280,7 @@ public class ListeningYbmAvdTest {
         rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         screenshot("06-chua-bai");
         androidx.test.espresso.Espresso.pressBack();
-        await(() -> onView(withContentDescription("Câu 2 · Sai")).check(matches(isDisplayed())));
+        await(() -> onView(withContentDescription("Question 2 · Incorrect")).check(matches(isDisplayed())));
         onView(withId(R.id.retryListeningMistakes)).perform(scrollTo(), click());
         await(() -> onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("1/3")))));
         onView(withId(R.id.rbB)).check(matches(not(isChecked())));
@@ -285,7 +288,7 @@ public class ListeningYbmAvdTest {
         assertEquals(totalBefore + 6, stats.getInt("total_questions", 0));
         assertEquals(correctBefore + 4, stats.getInt("total_correct", 0));
         onView(withId(R.id.btnBack)).perform(click());
-        onView(withText("Thoát")).perform(click());
+        onView(withText("Leave")).perform(click());
     }
 
     @Test public void p1ZoomAndP2Options() throws Exception {
@@ -300,13 +303,13 @@ public class ListeningYbmAvdTest {
                 });
                 await(() -> onView(withId(R.id.imgListening)).check(matches(isClickable())));
                 onView(withId(R.id.imgListening)).perform(click());
-                onView(withContentDescription("Ảnh câu hỏi")).check(matches(isDisplayed()));
-                onView(withContentDescription("Ảnh câu hỏi")).check((view, error) -> {
+                onView(withContentDescription("Question photo")).check(matches(isDisplayed()));
+                onView(withContentDescription("Question photo")).check((view, error) -> {
                     if (error != null) throw error;
                     assertTrue(((android.widget.ImageView) view).getDrawable().getIntrinsicWidth() > 100);
                 });
                 screenshot("08-phong-to-anh");
-                onView(withText("Đóng")).perform(click());
+                onView(withText("Close")).perform(click());
                 onView(withId(R.id.optionD)).perform(scrollTo()).check(matches(isDisplayed()));
             }
         }
@@ -322,8 +325,8 @@ public class ListeningYbmAvdTest {
                 scenario.onActivity(activity -> replaceAudio(activity, clip));
                 onView(withId(R.id.btnRetryAudio)).perform(scrollTo(), click());
                 await(() -> onView(withId(R.id.btnPlayAudio))
-                        .check(matches(withContentDescription("Tạm dừng"))));
-                onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Câu 1/1"))));
+                        .check(matches(withContentDescription("Pause audio"))));
+                onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 1/1"))));
                 screenshot("19-audio-sau-thu-lai");
             }
         }
@@ -337,15 +340,15 @@ public class ListeningYbmAvdTest {
         for (boolean allow : new boolean[]{true, false}) {
             try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(practice(context(), 2, 2, allow))) {
                 scenario.onActivity(activity -> redirectAudio(activity, clip));
-                await(() -> onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Tạm dừng"))));
+                await(() -> onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Pause audio"))));
                 onView(withId(R.id.optionB)).perform(scrollTo(), click());
                 onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
-                onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Phát audio")));
+                onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Play audio")));
                 onView(withId(R.id.seekAudio)).check(matches(allow ? isEnabled() : not(isEnabled())));
                 if (allow) onView(withId(R.id.btnReplay)).perform(scrollTo(), click());
                 else onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
                 await(12000, () -> onView(withId(R.id.tvAudioStatus))
-                        .check(matches(withText(containsString("Đã nghe hết")))));
+                        .check(matches(withText(containsString("Playback finished")))));
                 onView(withId(R.id.rbB)).check(matches(isChecked()));
                 if (!allow) {
                     onView(withId(R.id.btnPlayAudio)).check(matches(not(isEnabled())));
@@ -369,21 +372,21 @@ public class ListeningYbmAvdTest {
             onView(withId(R.id.btnPlayAudio)).check(matches(not(isEnabled())));
             screenshot("15-part-4-doc-truoc");
             await(14000, () -> onView(withId(R.id.btnPlayAudio))
-                    .check(matches(withContentDescription("Tạm dừng"))));
+                    .check(matches(withContentDescription("Pause audio"))));
             screenshot("16-part-4-tu-phat");
             int position = readPosition(scenario);
             onView(withId(R.id.tvListeningQuestion)).perform(scrollTo(), swipeLeft());
-            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Câu 2/6"))));
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
             assertTrue(readPosition(scenario) > position);
             onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
             int paused = readPosition(scenario);
             onView(withId(R.id.btnListeningNext)).perform(click());
-            onView(withId(R.id.btnListeningNext)).check(matches(withText("Đoạn tiếp"))).perform(click());
-            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Câu 4/6"))));
-            onView(withId(R.id.btnListeningPrevious)).check(matches(withText("Đoạn trước"))).perform(click());
+            onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Passage"))).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 4/6"))));
+            onView(withId(R.id.btnListeningPrevious)).check(matches(withText("Previous Passage"))).perform(click());
             await(() -> onView(withId(R.id.btnPlayAudio)).check(matches(isEnabled())));
             assertEquals(paused, readPosition(scenario), 100);
-            onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Phát audio")));
+            onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Play audio")));
             onView(withId(R.id.seekAudio)).check(matches(not(isEnabled())));
             screenshot("17-part-4-khoi-phuc-vi-tri");
             android.util.Log.i("ListeningYbmQA", "P4 playback persisted after swipe and return, paused at " + paused + " ms");
@@ -397,12 +400,12 @@ public class ListeningYbmAvdTest {
         try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(review)) {
             scenario.onActivity(activity -> redirectAudio(activity, clip));
             await(() -> onView(withId(R.id.seekAudio)).check(matches(isEnabled())));
-            onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Phát audio")));
+            onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Play audio")));
             onView(withId(R.id.btnSpeed)).perform(scrollTo(), click());
             onView(withText("1.25×")).perform(click());
             assertEquals(0, readPosition(scenario));
             onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
-            onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Tạm dừng")));
+            onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Pause audio")));
             onView(withId(R.id.seekAudio)).perform(scrollTo(), click());
             await(() -> assertTrue(readPosition(scenario) > 3000));
             screenshot("18-chua-bai-audio");
@@ -434,7 +437,7 @@ public class ListeningYbmAvdTest {
             try (ActivityScenario<ListeningLearn> learn = ActivityScenario.launch(practice(context(), 2, 1, true))) {
                 onView(withId(R.id.optionA)).perform(scrollTo(), click());
                 onView(withId(R.id.btnListeningNext)).perform(click());
-                onView(withText("Nộp bài")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
+                onView(withText("Submit")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
             }
             await(() -> onView(withId(R.id.listeningResultScore)).check(matches(withText(containsString("1/1")))));
             rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
@@ -656,56 +659,156 @@ public class ListeningYbmAvdTest {
         org.junit.Assume.assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("seededCatalog")));
         signIntoB4Catalog();
         FirebaseFirestore db = FirebaseFirestore.getInstance();
+        Query part2Catalog = db.collection("questions_part2").orderBy(FieldPath.documentId())
+                .startAt("t11_").endAt("t20_\uf8ff");
+        assertEquals(250, Tasks.await(part2Catalog.get(Source.SERVER), 15, TimeUnit.SECONDS).size());
         try (ActivityScenario<ListeningList> list = ActivityScenario.launch(ListeningList.class)) {
-            onView(withId(R.id.listeningByPart)).check(matches(withText(containsString("Luyện từng Part"))));
-            screenshot("b41-loi-vao");
-            onView(withId(R.id.itemPart1)).check(matches(withEffectiveVisibility(Visibility.GONE)));
+            onView(withText("Practice by Part")).check(matches(isDisplayed()));
+            screenshot("b5-listening");
+            onView(withId(R.id.itemPart1)).check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
             onView(withId(R.id.listeningByPart)).perform(scrollTo(), click());
             onView(withId(R.id.itemPart1)).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
-            onView(withId(R.id.listeningByPart)).perform(scrollTo(), click());
-            onView(withId(R.id.itemPart1)).check(matches(withEffectiveVisibility(Visibility.GONE)));
+            screenshot("b5-chon-part");
+            androidx.test.espresso.Espresso.pressBack();
+            onView(withId(R.id.itemPart1)).check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
             list.onActivity(activity -> activity.findViewById(R.id.listeningCombined).performClick());
-            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("Tổng: 31 câu")));
+            await(() -> onView(withId(R.id.btnStartListening)).check(matches(not(isEnabled()))));
+            onView(withTagValue(is("unitsPart2"))).check(matches(withEffectiveVisibility(Visibility.GONE)));
+            onView(withTagValue(is("selectedPart2"))).perform(click());
+            onView(withTagValue(is("selectedPart3"))).perform(scrollTo(), click());
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("64 questions")));
+            onView(withTagValue(is("unitsPart2"))).perform(scrollTo(), click(), replaceText("15"));
+            await(() -> assertImeShown());
+            onView(withId(R.id.btnStartListening)).check(matches(isDisplayed()));
+            screenshot("b5-ban-phim");
+            onView(withTagValue(is("unitsPart2"))).perform(closeSoftKeyboard());
+            onView(withTagValue(is("unitsPart3"))).perform(replaceText("5"), closeSoftKeyboard());
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("30 questions")));
+            screenshot("b5-ket-hop");
+            onView(withContentDescription("Increase Part 3 passage count")).perform(scrollTo(), click());
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("33 questions")));
+            onView(withContentDescription("Decrease Part 3 passage count")).perform(scrollTo(), click());
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("30 questions")));
             onView(withId(R.id.listeningAllowReplay)).check(matches(isChecked()));
-            onView(withId(R.id.listeningInfo)).perform(click());
-            await(() -> onView(withText(containsString("Mỗi đoạn Part 3"))).check(matches(isDisplayed())));
+            onView(withId(R.id.listeningInfo)).perform(scrollTo(), click());
+            await(() -> onView(withText(containsString("Each Part 3"))).check(matches(isDisplayed())));
             screenshot("b41-tro-giup");
-            onView(withText("Đóng")).perform(click());
-            onView(withTagValue(is("selectedPart1"))).perform(click());
-            onView(withId(R.id.btnStartListening)).check(matches(not(isEnabled())));
-            onView(withTagValue(is("selectedPart3"))).perform(click());
-            onView(withTagValue(is("unitsPart3"))).check(matches(withText("13")));
+            onView(withText("Close")).perform(click());
+            onView(withTagValue(is("unitsPart3"))).check(matches(withText("5")));
             onView(withTagValue(is("unitsPart4"))).check(matches(withText("10")));
-            onView(withTagValue(is("unitsPart2"))).perform(replaceText("251"), closeSoftKeyboard());
+            onView(withTagValue(is("unitsPart2"))).perform(scrollTo(), replaceText("251"), closeSoftKeyboard());
             onView(withId(R.id.btnStartListening)).check(matches(not(isEnabled())));
-            onView(withTagValue(is("unitsPart2"))).perform(replaceText("3"), closeSoftKeyboard());
-            onView(withTagValue(is("unitsPart3"))).perform(replaceText("2"), closeSoftKeyboard());
+            onView(withTagValue(is("unitsPart2"))).perform(scrollTo(), replaceText("3"), closeSoftKeyboard());
+            onView(withTagValue(is("unitsPart3"))).perform(scrollTo(), replaceText("2"), closeSoftKeyboard());
             onView(withId(R.id.listeningAllowReplay)).perform(scrollTo(), click());
-            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("Tổng: 9 câu")));
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("9 questions")));
             rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
             onView(withTagValue(is("unitsPart3"))).check(matches(withText("2")));
             onView(withId(R.id.listeningAllowReplay)).check(matches(not(isChecked())));
             screenshot("b41-cau-hinh-xoay");
             rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
             Tasks.await(db.disableNetwork(), 15, TimeUnit.SECONDS);
-            onView(withId(R.id.btnStartListening)).perform(scrollTo(), click());
+            int cachedUnits = Tasks.await(part2Catalog.get(Source.CACHE), 15, TimeUnit.SECONDS).size();
+            assertEquals(250, cachedUnits);
+            onView(withId(R.id.btnStartListening)).check(matches(isEnabled())).perform(click());
+            onView(withId(R.id.tvIntroStatus)).check(matches(withText(anyOf(
+                    is("Loading questions…"), containsString("Could not connect")))));
             await(20000, () -> onView(withId(R.id.btnRetryListening))
                     .check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
-            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("Tổng: 9 câu")));
+            onView(withId(R.id.tvIntroStatus)).check(matches(withText(containsString("Could not connect"))));
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("9 questions")));
+            android.util.Log.i("ListeningYbmQA", "Offline catalog rejected " + cachedUnits
+                    + " cached Part 2 units and exposed retry with the configuration intact");
             screenshot("b42-loi-tai-kho");
             Tasks.await(db.enableNetwork(), 15, TimeUnit.SECONDS);
             onView(withId(R.id.btnRetryListening)).perform(scrollTo(), click());
             await(25000, () -> onView(withId(R.id.tvQuestionNumber))
-                    .check(matches(withText(containsString("Câu 1/9")))));
+                    .check(matches(withText(containsString("Question 1/9")))));
             onView(withId(R.id.btnReplay)).check(matches(withEffectiveVisibility(Visibility.GONE)));
-            onView(withId(R.id.tvPartTitle)).check(matches(withText(containsString("Part 2"))));
+            onView(withId(R.id.practiceHeaderTitle)).check(matches(withText(containsString("Part 2"))));
             androidx.test.espresso.Espresso.pressBack();
-            onView(withText("Thoát")).perform(click());
-            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("Tổng: 9 câu")));
+            onView(withText("Leave")).perform(click());
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("9 questions")));
             androidx.test.espresso.Espresso.pressBack();
         } finally {
             Tasks.await(db.enableNetwork(), 15, TimeUnit.SECONDS);
         }
+    }
+
+    @Test public void landscapeNumericKeyboardLeavesStartVisibleAndConfigurationScrollable() {
+        try (ActivityScenario<ListeningMultiIntro> scenario = ActivityScenario.launch(ListeningMultiIntro.class)) {
+            onView(withTagValue(is("selectedPart2"))).perform(scrollTo(), click());
+            onView(withTagValue(is("selectedPart3"))).perform(scrollTo(), click());
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("64 questions")));
+            onView(withId(R.id.listeningAllowReplay)).perform(scrollTo(), click());
+            rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+            onView(withTagValue(is("unitsPart2"))).perform(scrollTo(), click());
+            await(() -> assertImeShown());
+            onView(withTagValue(is("unitsPart2"))).perform(clearText(), typeText("15"));
+            assertStartAboveKeyboard();
+            screenshot("b5-landscape-ime-part2");
+
+            int[] scroll = new int[2];
+            scenario.onActivity(activity -> scroll[0] = activity.findViewById(R.id.b5Scroll).getScrollY());
+            onView(withTagValue(is("unitsPart3"))).perform(scrollTo(), click(), clearText(), typeText("5"));
+            scenario.onActivity(activity -> scroll[1] = activity.findViewById(R.id.b5Scroll).getScrollY());
+            assertTrue("Configuration should scroll farther down with the IME open", scroll[1] > scroll[0]);
+            await(() -> assertImeShown());
+            assertStartAboveKeyboard();
+            screenshot("b5-landscape-ime-part3");
+
+            onView(withTagValue(is("unitsPart3"))).perform(closeSoftKeyboard());
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("30 questions")));
+            rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+            onView(withTagValue(is("unitsPart2"))).check(matches(withText("15")));
+            onView(withTagValue(is("unitsPart3"))).check(matches(withText("5")));
+            onView(withId(R.id.listeningAllowReplay)).check(matches(not(isChecked())));
+            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("30 questions")));
+            screenshot("b5-portrait-restored");
+        }
+    }
+
+    private static void assertStartAboveKeyboard() {
+        android.app.UiAutomation automation = InstrumentationRegistry.getInstrumentation().getUiAutomation();
+        android.accessibilityservice.AccessibilityServiceInfo info = automation.getServiceInfo();
+        int originalFlags = info.flags;
+        info.flags |= android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;
+        automation.setServiceInfo(info);
+        try {
+            await(() -> {
+                android.graphics.Rect keyboard = new android.graphics.Rect();
+                for (android.view.accessibility.AccessibilityWindowInfo window : automation.getWindows()) {
+                    if (window.getType() == android.view.accessibility.AccessibilityWindowInfo.TYPE_INPUT_METHOD) {
+                        window.getBoundsInScreen(keyboard);
+                        break;
+                    }
+                }
+                assertFalse("Input-method window should be visible", keyboard.isEmpty());
+                onView(withId(R.id.btnStartListening)).check(matches(isCompletelyDisplayed()))
+                        .check((start, error) -> {
+                            if (error != null) throw error;
+                            int[] position = new int[2];
+                            start.getLocationOnScreen(position);
+                            assertTrue("Start must be above the keyboard window " + keyboard,
+                                    position[1] + start.getHeight() <= keyboard.top);
+                        });
+            });
+        } finally {
+            info.flags = originalFlags;
+            automation.setServiceInfo(info);
+        }
+    }
+
+    private static void assertImeShown() {
+        java.util.concurrent.atomic.AtomicBoolean visible = new java.util.concurrent.atomic.AtomicBoolean();
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Activity activity = ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
+                    .iterator().next();
+            androidx.core.view.WindowInsetsCompat insets =
+                    androidx.core.view.ViewCompat.getRootWindowInsets(activity.findViewById(R.id.main));
+            visible.set(insets != null && insets.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime()));
+        });
+        assertTrue("Numeric keyboard should be visible", visible.get());
     }
 
     @Test public void b4BreakSurvivesRotationAndMixedResultReviewsCorrectUnit() throws Exception {
@@ -720,7 +823,7 @@ public class ListeningYbmAvdTest {
         try (ActivityScenario<ListeningLearn> learn = ActivityScenario.launch(new Intent(context(), ListeningLearn.class)
                 .putExtra(ListeningAttempt.EXTRA_ID, attemptId))) {
             onView(withId(R.id.optionA)).perform(scrollTo(), click());
-            onView(withId(R.id.btnListeningNext)).check(matches(withText("Part tiếp"))).perform(click());
+            onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Part"))).perform(click());
             onView(withId(R.id.listeningBreakTitle)).check(matches(withText(containsString("Part 3"))));
             onView(withId(R.id.listeningContent)).check(matches(not(isDisplayed())));
             rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
@@ -732,14 +835,14 @@ public class ListeningYbmAvdTest {
             });
             rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
             onView(withId(R.id.btnContinueListeningPart)).perform(click());
-            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Câu 2/7"))));
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/7"))));
             onView(withId(R.id.btnListenNow)).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
-            onView(withId(R.id.btnListeningPrevious)).check(matches(withText("Part trước"))).perform(click());
+            onView(withId(R.id.btnListeningPrevious)).check(matches(withText("Previous Part"))).perform(click());
             onView(withId(R.id.rbA)).check(matches(isChecked()));
             onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withId(R.id.btnContinueListeningPart)).perform(click());
             onView(withId(R.id.optionA)).perform(scrollTo(), click());
-            onView(withId(R.id.btnListeningNext)).check(matches(withText("Câu tiếp"))).perform(click());
+            onView(withId(R.id.btnListeningNext)).check(matches(withText("Next"))).perform(click());
             onView(withId(R.id.optionB)).perform(scrollTo(), click());
             learn.onActivity(activity -> redirectAudio(activity, new File(activity.getFilesDir(),
                     "missing-b4-fixture.wav").getAbsolutePath()));
@@ -752,7 +855,7 @@ public class ListeningYbmAvdTest {
                 learn.onActivity(activity -> replaceAudio(activity, clip));
                 onView(withId(R.id.btnRetryAudio)).perform(scrollTo(), click());
                 await(() -> onView(withId(R.id.btnPlayAudio))
-                        .check(matches(withContentDescription("Tạm dừng"))));
+                        .check(matches(withContentDescription("Pause audio"))));
             }
             onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withId(R.id.btnListeningNext)).perform(click());
@@ -762,43 +865,43 @@ public class ListeningYbmAvdTest {
                 onView(withId(R.id.optionA)).perform(scrollTo(), click());
                 onView(withId(R.id.btnListeningNext)).perform(click());
             }
-            onView(withText(containsString("Trống: 1 câu"))).check(matches(isDisplayed()));
+            onView(withText(containsString("Blank: 1"))).check(matches(isDisplayed()));
             screenshot("b43-xac-nhan-nop");
-            onView(withText("Tiếp tục làm")).perform(click());
+            onView(withText("Keep Practicing")).perform(click());
             onView(withId(R.id.rbA)).check(matches(isChecked()));
             onView(withId(R.id.btnListeningNext)).perform(click());
-            onView(withText("Nộp bài")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
+            onView(withText("Submit")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
         }
         try {
             await(() -> onView(withId(R.id.listeningResultScore)).check(matches(withText(containsString("5/7")))));
-            onView(withId(R.id.listeningResultBreakdown)).check(matches(withText(containsString("Part 3 · 1/3    Sai 1    Trống 1"))));
+            onView(withId(R.id.listeningResultBreakdown)).check(matches(withText(containsString("Part 3 · 1/3 · Incorrect 1 · Blank 1"))));
             screenshot("b43-ket-qua-theo-part");
             selectResultFilter(R.id.filterListeningWrong);
             rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
             onView(withId(R.id.filterListeningWrong)).check(matches(isSelected()));
             rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-            onView(withContentDescription("Câu 3 · Sai")).perform(scrollTo(), click());
-            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Câu 3/7"))));
-            onView(withId(R.id.tvListeningExplanation)).check(matches(withText(containsString("Bạn chọn: B"))));
+            onView(withContentDescription("Question 3 · Incorrect")).perform(scrollTo(), click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 3/7"))));
+            onView(withId(R.id.tvListeningExplanation)).check(matches(withText(containsString("Your answer: B"))));
             onView(withId(R.id.btnTranscript)).perform(scrollTo(), click());
-            onView(withId(R.id.tvTranscript)).check(matches(withText(containsString("Nguồn: Fixture AVD"))));
+            onView(withId(R.id.tvTranscript)).check(matches(withText(containsString("Source: Fixture AVD"))));
             onView(withId(R.id.btnTranslation)).perform(scrollTo(), click());
             onView(withId(R.id.tvTranslation)).check(matches(withText("Bản dịch fixture.")));
             screenshot("b43-chua-cau-3");
             androidx.test.espresso.Espresso.pressBack();
             selectResultFilter(R.id.filterListeningBlank);
-            onView(withContentDescription("Câu 4 · Trống")).check(matches(isDisplayed()));
+            onView(withContentDescription("Question 4 · Blank")).check(matches(isDisplayed()));
             assertServerCounters(user, 5, 7);
             InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
                     assertTrue(ListeningStats.get(context()).record(attemptId, 5, 7)));
             onView(withId(R.id.retryListeningMistakes)).perform(scrollTo(), click());
-            await(() -> onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Câu 1/3")))));
-            onView(withId(R.id.tvPartTitle)).check(matches(withText(containsString("Part 3"))));
+            await(() -> onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 1/3")))));
+            onView(withId(R.id.practiceHeaderTitle)).check(matches(withText(containsString("Part 3"))));
             onView(withId(R.id.rbA)).check(matches(not(isChecked())));
             screenshot("b43-luyen-lai-mot-cum");
             assertServerCounters(user, 5, 7);
             androidx.test.espresso.Espresso.pressBack();
-            onView(withText("Thoát")).perform(click());
+            onView(withText("Leave")).perform(click());
         } finally {
             auth.signOut();
         }
@@ -809,13 +912,13 @@ public class ListeningYbmAvdTest {
         signIntoB4Catalog();
         try (ActivityScenario<ListeningList> list = ActivityScenario.launch(ListeningList.class)) {
             list.onActivity(activity -> activity.findViewById(R.id.listeningFull).performClick());
-            onView(withId(R.id.listeningMultiTotal)).check(matches(withText("Tổng: 100 câu")));
+            await(() -> onView(withId(R.id.listeningMultiTotal)).check(matches(withText("100 questions"))));
             onView(withTagValue(is("unitsPart1"))).check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
             onView(withId(R.id.listeningAllowReplay)).check(matches(isChecked()));
             screenshot("b41-toan-bo");
-            onView(withId(R.id.btnStartListening)).perform(scrollTo(), click());
+            onView(withId(R.id.btnStartListening)).perform(click());
             await(30000, () -> onView(withId(R.id.tvQuestionNumber))
-                    .check(matches(withText(containsString("Câu 1/100")))));
+                    .check(matches(withText(containsString("Question 1/100")))));
             InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
                 Activity activity = ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
                         .iterator().next();
@@ -825,7 +928,7 @@ public class ListeningYbmAvdTest {
                 int rests = 0;
                 for (int index = 0; index < 100; index++) {
                     android.widget.TextView number = activity.findViewById(R.id.tvQuestionNumber);
-                    assertTrue(number.getText().toString().startsWith("Câu " + (index + 1) + "/100"));
+                    assertTrue(number.getText().toString().startsWith("Question " + (index + 1) + "/100"));
                     if (index == 99) break;
                     activity.findViewById(R.id.btnListeningNext).performClick();
                     if (index == 5 || index == 30 || index == 69) {
@@ -839,15 +942,15 @@ public class ListeningYbmAvdTest {
             });
             screenshot("b42-cau-100");
             onView(withId(R.id.btnListeningNext)).perform(click());
-            onView(withText(containsString("Trống: 100 câu"))).check(matches(isDisplayed()));
-            onView(withText("Nộp bài")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
+            onView(withText(containsString("Blank: 100"))).check(matches(isDisplayed()));
+            onView(withText("Submit")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
             await(() -> onView(withId(R.id.listeningResultScore)).check(matches(withText(containsString("0/100")))));
             onView(withId(R.id.listeningResultBreakdown)).check(matches(withText(containsString("Part 4 · 0/30"))));
             screenshot("b43-ket-qua-100");
             onView(withId(R.id.retryListeningAll)).perform(scrollTo(), click());
-            await(() -> onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Câu 1/100")))));
+            await(() -> onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 1/100")))));
             androidx.test.espresso.Espresso.pressBack();
-            onView(withText("Thoát")).perform(click());
+            onView(withText("Leave")).perform(click());
             androidx.test.espresso.Espresso.pressBack();
         }
     }
@@ -894,7 +997,7 @@ public class ListeningYbmAvdTest {
         original.release();
         ListeningAudioPlayer.Listener listener = (ListeningAudioPlayer.Listener)
                 get(ListeningAudioPlayer.class, original, "listener");
-        set(activity, "audio", new ListeningAudioPlayer(activity, listener) {
+        set(activity, "audio", new ListeningAudioPlayer(activity, true, listener) {
             @Override public void prepare(String url, int position, float speed, boolean waitForSeek) {
                 super.prepare(clip, position, speed, waitForSeek);
             }
@@ -907,8 +1010,8 @@ public class ListeningYbmAvdTest {
         AtomicReference<String> error = new AtomicReference<>();
         repository.loadCatalog(part, new ListeningRepository.CatalogCallback() {
             public void loaded(ListeningRepository.Catalog catalog) { value.set(catalog); latch.countDown(); }
-            public void failed(String reason) { error.set(reason); latch.countDown(); }
-            public void timedOut(String reason) { failed(reason); }
+            public void failed(int reason) { error.set(context().getString(reason)); latch.countDown(); }
+            public void timedOut(int reason) { failed(reason); }
         });
         assertTrue(latch.await(25, TimeUnit.SECONDS));
         assertNull(error.get(), error.get());
@@ -921,7 +1024,7 @@ public class ListeningYbmAvdTest {
         AtomicReference<String> error = new AtomicReference<>();
         start.accept(new ListeningRepository.AttemptCallback() {
             public void loaded(ListeningAttempt attempt) { value.set(attempt); latch.countDown(); }
-            public void failed(String reason) { error.set(reason); latch.countDown(); }
+            public void failed(int reason, int part) { error.set(context().getString(reason)); latch.countDown(); }
         });
         assertTrue(latch.await(25, TimeUnit.SECONDS));
         assertNull(error.get(), error.get());
@@ -1020,7 +1123,8 @@ public class ListeningYbmAvdTest {
     }
 
     private static void rotate(int orientation) {
-        InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
+        android.app.Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+        instrumentation.runOnMainSync(() ->
                 ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
                         .iterator().next().setRequestedOrientation(orientation));
         int expected = orientation == ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
@@ -1028,13 +1132,20 @@ public class ListeningYbmAvdTest {
                 : android.content.res.Configuration.ORIENTATION_PORTRAIT;
         await(() -> {
             AtomicReference<Activity> current = new AtomicReference<>();
-            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> current.set(
-                    ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
-                            .stream().findFirst().orElse(null)));
+            instrumentation.runOnMainSync(() -> current.set(ActivityLifecycleMonitorRegistry.getInstance()
+                    .getActivitiesInStage(Stage.RESUMED).stream()
+                    .filter(activity -> activity.getWindow().getDecorView().hasWindowFocus())
+                    .findFirst().orElse(null)));
             assertNotNull(current.get());
             assertEquals(expected, current.get().getResources().getConfiguration().orientation);
         });
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        // RESUMED can precede the system's rotation transition and its input window update.
+        try {
+            instrumentation.getUiAutomation().waitForIdle(500, 5_000);
+        } catch (java.util.concurrent.TimeoutException error) {
+            throw new AssertionError("Window did not settle after rotation", error);
+        }
+        instrumentation.waitForIdleSync();
     }
 
     private static Context context() {

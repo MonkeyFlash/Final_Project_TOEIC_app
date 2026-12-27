@@ -84,14 +84,14 @@ public class ListeningYbmTest {
             String id = String.format(Locale.ROOT, "t11_%03d", question);
             entries.add(ListeningCatalogEntry.read(1, id, values(1, question)));
         }
-        List<String> failures = new ArrayList<>();
+        List<Integer> failures = new ArrayList<>();
         new ListeningRepository().loadTest(new ListeningRepository.Catalog(1, entries), 1,
                 new ListeningRepository.AttemptCallback() {
                     public void loaded(ListeningAttempt attempt) { fail("Unexpected attempt"); }
-                    public void failed(String message) { failures.add(message); }
+                    public void failed(int message, int part) { failures.add(message); }
                 });
         assertEquals(1, failures.size());
-        assertTrue(failures.get(0).contains("Đề chưa đủ dữ liệu"));
+        assertEquals(Integer.valueOf(com.example.finalproject.R.string.listening_incomplete_test), failures.get(0));
     }
 
     @Test public void multiPartOffsetsCoverElevenSelectionsAndFullLength() {

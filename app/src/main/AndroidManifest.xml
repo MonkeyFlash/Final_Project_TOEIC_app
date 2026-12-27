@@ -115,7 +115,9 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".listening.ListeningIntro"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".listening.ListeningParts" android:exported="false" />
         <activity
             android:name=".listening.ListeningMock"
             android:configChanges="orientation|screenSize|keyboardHidden"

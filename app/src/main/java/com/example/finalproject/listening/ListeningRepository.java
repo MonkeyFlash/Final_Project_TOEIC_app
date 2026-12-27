@@ -2,6 +2,10 @@ package com.example.finalproject.listening;
 
 import android.os.Handler;
 import android.os.Looper;
+
+import androidx.annotation.StringRes;
+
+import com.example.finalproject.R;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -68,13 +72,15 @@ public class ListeningRepository {
 
     public interface CatalogCallback {
         void loaded(Catalog catalog);
-        void failed(String message);
-        void timedOut(String message);
+        void failed(@StringRes int message);
+        void timedOut(@StringRes int message);
     }
 
     public interface AttemptCallback {
         void loaded(ListeningAttempt attempt);
-        void failed(String message);
+        void failed(@StringRes int message, int part);
+
+        default void failed(@StringRes int message) { failed(message, 0); }
     }
 
     static final int YBM_TEST_COUNT = 10;
@@ -111,7 +117,6 @@ public class ListeningRepository {
         }
     }
 
-    public static final String INVALID_CATALOG = "Kho bài nghe có dữ liệu nhưng chưa có bài hợp lệ cho Part này.";
     private static final String INVALID_UNIT = "Bài nghe thiếu câu hỏi hoặc dữ liệu câu hỏi không hợp lệ.";
     private static final long CATALOG_RETRY_TIMEOUT_MS = 15_000;
     private static final long CATALOG_RETRY_AFTER_TIMEOUT_MS = 35_000;
@@ -124,16 +129,16 @@ public class ListeningRepository {
     }
 
     public void loadCatalog(int part, CatalogCallback callback) {
-        if (part < 1 || part > 4) { callback.failed("Part không hợp lệ."); return; }
+        if (part < 1 || part > 4) { callback.failed(R.string.listening_invalid_part); return; }
         catalogQuery(part).get(Source.SERVER)
                 .addOnSuccessListener(result -> callback.loaded(new Catalog(part, result)))
-                .addOnFailureListener(error -> callback.failed(loadError(error)));
+                .addOnFailureListener(error -> callback.failed(loadErrorResource(error)));
     }
 
     /** Keep this query alive during the SDK's reconnect backoff, up to a UI deadline. */
     public Runnable retryCatalog(int part, boolean previousRetryTimedOut, CatalogCallback callback) {
         if (part < 1 || part > 4) {
-            callback.failed("Part không hợp lệ.");
+            callback.failed(R.string.listening_invalid_part);
             return () -> {};
         }
         Handler main = new Handler(Looper.getMainLooper());
@@ -145,14 +150,14 @@ public class ListeningRepository {
                 if (finished) return;
                 if (error == null && (result == null || result.getMetadata().isFromCache())) return;
                 cancel();
-                if (error != null) callback.failed(loadError(error));
+                if (error != null) callback.failed(loadErrorResource(error));
                 else callback.loaded(new Catalog(part, result));
             }
 
             @Override public void run() {
                 if (finished) return;
                 cancel();
-                callback.timedOut(CONNECTION_ERROR);
+                callback.timedOut(R.string.listening_connection_error);
             }
 
             void cancel() {
@@ -179,7 +184,7 @@ public class ListeningRepository {
 
     public void loadRandom(Catalog catalog, int count, Random random, AttemptCallback callback) {
         if (count < 1 || count > ListeningAttempt.catalogLimit(catalog.part)) {
-            callback.failed("Số câu hoặc số đoạn chưa hợp lệ.");
+            callback.failed(R.string.listening_invalid_count);
             return;
         }
         List<ListeningCatalogEntry> candidates = new ArrayList<>(catalog.entries);
@@ -191,13 +196,13 @@ public class ListeningRepository {
         int parts = 0;
         for (int part = 1; part <= 4; part++) {
             if (counts[part] < 0 || counts[part] > ListeningAttempt.catalogLimit(part)) {
-                callback.failed("Số câu hoặc số đoạn chưa hợp lệ.");
+                callback.failed(R.string.listening_invalid_count);
                 return;
             }
             if (counts[part] > 0) parts++;
         }
         if (parts < 2) {
-            callback.failed("Chọn từ 2 đến 4 Part.");
+            callback.failed(R.string.listening_invalid_parts);
             return;
         }
         loadMultiPart(counts.clone(), 1, random, new ArrayList<>(), new HashSet<>(), callback);
@@ -210,7 +215,7 @@ public class ListeningRepository {
         if (next > 4) {
             ListeningAttempt attempt = new ListeningAttempt(0, units);
             if (attempt.isValid()) callback.loaded(attempt);
-            else callback.failed(INVALID_UNIT);
+            else callback.failed(R.string.listening_invalid_unit);
             return;
         }
         final int part = next;
@@ -225,14 +230,14 @@ public class ListeningRepository {
                                 loadMultiPart(counts, part + 1, random, units, audioPaths, callback);
                             }
 
-                            public void failed(String reason) { fail(reason); }
+                            public void failed(int reason, int ignoredPart) { fail(reason); }
                         });
             }
 
-            public void failed(String reason) { fail(reason); }
-            public void timedOut(String reason) { fail(reason); }
+            public void failed(int reason) { fail(reason); }
+            public void timedOut(int reason) { fail(reason); }
 
-            private void fail(String reason) { callback.failed("Part " + part + " · " + reason); }
+            private void fail(int reason) { callback.failed(reason, part); }
         });
     }
 
@@ -243,14 +248,14 @@ public class ListeningRepository {
         }
         int count = ListeningAttempt.unitLimit(catalog.part);
         if (selected.size() != count) {
-            callback.failed("Đề chưa đủ dữ liệu cho toàn bộ Part này.");
+            callback.failed(R.string.listening_incomplete_test);
             return;
         }
         int[] firstQuestions = {0, 1, 7, 32, 71};
         for (int i = 0; i < count; i++) {
             int expected = firstQuestions[catalog.part] + i * (catalog.part <= 2 ? 1 : 3);
             if (selected.get(i).firstNumber != expected) {
-                callback.failed("Đề chưa đủ dữ liệu cho toàn bộ Part này.");
+                callback.failed(R.string.listening_incomplete_test);
                 return;
             }
         }
@@ -261,11 +266,11 @@ public class ListeningRepository {
                             List<ListeningSession> units, Set<String> audioPaths, AttemptCallback callback) {
         int remaining = count - units.size();
         if (remaining == 0 || offset == candidates.size()) {
-            if (remaining > 0) callback.failed("Không đủ câu hoặc đoạn hợp lệ. Hãy kiểm tra dữ liệu hoặc chọn ít hơn.");
+            if (remaining > 0) callback.failed(R.string.listening_insufficient_questions);
             else {
                 ListeningAttempt attempt = new ListeningAttempt(part, units);
                 if (attempt.isValid()) callback.loaded(attempt);
-                else callback.failed(INVALID_UNIT);
+                else callback.failed(R.string.listening_invalid_unit);
             }
             return;
         }
@@ -282,7 +287,7 @@ public class ListeningRepository {
                 }
             }
             fillAttempt(part, count, candidates, end, units, audioPaths, callback);
-        }).addOnFailureListener(error -> callback.failed(loadError(error)));
+        }).addOnFailureListener(error -> callback.failed(loadErrorResource(error)));
     }
 
     Task<ListeningSession> resolve(ListeningCatalogEntry entry) {
@@ -328,19 +333,29 @@ public class ListeningRepository {
     }
 
     private static String loadError(Exception error) {
+        int message = loadErrorResource(error);
+        if (message == R.string.listening_permission_error) {
+            return "Không có quyền đọc bài nghe. Hãy kiểm tra đăng nhập và thử lại.";
+        }
+        if (message == R.string.listening_connection_error) return CONNECTION_ERROR;
+        return "Không tải được bài nghe. Hãy thử lại.";
+    }
+
+    @StringRes
+    private static int loadErrorResource(Exception error) {
         for (Throwable cause = error; cause != null; cause = cause.getCause()) {
             if (!(cause instanceof FirebaseFirestoreException)) continue;
             FirebaseFirestoreException.Code code = ((FirebaseFirestoreException) cause).getCode();
             if (code == FirebaseFirestoreException.Code.PERMISSION_DENIED
                     || code == FirebaseFirestoreException.Code.UNAUTHENTICATED) {
-                return "Không có quyền đọc bài nghe. Hãy kiểm tra đăng nhập và thử lại.";
+                return R.string.listening_permission_error;
             }
             if (code == FirebaseFirestoreException.Code.UNAVAILABLE
                     || code == FirebaseFirestoreException.Code.DEADLINE_EXCEEDED) {
-                return CONNECTION_ERROR;
+                return R.string.listening_connection_error;
             }
         }
-        return "Không tải được bài nghe. Hãy thử lại.";
+        return R.string.listening_load_error;
     }
 
     private ListeningSession map(int part, DocumentSnapshot document) {

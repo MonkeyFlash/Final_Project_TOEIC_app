@@ -8,48 +8,8 @@
     android:background="@color/listening_surface">
 
     <!-- HEADER -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:background="@drawable/bg_listening_blue_gradient"
-        android:paddingHorizontal="12dp">
+    <include layout="@layout/practice_header" />
 
-        <TextView
-            android:id="@+id/btnBack"
-            android:layout_width="42dp"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="‹"
-            android:textColor="#FFFFFF"
-            android:textSize="36sp" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvPartTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Part 1 · Photographs"
-                android:textColor="#FFFFFF"
-                android:textSize="17sp"
-                android:textStyle="bold" />
-
-        </LinearLayout>
-
-        <View
-            android:layout_width="42dp"
-            android:layout_height="1dp" />
-
-    </LinearLayout>
-
-    <!-- CONTENT -->
     <ScrollView
         android:id="@+id/listeningContent"
         android:layout_width="match_parent"
@@ -87,7 +47,7 @@
                     android:layout_height="30dp"
                     android:padding="4dp"
                     android:src="@android:drawable/btn_star_big_off"
-                    android:contentDescription="Bookmark"
+                    android:contentDescription="@string/listening_bookmark"
                 android:visibility="gone" />
 
             </LinearLayout>
@@ -101,14 +61,14 @@
                 android:background="@color/listening_image_placeholder"
                 android:scaleType="fitCenter"
                 android:src="@android:drawable/ic_menu_gallery"
-                android:contentDescription="Listening question photograph" />
+                android:contentDescription="@string/listening_question_photo" />
 
             <Button
                 android:id="@+id/btnRetryImage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:text="Thử tải lại ảnh"
+                android:text="@string/listening_retry_image"
                 android:visibility="gone" />
 
             <!-- AUDIO PLAYER CARD -->
@@ -149,6 +109,7 @@
 
                         <SeekBar
                             android:id="@+id/seekAudio"
+                            android:contentDescription="@string/listening_seek_audio"
                             android:layout_width="match_parent"
                             android:layout_height="35dp"
                             android:max="100"
@@ -165,7 +126,7 @@
                         android:layout_width="75dp"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:text="0:00 / 0:00"
+                        android:text="@string/listening_audio_time_initial"
                         android:textColor="@color/listening_muted_text"
                         android:textSize="12sp" />
 
@@ -190,7 +151,7 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:gravity="center_vertical"
-                        android:text="Nghe lại"
+                        android:text="@string/listening_replay"
                         android:textColor="@color/listening_secondary_text"
                         android:textSize="13sp" />
 
@@ -200,7 +161,8 @@
                         android:layout_height="32dp"
                         android:background="@drawable/bg_listening_speed_button"
                         android:gravity="center"
-                        android:text="1.0x  ▾"
+                        android:text="@string/listening_speed_initial"
+                        android:contentDescription="@string/listening_playback_speed"
                         android:textColor="@color/listening_text"
                         android:textSize="13sp" />
 
@@ -213,13 +175,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="8dp"
-                android:text="Đang tải audio…"
+                android:text="@string/listening_audio_loading"
                 android:textColor="@color/listening_text" />
             <Button
                 android:id="@+id/btnListenNow"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Nghe ngay"
+                android:text="@string/listening_listen_now"
                 android:textAllCaps="false"
                 android:visibility="gone" />
 
@@ -228,7 +190,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:gravity="center_vertical"
-                android:text="Thử tải lại audio"
+                android:text="@string/listening_retry_audio"
                 android:textColor="@color/listening_accent"
                 android:visibility="gone" />
             <TextView
@@ -474,7 +436,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:text="Tiếp tục"
+            android:text="@string/listening_continue"
             android:textAllCaps="false" />
     </LinearLayout>
 
@@ -499,7 +461,7 @@
                 android:layout_height="48dp"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="Câu trước"
+                android:text="@string/listening_previous_question"
                 android:textColor="@color/listening_field_text" />
             <TextView
                 android:id="@+id/btnListeningNext"
@@ -507,7 +469,7 @@
                 android:layout_height="48dp"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="Câu tiếp"
+                android:text="@string/listening_next_question"
                 android:textColor="@color/listening_text" />
         </LinearLayout>
 
@@ -517,7 +479,7 @@
             android:layout_height="54dp"
             android:background="@drawable/bg_listening_button_blue"
             android:gravity="center"
-            android:text="Nộp bài"
+            android:text="@string/listening_submit"
             android:textColor="#FFFFFF"
             android:textSize="17sp"
             android:textStyle="bold" />

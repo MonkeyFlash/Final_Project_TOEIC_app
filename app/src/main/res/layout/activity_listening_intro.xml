@@ -1,160 +1,172 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/listening_surface"
-    android:orientation="vertical">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@drawable/bg_listening_blue_gradient"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="12dp">
-
-        <TextView
-            android:id="@+id/btnBack"
-            android:layout_width="48dp"
-            android:layout_height="match_parent"
-            android:contentDescription="Quay lại"
-            android:gravity="center"
-            android:text="‹"
-            android:textColor="#FFFFFF"
-            android:textSize="36sp" />
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Listening YBM"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/listeningInfo"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Hướng dẫn Part"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="ⓘ"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp" />
-    </LinearLayout>
+    android:orientation="vertical"
+    android:id="@+id/main"
+    android:background="@color/b5_bg">
+    <include layout="@layout/practice_header" />
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
+        android:layout_height="0dp"
+        android:id="@+id/b5Scroll"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="18dp">
-
-            <TextView
-                android:id="@+id/tvIntroPart"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="@color/listening_text"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="22dp"
+            android:focusableInTouchMode="true"
+            android:id="@+id/b5Body">
             <LinearLayout
-                android:id="@+id/listeningMultiParts"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/listeningMultiTotal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:accessibilityLiveRegion="polite"
-                android:textColor="@color/listening_text"
-                android:textSize="18sp"
-                android:visibility="gone" />
-
+                android:id="@+id/b5PartBanner" />
             <RadioGroup
-                android:id="@+id/listeningMode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp">
-
-                <androidx.appcompat.widget.AppCompatRadioButton
+                android:id="@+id/listeningMode"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp">
+                <RadioButton
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
                     android:id="@+id/listeningByTest"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    app:buttonTint="@color/listening_choice"
-                    android:text="Chọn đề"
-                    android:textColor="@color/listening_field_text" />
-
-                <androidx.appcompat.widget.AppCompatRadioButton
+                    android:text="@string/listening_by_test"
+                    android:layout_weight="1"
+                    android:minHeight="48dp"
+                    android:gravity="center"
+                    android:button="@null"
+                    android:background="@drawable/b5_choice"
+                    android:textColor="@color/b5_text" />
+                <RadioButton
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
                     android:id="@+id/listeningRandom"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    app:buttonTint="@color/listening_choice"
-                    android:text="Ngẫu nhiên"
-                    android:textColor="@color/listening_field_text" />
+                    android:text="@string/listening_random"
+                    android:layout_weight="1"
+                    android:minHeight="48dp"
+                    android:gravity="center"
+                    android:button="@null"
+                    android:background="@drawable/b5_choice"
+                    android:textColor="@color/b5_text" />
             </RadioGroup>
-
-            <Button
-                android:id="@+id/btnBrowseListening"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <NumberPicker
-                android:id="@+id/listeningCount"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:id="@+id/b5TestPanel" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:id="@+id/b5CountPanel" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:background="@drawable/b5_card"
+                android:paddingStart="12dp"
+                android:paddingEnd="9dp"
+                android:layout_marginTop="10dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/listening_allow_replay"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:labelFor="@+id/listeningAllowReplay"
+                    android:textColor="@color/b5_text" />
+                <ImageButton
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:id="@+id/listeningInfo"
+                    android:src="@drawable/b5_info"
+                    android:tint="@color/b5_muted"
+                    android:contentDescription="@string/listening_replay_help"
+                    android:background="?attr/selectableItemBackgroundBorderless" />
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+                <androidx.appcompat.widget.SwitchCompat
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@id/listeningAllowReplay"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
+                    android:contentDescription="@string/listening_allow_replay"
+                    android:checked="true" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="12sp"
+                android:accessibilityLiveRegion="polite"
+                android:layout_marginTop="7dp"
+                android:id="@+id/tvIntroStatus"
+                android:textColor="@color/b5_text" />
+            <Button
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:contentDescription="Số câu hoặc số đoạn" />
-
-            <TextView
-                android:id="@+id/listeningCountLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:textColor="@color/listening_text"
-                android:textSize="16sp" />
-
-            <androidx.appcompat.widget.AppCompatCheckBox
-                android:id="@+id/listeningAllowReplay"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="14dp"
-                app:buttonTint="@color/listening_choice"
-                android:text="Cho phép nghe lại"
-                android:textColor="@color/listening_field_text" />
-
-            <Button
-                android:id="@+id/btnStartListening"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAllCaps="false"
-                android:textColor="@color/listening_action_text"
-                app:backgroundTint="@color/listening_action_background" />
-
-            <TextView
-                android:id="@+id/tvIntroStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:accessibilityLiveRegion="polite"
-                android:textColor="@color/listening_text" />
-
-            <Button
                 android:id="@+id/btnRetryListening"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Thử lại"
+                android:text="@string/listening_retry"
+                android:textAllCaps="false"
                 android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/b5_card"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp"
+        android:elevation="4dp"
+        android:id="@+id/b5Footer">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="5dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/listening_total"
+                android:textSize="12sp"
+                android:layout_weight="1"
+                android:textColor="@color/b5_muted"
+                android:id="@+id/b5TotalLabel" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:accessibilityLiveRegion="polite"
+                android:id="@+id/listeningMultiTotal"
+                android:textColor="@color/b5_text" />
+        </LinearLayout>
+        <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:id="@+id/btnStartListening"
+            android:text="@string/listening_start"
+            android:textAllCaps="false"
+            android:background="@drawable/b5_button"
+            android:backgroundTint="@null"
+            android:textColor="@color/b5_button_text" />
+    </LinearLayout>
 </LinearLayout>
