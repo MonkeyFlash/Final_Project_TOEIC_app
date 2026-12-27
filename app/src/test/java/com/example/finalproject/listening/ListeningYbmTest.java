@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -17,29 +18,59 @@ public class ListeningYbmTest {
         for (int part = 1; part <= 4; part++) {
             for (int number = 1; number <= 10; number++) {
                 int question = new int[]{0, 1, 7, 32, 71}[part];
-                String id = String.format(Locale.ROOT, "t%d_%03d", number + 10, question);
-                Map<String, Object> fields = values(part, question);
-                assertEntry(part, number, id, fields, question);
-                for (Object metadata : new Object[]{String.valueOf(number), number + 0.0d, number + 1L, (long) number}) {
-                    fields.put("ybmTestNumber", metadata);
+                // Canonical t01-t10 ids and legacy t11-t20 ids name the same test.
+                for (String id : new String[]{
+                        String.format(Locale.ROOT, "t%02d_%03d", number, question),
+                        String.format(Locale.ROOT, "t%02d_%03d", number + 10, question)}) {
+                    Map<String, Object> fields = values(part, question);
                     assertEntry(part, number, id, fields, question);
+                    for (Object metadata : new Object[]{String.valueOf(number), number + 0.0d,
+                            number + 1L, (long) number}) {
+                        fields.put("ybmTestNumber", metadata);
+                        assertEntry(part, number, id, fields, question);
+                    }
                 }
             }
         }
     }
 
-    @Test public void oldMockIdRemainsReadableButOutsideYbmCatalog() {
-        Map<String, Object> old = values(1, 1);
-        old.put("ybmTestNumber", 2L);
-        ListeningCatalogEntry mock = ListeningCatalogEntry.read(1, "t02_001", old);
-        assertNotNull(mock.resolve(Collections.emptyMap()));
+    @Test public void catalogDeduplicatesParallelCopiesPreferringCanonicalIds() {
+        Map<String, Object> shared = values(1, 1);
         List<ListeningCatalogEntry> input = Arrays.asList(
-                ListeningCatalogEntry.read(1, "t20_001", old),
-                mock, ListeningCatalogEntry.read(1, "t11_001", old));
+                ListeningCatalogEntry.read(1, "t11_001", shared),
+                ListeningCatalogEntry.read(1, "t01_001", shared),
+                ListeningCatalogEntry.read(1, "t12_007", values(1, 7)),
+                ListeningCatalogEntry.read(1, "t11_002", values(1, 2)));
         ListeningRepository.Catalog catalog = new ListeningRepository.Catalog(1, input);
-        assertEquals(2, catalog.entries.size());
-        assertEquals("t11_001", catalog.entries.get(0).documentId);
-        assertEquals("t20_001", catalog.entries.get(1).documentId);
+        assertEquals(3, catalog.entries.size());
+        assertEquals("t01_001", catalog.entries.get(0).documentId);
+        assertEquals("t11_002", catalog.entries.get(1).documentId);
+        assertEquals("t12_007", catalog.entries.get(2).documentId);
+        for (ListeningCatalogEntry entry : catalog.entries) {
+            assertNotNull(entry.resolve(Collections.emptyMap()));
+        }
+    }
+
+    @Test public void legacyIdAloneStillLoadsAndMapsToCanonicalTranslationKey() {
+        assertEquals(8, ListeningYbm.number("t18_014", null));
+        assertEquals(8, ListeningYbm.number("t08_014", null));
+        assertEquals("t08_014", ListeningYbm.canonicalId("t18_014"));
+        assertEquals("t08_014", ListeningYbm.canonicalId("t08_014"));
+        assertEquals("demo_zenlish", ListeningYbm.canonicalId("demo_zenlish"));
+        ListeningCatalogEntry legacy = ListeningCatalogEntry.read(2, "t18_014", values(2, 14));
+        assertNotNull(legacy);
+        assertNotNull(legacy.resolve(Collections.emptyMap()));
+    }
+
+    @Test public void claimAudioAcceptsNullSetAndDeduplicatesByPath() {
+        ListeningSession one = multiUnit(1, 1);
+        ListeningSession two = multiUnit(1, 2);
+        two.audioUrl = one.audioUrl + "?token=other";
+        assertTrue(ListeningRepository.claimAudio(null, one));
+        HashSet<String> seen = new HashSet<>();
+        assertTrue(ListeningRepository.claimAudio(seen, one));
+        assertFalse(ListeningRepository.claimAudio(seen, two));
+        assertTrue(ListeningRepository.claimAudio(seen, multiUnit(1, 3)));
     }
 
     @Test public void randomAndRetryUseWholeDistinctUnits() {
