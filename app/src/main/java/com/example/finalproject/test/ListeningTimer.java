@@ -19,9 +19,15 @@ public class ListeningTimer {
     }
 
     public static long getTimeLeft(Context context, int testId) {
-        long endTime = storage(context).getLong("endTime_" + testId, 0);
-        if (endTime == 0) return TOTAL_TIME;
+        long endTime = getEndTime(context, testId);
+        if (storage(context).getLong("endTime_" + testId, 0) == 0) return TOTAL_TIME;
         return Math.max(0, endTime - System.currentTimeMillis());
+    }
+
+    /** Exact persisted deadline shared with the attempt guard on ListeningPartActivity. */
+    public static long getEndTime(Context context, int testId) {
+        return storage(context).getLong("endTime_" + testId,
+                System.currentTimeMillis() + TOTAL_TIME);
     }
 
     public static void resetTimer(Context context, int testId) {

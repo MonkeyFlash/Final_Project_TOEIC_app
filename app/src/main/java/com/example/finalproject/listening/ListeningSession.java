@@ -10,6 +10,16 @@ public class ListeningSession implements Serializable {
     public long order;
     public String documentId, title, audioUrl, audioText, imageUrl;
     public boolean draft;
+    public int ybmNumber;
+    public String transcriptSource, transcriptVietnamese;
+
+    String ybmLabel() {
+        return ListeningYbm.label(testNumber());
+    }
+
+    int testNumber() {
+        return ybmNumber > 0 ? ybmNumber : ListeningYbm.number(documentId, null);
+    }
     public ArrayList<ListeningSubQuestion> questions;
 
     public ListeningSession(int part, String id, String title, String audioUrl,

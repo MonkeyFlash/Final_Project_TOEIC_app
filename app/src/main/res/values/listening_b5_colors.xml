@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="b5_bg">#F3F7FC</color>
+    <color name="b5_card">#FFFFFF</color>
+    <color name="b5_text">#101A36</color>
+    <color name="b5_muted">#526480</color>
+    <color name="b5_line">#DCE6F2</color>
+    <color name="b5_active">#EFF5FF</color>
+    <color name="b5_outline">#8EB7F6</color>
+    <color name="b5_accent">#1559D3</color>
+    <color name="b5_button">#1559D3</color>
+    <color name="b5_p1">#225ABE</color>
+    <color name="b5_t1">#E7F0FF</color>
+    <color name="b5_p2">#007064</color>
+    <color name="b5_t2">#DFF5EF</color>
+    <color name="b5_p3">#6845B6</color>
+    <color name="b5_t3">#EFE9FF</color>
+    <color name="b5_p4">#9C4B17</color>
+    <color name="b5_t4">#FFEDDD</color>
+    <color name="practice_header_start">#1868C9</color>
+    <color name="practice_header_end">#1256AE</color>
+</resources>

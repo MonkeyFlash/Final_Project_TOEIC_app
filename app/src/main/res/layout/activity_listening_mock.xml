@@ -3,13 +3,13 @@
     android:id="@+id/mockRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F0F7FF"
+    android:background="@color/listening_surface"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_blue_gradient"
+        android:background="@drawable/bg_listening_blue_gradient"
         android:orientation="vertical"
         android:padding="16dp">
 
@@ -53,7 +53,7 @@
         android:accessibilityLiveRegion="polite"
         android:paddingHorizontal="16dp"
         android:paddingVertical="8dp"
-        android:textColor="#334E72" />
+        android:textColor="@color/listening_secondary_text" />
 
     <LinearLayout
         android:id="@+id/mockActions"

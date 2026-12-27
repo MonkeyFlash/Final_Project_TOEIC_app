@@ -145,22 +145,9 @@ public class TestPart extends AppCompatActivity {
 
     }
     private Class<?> getPartActivity(int part) {
-
-        switch (part) {
-
-            // case 1: return TestPart1.class;
-            // case 2: return TestPart2.class;
-            // case 3: return TestPart3.class;
-            // case 4: return TestPart4.class;
-
-            case 5: return TestPart5.class;
-
-            case 6: return TestPart6.class;
-            case 7: return TestPart7.class;
-
-            default: return null;
-        }
+        return PartActivityRouter.activityFor(part);
     }
+
     private Query pendingAttempt(String uid) {
         return db.collection("users").document(uid)
                 .collection("mock_test_results")
@@ -416,6 +403,16 @@ public class TestPart extends AppCompatActivity {
                     }
                     DocumentSnapshot doc = snapshot.getDocuments().get(0);
                     ReadingDraft local = new ReadingDraft(this, uid, doc.getId());
+                    if (ReadingDraft.blocksSubmission(local.hasListeningData(), doc.getData())) {
+                        new AlertDialog.Builder(this)
+                                .setTitle("Chưa thể nộp bài")
+                                .setMessage("Listening Part 1–4 chưa được chấm trong bản này. "
+                                        + "Bài làm Listening của bạn vẫn được lưu trên thiết bị; "
+                                        + "vui lòng chưa nộp cho đến khi tính năng chấm Listening được bổ sung.")
+                                .setPositiveButton("Đã hiểu", null)
+                                .show();
+                        return;
+                    }
                     ReadingSubmission submission = new ReadingSubmission(doc, testId, local);
                     new AlertDialog.Builder(this)
                             .setTitle("Nộp bài chung?")

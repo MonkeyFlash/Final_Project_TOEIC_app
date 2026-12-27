@@ -1,78 +1,106 @@
 package com.example.finalproject.listening;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.example.finalproject.R;
 
 public class ListeningList extends AppCompatActivity {
+    private ListeningStats stats;
+    private TextView performance, accuracy;
+    private final ListeningStats.Observer renderStats = (correct, total) -> {
+        long percent = total == 0 ? 0 : (long) (100.0 * correct / total);
+        performance.setText(getString(R.string.listening_correct_total, correct, total));
+        accuracy.setText(getString(R.string.listening_accuracy_value, percent));
+    };
 
-    TextView tvTotalQuestions, tvAccuracy;
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        ListeningSetupUi ui = new ListeningSetupUi(this, R.layout.list_listening_activity);
+        ui.setHeader(getString(R.string.listening_practice_title), R.string.listening_practice_subtitle);
+        android.widget.ImageView art = findViewById(R.id.practiceHeaderArt);
+        art.setImageResource(R.drawable.b5_hero_art);
+        art.setVisibility(View.VISIBLE);
+        LinearLayout modes = findViewById(R.id.b5Modes);
+        addMode(ui, modes, R.id.listeningByPart, 0, R.drawable.b5_layers,
+                getString(R.string.listening_by_part), getString(R.string.listening_by_part_detail),
+                () -> startActivity(new Intent(this, ListeningParts.class)));
+        addMode(ui, modes, R.id.listeningCombined, 1, R.drawable.b5_mix,
+                getString(R.string.listening_mixed_heading), getString(R.string.listening_mixed_detail), () -> openMulti(false));
+        addMode(ui, modes, R.id.listeningFull, 2, R.drawable.b5_full,
+                getString(R.string.listening_full_heading), getString(R.string.listening_full_details), () -> openMulti(true));
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.list_listening_activity);
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
-        initViews();
-        setupEvents();
-    }
-
-    private void initViews() {
-        if (findViewById(R.id.btnBack) != null) {
-            findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        LinearLayout structure = findViewById(R.id.b5Structure);
+        structure.setBackgroundResource(R.drawable.b5_card);
+        structure.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        structure.addView(ui.text(getString(R.string.listening_structure), 13, R.color.b5_text, true));
+        LinearLayout meter = new LinearLayout(this);
+        LinearLayout legend = new LinearLayout(this);
+        structure.addView(meter);
+        structure.addView(legend);
+        for (int part = 1; part <= 4; part++) {
+            int count = ListeningSetupUi.questions(part, ListeningAttempt.unitLimit(part));
+            int color = ListeningSetupUi.PART_COLOR[part - 1];
+            View band = new View(this);
+            band.setBackground(ui.fill(color, 6));
+            LinearLayout.LayoutParams segment = new LinearLayout.LayoutParams(0, ui.dp(5), count);
+            segment.setMargins(0, ui.dp(8), ui.dp(3), ui.dp(6));
+            meter.addView(band, segment);
+            TextView caption = ui.text(getString(R.string.listening_structure_count, part, count), 11, color, true);
+            legend.addView(caption, new LinearLayout.LayoutParams(0, -2, 1));
         }
-        tvTotalQuestions = findViewById(R.id.tvTotalQuestions);
-        tvAccuracy = findViewById(R.id.tvAccuracy);
+
+        LinearLayout statsRow = findViewById(R.id.b5Stats);
+        statsRow.setBackgroundResource(R.drawable.b5_card);
+        statsRow.setElevation(ui.dp(2));
+        LinearLayout.LayoutParams statsSpace = (LinearLayout.LayoutParams) statsRow.getLayoutParams();
+        statsSpace.topMargin = ui.dp(12);
+        statsRow.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        LinearLayout counters = new LinearLayout(this);
+        performance = addCounter(ui, counters, R.id.tvTotalQuestions, getString(R.string.listening_correct_answers));
+        accuracy = addCounter(ui, counters, R.id.tvAccuracy, getString(R.string.listening_accuracy));
+        statsRow.addView(counters);
+        stats = ListeningStats.get(this);
     }
 
-    private void setupEvents() {
-        int[] ids = {R.id.itemPart1, R.id.itemPart2, R.id.itemPart3, R.id.itemPart4};
-        for (int i = 0; i < ids.length; i++) {
-            final int part = i + 1;
-            if (findViewById(ids[i]) != null) {
-                findViewById(ids[i]).setOnClickListener(v -> startActivity(
-                        new Intent(this, ListeningIntro.class).putExtra("part", part)));
-            }
-        }
+    private TextView addCounter(ListeningSetupUi ui, LinearLayout counters, int id, String label) {
+        LinearLayout column = ui.vertical();
+        column.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+        TextView value = ui.text("", 19, R.color.b5_accent, true);
+        value.setId(id);
+        column.addView(value);
+        column.addView(ui.text(label, 11, R.color.b5_muted, false));
+        counters.addView(column, new LinearLayout.LayoutParams(0, -2, 1));
+        return value;
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        loadListeningStats();
+    private void addMode(ListeningSetupUi ui, LinearLayout parent, int id, int palette,
+                         int icon, String title, String detail, Runnable action) {
+        LinearLayout row = ui.card(palette, icon, null, title, detail, 81);
+        row.setId(id);
+        row.setBackgroundResource(R.drawable.b5_card);
+        ui.arrow(row);
+        ui.interaction(row);
+        row.setOnClickListener(v -> action.run());
+        ui.addSpaced(parent, row);
     }
 
-    private void loadListeningStats() {
-        SharedPreferences pref = getSharedPreferences("ListeningStats", MODE_PRIVATE);
-        int total = pref.getInt("total_questions", 0);
-        int correct = pref.getInt("total_correct", 0);
+    private void openMulti(boolean full) {
+        startActivity(new Intent(this, ListeningMultiIntro.class).putExtra(ListeningMultiIntro.EXTRA_FULL, full));
+    }
 
-        if (tvTotalQuestions != null && tvAccuracy != null) {
-            if (total > 0) {
-                int accuracy = (correct * 100) / total;
-                tvTotalQuestions.setText(correct + "/" + total);
-                tvAccuracy.setText(accuracy + "%");
-            } else {
-                tvTotalQuestions.setText("0/0");
-                tvAccuracy.setText("0%");
-            }
-        }
+    @Override protected void onStart() {
+        super.onStart();
+        stats.observe(renderStats);
+    }
+
+    @Override protected void onStop() {
+        stats.remove(renderStats);
+        super.onStop();
     }
 }

@@ -1,6 +1,8 @@
 package com.example.finalproject.listening;
 
 import android.content.Context;
+
+import com.example.finalproject.R;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
@@ -39,42 +41,81 @@ public class ListeningAudioPlayer {
             }
         }
     };
-    private final Runnable timeout = () -> fail("Tải audio quá lâu. Kiểm tra mạng rồi thử lại.");
+    private final Context context;
+    private final boolean practice;
+
+    private final Runnable timeout = () -> fail(status(R.string.listening_audio_timeout, "Tải audio quá lâu. Kiểm tra mạng rồi thử lại."));
 
     public ListeningAudioPlayer(Context context, Listener listener) {
+        this(context, false, listener);
+    }
+
+    ListeningAudioPlayer(Context context, boolean practice, Listener listener) {
+        this.context = context;
+        this.practice = practice;
         audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         this.listener = listener;
     }
 
+    private String status(int english, String mockText) {
+        return practice ? context.getString(english) : mockText;
+    }
+
     public void prepare(String url, int position, float speed) {
+        prepare(url, position, speed, false);
+    }
+
+    public void prepare(String url, int position, float speed, boolean waitForSeek) {
         release();
         lastPosition = Math.max(0, position); this.speed = speed;
         MediaPlayer next = new MediaPlayer(); player = next;
-        listener.state("Đang tải audio…", false, false, false);
+        listener.state(status(R.string.listening_audio_loading, "Đang tải audio…"), false, false, false);
         next.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
         next.setOnPreparedListener(mp -> {
             if (player != mp) return;
-            handler.removeCallbacks(timeout); ready = true;
+            if (lastPosition > 0 && waitForSeek) {
+                mp.setOnSeekCompleteListener(seeked -> {
+                    if (player != seeked) return;
+                    seeked.setOnSeekCompleteListener(null);
+                    if (seeked.getCurrentPosition() <= 0) {
+                        fail(status(R.string.listening_audio_restore_failed, "Không khôi phục được vị trí đã nghe. Hãy thử tải lại audio."));
+                    } else {
+                        notifyReady();
+                    }
+                });
+                if (android.os.Build.VERSION.SDK_INT >= 26) {
+                    mp.seekTo(Math.min(lastPosition, mp.getDuration()), MediaPlayer.SEEK_CLOSEST);
+                } else {
+                    mp.seekTo(Math.min(lastPosition, mp.getDuration()));
+                }
+                return;
+            }
             if (lastPosition > 0) mp.seekTo(Math.min(lastPosition, mp.getDuration()));
-            listener.state("Audio sẵn sàng. Nhấn ▶ để nghe.", true, false, false);
-            handler.post(tick);
+            notifyReady();
         });
         next.setOnCompletionListener(mp -> {
             if (player != mp) return;
             lastPosition = 0;
             audioManager.abandonAudioFocus(focusListener);
-            listener.state("Đã nghe hết. Có thể phát lại.", true, false, false);
+            listener.state(status(R.string.listening_audio_finished, "Đã nghe hết. Có thể phát lại."), true, false, false);
             listener.completed();
         });
         next.setOnErrorListener((mp, what, extra) -> {
-            if (player == mp) fail("Không phát được audio. Nhấn thử tải lại.");
+            if (player == mp) fail(status(R.string.listening_audio_play_failed, "Không phát được audio. Nhấn thử tải lại."));
             return true;
         });
         try {
             next.setDataSource(url); next.prepareAsync();
             handler.postDelayed(timeout, 25000);
-        } catch (IOException | RuntimeException e) { fail("Không tải được audio. Kiểm tra mạng rồi thử lại."); }
+        } catch (IOException | RuntimeException e) { fail(status(R.string.listening_audio_load_failed, "Không tải được audio. Kiểm tra mạng rồi thử lại.")); }
+    }
+
+    private void notifyReady() {
+        handler.removeCallbacks(timeout);
+        ready = true;
+        handler.post(tick);
+        listener.state(status(R.string.listening_audio_ready, "Audio sẵn sàng. Nhấn ▶ để nghe."), true, false, false);
     }
 
     public void toggle() {
@@ -87,22 +128,22 @@ public class ListeningAudioPlayer {
         if (!ready || player == null) return false;
         if (audioManager.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC,
                 AudioManager.AUDIOFOCUS_GAIN_TRANSIENT) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
-            listener.state("Thiết bị đang sử dụng âm thanh. Vui lòng thử lại.", true, false, false);
+            listener.state(status(R.string.listening_audio_busy, "Thiết bị đang sử dụng âm thanh. Vui lòng thử lại."), true, false, false);
             return false;
         }
         try {
             player.setPlaybackParams(player.getPlaybackParams().setSpeed(speed)); player.start();
-            listener.state("Đang phát", true, true, false);
+            listener.state(status(R.string.listening_audio_playing, "Đang phát"), true, true, false);
             return true;
         } catch (RuntimeException e) {
-            fail("Không phát được audio. Hãy thử tải lại.");
+            fail(status(R.string.listening_audio_play_failed, "Không phát được audio. Hãy thử tải lại."));
             return false;
         }
     }
 
     public void pause() {
         if (ready && player != null && player.isPlaying()) {
-            player.pause(); listener.state("Đã tạm dừng", true, false, false);
+            player.pause(); listener.state(status(R.string.listening_audio_paused, "Đã tạm dừng"), true, false, false);
         }
         audioManager.abandonAudioFocus(focusListener);
     }
@@ -121,19 +162,27 @@ public class ListeningAudioPlayer {
 
     public void setSpeed(float value) {
         speed = value;
-        if (!ready || player == null) return;
+        if (!ready || player == null || !player.isPlaying()) return;
         try {
-            boolean playing = player.isPlaying();
             player.setPlaybackParams(player.getPlaybackParams().setSpeed(speed));
-            if (!playing) player.pause();
-        } catch (RuntimeException e) { fail("Không đổi được tốc độ. Hãy tải lại audio."); }
+        } catch (RuntimeException e) { fail(status(R.string.listening_audio_speed_failed, "Không đổi được tốc độ. Hãy tải lại audio.")); }
     }
 
     public int position() {
         if (ready && player != null) lastPosition = player.getCurrentPosition();
         return lastPosition;
     }
-    private void fail(String message) { release(); listener.state(message, false, false, true); }
+    private void fail(String message) {
+        if (ready && player != null) {
+            try {
+                lastPosition = Math.max(lastPosition, player.getCurrentPosition());
+            } catch (IllegalStateException ignored) {
+                // Keep the position from the last successful progress callback.
+            }
+        }
+        release();
+        listener.state(message, false, false, true);
+    }
     public void release() {
         handler.removeCallbacksAndMessages(null); ready = false;
         if (player != null) { player.release(); player = null; }
