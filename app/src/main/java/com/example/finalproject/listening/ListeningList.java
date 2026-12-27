@@ -30,10 +30,7 @@ public class ListeningList extends AppCompatActivity {
         addMode(ui, modes, R.id.listeningByPart, 0, R.drawable.b5_layers,
                 getString(R.string.listening_by_part), getString(R.string.listening_by_part_detail),
                 () -> startActivity(new Intent(this, ListeningParts.class)));
-        addMode(ui, modes, R.id.listeningCombined, 1, R.drawable.b5_mix,
-                getString(R.string.listening_mixed_heading), getString(R.string.listening_mixed_detail), () -> openMulti(false));
-        addMode(ui, modes, R.id.listeningFull, 2, R.drawable.b5_full,
-                getString(R.string.listening_full_heading), getString(R.string.listening_full_details), () -> openMulti(true));
+        // Mixed and full practice remain implemented, but are hidden from the approved entry menu.
 
         LinearLayout structure = findViewById(R.id.b5Structure);
         structure.setBackgroundResource(R.drawable.b5_card);

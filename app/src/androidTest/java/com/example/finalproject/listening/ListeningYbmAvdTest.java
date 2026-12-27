@@ -174,11 +174,16 @@ public class ListeningYbmAvdTest {
     @Test public void homeReadingAndMockEntryPoints() throws Exception {
         org.junit.Assume.assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("localAuth")));
         Tasks.await(FirebaseAuth.getInstance().signInAnonymously(), 15, TimeUnit.SECONDS);
+        seedYbmPartFixture(FirebaseFirestore.getInstance());
         try (ActivityScenario<MainActivity> home = ActivityScenario.launch(MainActivity.class)) {
             onView(withText("Listening")).check(matches(isDisplayed()));
             screenshot("20-home-listening-ybm");
             home.onActivity(activity -> activity.findViewById(R.id.cardListening).performClick());
             await(() -> onView(withId(R.id.listeningByPart)).check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
+            home.onActivity(activity -> {
+                assertNull("Mixed practice must stay hidden", activity.findViewById(R.id.listeningCombined));
+                assertNull("Full practice must stay hidden", activity.findViewById(R.id.listeningFull));
+            });
             onView(withId(R.id.listeningByPart)).perform(scrollTo(), click());
             await(() -> onView(withId(R.id.itemPart4)).check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
             onView(withId(R.id.itemPart4)).perform(scrollTo(), click());
@@ -374,6 +379,31 @@ public class ListeningYbmAvdTest {
         Tasks.await(batch.commit(), 20, TimeUnit.SECONDS);
     }
 
+    private static void seedYbmPartFixture(FirebaseFirestore db) throws Exception {
+        com.google.firebase.firestore.WriteBatch batch = db.batch();
+        int[] firstByPart = {0, 1, 7, 32, 71};
+        int[] unitsByPart = {0, 6, 25, 13, 10};
+        for (int part = 1; part <= 4; part++) {
+            int questionsPerUnit = part <= 2 ? 1 : 3;
+            for (int unitIndex = 0; unitIndex < unitsByPart[part]; unitIndex++) {
+                int first = firstByPart[part] + unitIndex * questionsPerUnit;
+                String id = String.format(Locale.ROOT, "t01_%03d", first);
+                Map<String, Object> parent = listeningFixtureFields(part, first);
+                if (part == 1) parent.put("imageUrl", "https://127.0.0.1:1/image");
+                batch.set(db.collection("questions_part" + part).document(id), parent);
+                if (part >= 3) {
+                    for (int offset = 0; offset < 3; offset++) {
+                        int question = first + offset;
+                        batch.set(db.collection("questions_part" + part).document(id)
+                                        .collection("questions").document(String.format(Locale.ROOT, "%03d", question)),
+                                listeningFixtureFields(part, question));
+                    }
+                }
+            }
+        }
+        Tasks.await(batch.commit(), 20, TimeUnit.SECONDS);
+    }
+
     private static Map<String, Object> listeningFixtureFields(int part, int questionNumber) {
         Map<String, Object> fields = new HashMap<>();
         fields.put("part", part);
@@ -502,6 +532,9 @@ public class ListeningYbmAvdTest {
                 scenario.onActivity(activity -> replaceAudio(activity, clip));
                 onView(withId(R.id.btnRetryAudio)).perform(scrollTo(), click());
                 await(() -> onView(withId(R.id.btnPlayAudio))
+                        .check(matches(allOf(isEnabled(), withContentDescription("Play audio")))));
+                onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
+                await(() -> onView(withId(R.id.btnPlayAudio))
                         .check(matches(withContentDescription("Pause audio"))));
                 onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 1/1"))));
                 screenshot("19-audio-sau-thu-lai");
@@ -509,7 +542,7 @@ public class ListeningYbmAvdTest {
         }
     }
 
-    @Test public void realMediaPlayerAutoplayPauseReplayAndLockWithLocalMedia() throws Exception {
+    @Test public void realMediaPlayerWaitsForPlaySupportsReplayAndLocksWithLocalMedia() throws Exception {
         String clip = InstrumentationRegistry.getArguments().getString(
                 "testSound");
         org.junit.Assume.assumeNotNull(clip);
@@ -517,6 +550,11 @@ public class ListeningYbmAvdTest {
         for (boolean allow : new boolean[]{true, false}) {
             try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(practice(context(), 2, 2, allow))) {
                 scenario.onActivity(activity -> redirectAudio(activity, clip));
+                await(() -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(isEnabled(),
+                        withContentDescription("Play audio")))));
+                onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Play audio")));
+                screenshot("audio-chua-bam-play");
+                onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
                 await(() -> onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Pause audio"))));
                 onView(withId(R.id.optionB)).perform(scrollTo(), click());
                 onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
@@ -549,8 +587,11 @@ public class ListeningYbmAvdTest {
             onView(withId(R.id.btnPlayAudio)).check(matches(not(isEnabled())));
             screenshot("15-part-4-doc-truoc");
             await(14000, () -> onView(withId(R.id.btnPlayAudio))
+                    .check(matches(allOf(isEnabled(), withContentDescription("Play audio")))));
+            screenshot("16-part-4-cho-bam-play");
+            onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
+            await(() -> onView(withId(R.id.btnPlayAudio))
                     .check(matches(withContentDescription("Pause audio"))));
-            screenshot("16-part-4-tu-phat");
             int position = readPosition(scenario);
             onView(withId(R.id.tvListeningQuestion)).perform(scrollTo(), swipeLeft());
             onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
@@ -560,6 +601,9 @@ public class ListeningYbmAvdTest {
             onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Passage"))).perform(click());
             onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 4/6"))));
+            await(12000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
+                    isEnabled(), withContentDescription("Play audio")))));
+            assertEquals("A new passage must wait for a tap", 0, readPosition(scenario));
             onView(withId(R.id.btnListeningPrevious)).check(matches(withText("Previous Passage"))).perform(click());
             await(() -> onView(withId(R.id.btnPlayAudio)).check(matches(isEnabled())));
             assertEquals(paused, readPosition(scenario), 100);
@@ -567,6 +611,32 @@ public class ListeningYbmAvdTest {
             onView(withId(R.id.seekAudio)).check(matches(not(isEnabled())));
             screenshot("17-part-4-khoi-phuc-vi-tri");
             android.util.Log.i("ListeningYbmQA", "P4 playback persisted after swipe and return, paused at " + paused + " ms");
+        }
+    }
+
+    @Test public void partThreePassageWaitsForPlayAndKeepsOneGroupTogether() throws Exception {
+        String clip = InstrumentationRegistry.getArguments().getString("testSound");
+        org.junit.Assume.assumeNotNull(clip);
+        try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(practice(context(), 3, 2, true))) {
+            scenario.onActivity(activity -> redirectAudio(activity, clip));
+            await(12000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
+                    isEnabled(), withContentDescription("Play audio")))));
+            assertEquals("Part 3 must wait for a tap after its read-first countdown", 0, readPosition(scenario));
+            screenshot("part3-cho-bam-play");
+            onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
+            await(() -> onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Pause audio"))));
+            onView(withId(R.id.tvListeningQuestion)).perform(scrollTo(), swipeLeft());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
+            SystemClock.sleep(250);
+            assertTrue("Moving within one conversation must keep its player running", readPosition(scenario) > 0);
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Passage"))).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 4/6"))));
+            onView(withId(R.id.btnListenNow)).check(matches(isDisplayed()));
+            await(12000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
+                    isEnabled(), withContentDescription("Play audio")))));
+            assertEquals("The next conversation must stay stopped until Play", 0, readPosition(scenario));
+            screenshot("part3-doan-moi-cho-bam-play");
         }
     }
 
@@ -703,8 +773,10 @@ public class ListeningYbmAvdTest {
             assertEquals(0, readPosition(scenario));
             screenshot("fix-p1-cho-anh");
             await(10_000, () -> onView(withId(R.id.imgListening)).check(matches(isClickable())));
+            assertEquals(0, readPosition(scenario));
+            onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
             await(() -> assertTrue(readPosition(scenario) > 350));
-            screenshot("fix-p1-tu-phat-sau-anh-cham");
+            screenshot("fix-p1-cho-bam-play-sau-anh-cham");
         }
         try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(practice(context(), 1, 2, false))) {
             scenario.onActivity(activity -> {
@@ -726,11 +798,13 @@ public class ListeningYbmAvdTest {
             onView(withId(R.id.btnPlayAudio)).check(matches(not(isEnabled())));
             onView(withId(R.id.btnRetryImage)).perform(scrollTo(), click());
             await(() -> onView(withId(R.id.imgListening)).check(matches(isClickable())));
-            await(() -> assertTrue(readPosition(scenario) > 350));
+            assertEquals(0, readPosition(scenario));
             onView(withId(R.id.btnRetryImage)).check(matches(withEffectiveVisibility(Visibility.GONE)));
-            screenshot("fix-p1-phat-sau-khi-thu-lai");
+            onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
+            await(() -> assertTrue(readPosition(scenario) > 350));
+            screenshot("fix-p1-cho-bam-play-sau-thu-lai-anh");
             android.util.Log.i("ListeningYbmQA", "Part 1 held at 0 ms while loading/failed and across stale image;"
-                    + " audio advanced after successful retry with replay disabled");
+                    + " audio waited for explicit play after successful image retry with replay disabled");
         }
     }
 
@@ -1031,6 +1105,9 @@ public class ListeningYbmAvdTest {
             if (clip != null) {
                 learn.onActivity(activity -> replaceAudio(activity, clip));
                 onView(withId(R.id.btnRetryAudio)).perform(scrollTo(), click());
+                await(() -> onView(withId(R.id.btnPlayAudio))
+                        .check(matches(allOf(isEnabled(), withContentDescription("Play audio")))));
+                onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
                 await(() -> onView(withId(R.id.btnPlayAudio))
                         .check(matches(withContentDescription("Pause audio"))));
             }
