@@ -58,9 +58,14 @@ final class AttemptProgress {
         String prefix = String.format(Locale.US, "mock_tests/test%02d/part%02d/", testId, part);
         if (!path.startsWith(prefix)) return false;
         String relative = path.substring(prefix.length());
+        if (part == 1 || part == 2) return relative.matches("q\\d+");
+        if (part == 3 || part == 4) return relative.matches("q\\d+/questions/q\\d+");
         if (part == 5) return relative.matches("[^/]+");
-        String collection = part == 6 ? "questions_part6" : "question_part7";
-        return relative.matches("[^/]+/" + collection + "/[^/]+");
+        if (part == 6 || part == 7) {
+            String collection = part == 6 ? "questions_part6" : "question_part7";
+            return relative.matches("[^/]+/" + collection + "/[^/]+");
+        }
+        return false;
     }
 
     static int score(Map<String, String> choices, Map<String, String> key) {
