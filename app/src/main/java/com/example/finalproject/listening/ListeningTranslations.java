@@ -24,7 +24,8 @@ final class ListeningTranslations {
         int test = ListeningYbm.number(session.documentId, null);
         if (session.draft || test == 0 || session.ybmNumber != test || session.audioText == null
                 || session.audioText.trim().isEmpty()) return null;
-        JSONObject row = index(context).optJSONObject(session.part + "/" + session.documentId);
+        JSONObject row = index(context).optJSONObject(
+                session.part + "/" + ListeningYbm.canonicalId(session.documentId));
         if (row == null) return null;
 
         StringJoiner signature = new StringJoiner(",");

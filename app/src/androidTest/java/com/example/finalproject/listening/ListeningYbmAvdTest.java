@@ -574,7 +574,7 @@ public class ListeningYbmAvdTest {
         assertNull(ListeningTranslations.lookup(context(), unit));
         question.questionNumber--;
         String id = unit.documentId;
-        unit.documentId = "t18_014";
+        unit.documentId = "t99_014";
         assertNull(ListeningTranslations.lookup(context(), unit));
         unit.documentId = id;
         Intent intent = new Intent(context(), ListeningLearn.class)
@@ -660,7 +660,7 @@ public class ListeningYbmAvdTest {
         signIntoB4Catalog();
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         Query part2Catalog = db.collection("questions_part2").orderBy(FieldPath.documentId())
-                .startAt("t11_").endAt("t20_\uf8ff");
+                .startAt("t01_").endAt("t20_\uf8ff");
         assertEquals(250, Tasks.await(part2Catalog.get(Source.SERVER), 15, TimeUnit.SECONDS).size());
         try (ActivityScenario<ListeningList> list = ActivityScenario.launch(ListeningList.class)) {
             onView(withText("Practice by Part")).check(matches(isDisplayed()));

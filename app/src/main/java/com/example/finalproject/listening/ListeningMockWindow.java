@@ -7,11 +7,21 @@ import java.util.List;
 
 /** The question windows are measured on the matching audio, in milliseconds. */
 public final class ListeningMockWindow {
+    // Pinned to the legacy mock media so these windows never match the YBM t02 documents.
     public static final List<ListeningMockWindow> SAMPLE = Collections.unmodifiableList(Arrays.asList(
-            new ListeningMockWindow(1, "t02_001", 1, 24_738, 0),
-            new ListeningMockWindow(2, "t02_007", 7, 19_122, 0),
-            new ListeningMockWindow(3, "t02_032", 32, 75_389, 0, 51_180, 63_260),
-            new ListeningMockWindow(4, "t02_092", 92, 78_341, 0, 50_580, 63_860)
+            new ListeningMockWindow(1, "t02_001", 1, 24_738,
+                    "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-01.mp3?_=1",
+                    "https://detracnghiem.edu.vn/wp-content/uploads/2026/04/hinh-cau-1-anh-2026-1776054239-1.png",
+                    Collections.emptyList(), 0),
+            new ListeningMockWindow(2, "t02_007", 7, 19_122,
+                    "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-07.mp3?_=7", "",
+                    Collections.emptyList(), 0),
+            new ListeningMockWindow(3, "t02_032", 32, 75_389,
+                    "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-32-34.mp3?_=32", "",
+                    Collections.emptyList(), 0, 51_180, 63_260),
+            new ListeningMockWindow(4, "t02_092", 92, 78_341,
+                    "https://dethitracnghiem.vn/wp-content/uploads/2026/04/E26-T01-92-94.mp3?_=52", "",
+                    Collections.emptyList(), 0, 50_580, 63_860)
     ));
 
     public final int part, firstNumber;
@@ -20,11 +30,6 @@ public final class ListeningMockWindow {
     private final int[] starts;
     private final String sourceUrl, sourceImage;
     private final List<ListeningSubQuestion> overrides;
-
-    private ListeningMockWindow(int part, String documentId, int firstNumber, int sourceDuration,
-                                int... starts) {
-        this(part, documentId, firstNumber, sourceDuration, null, null, Collections.emptyList(), starts);
-    }
 
     ListeningMockWindow(int part, String documentId, int firstNumber, int sourceDuration,
                         String sourceUrl, String sourceImage, List<ListeningSubQuestion> overrides,

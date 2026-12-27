@@ -108,12 +108,20 @@ public class ListeningRepository {
             this.entries = ybmEntries(entries);
         }
 
-        private static List<ListeningCatalogEntry> ybmEntries(List<ListeningCatalogEntry> entries) {
+        private List<ListeningCatalogEntry> ybmEntries(List<ListeningCatalogEntry> entries) {
             List<ListeningCatalogEntry> ordered = new ArrayList<>(entries);
             ordered.removeIf(entry -> entry.ybmNumber == 0);
             ordered.sort(Comparator.comparingInt((ListeningCatalogEntry entry) -> entry.ybmNumber)
                     .thenComparing(entry -> entry.documentId));
-            return Collections.unmodifiableList(ordered);
+            // While t11-t20 and t01-t10 coexist, keep the canonical copy of each unit.
+            List<ListeningCatalogEntry> deduped = new ArrayList<>(ordered.size());
+            Set<String> seen = new HashSet<>();
+            for (ListeningCatalogEntry entry : ordered) {
+                if (seen.add(part + "/" + entry.ybmNumber + "/" + entry.firstNumber)) {
+                    deduped.add(entry);
+                }
+            }
+            return Collections.unmodifiableList(deduped);
         }
     }
 
@@ -125,7 +133,7 @@ public class ListeningRepository {
 
     private Query catalogQuery(int part) {
         return FirebaseFirestore.getInstance().collection("questions_part" + part)
-                .orderBy(FieldPath.documentId()).startAt("t11_").endAt("t20_\uf8ff");
+                .orderBy(FieldPath.documentId()).startAt("t01_").endAt("t20_\uf8ff");
     }
 
     public void loadCatalog(int part, CatalogCallback callback) {
@@ -189,7 +197,7 @@ public class ListeningRepository {
         }
         List<ListeningCatalogEntry> candidates = new ArrayList<>(catalog.entries);
         Collections.shuffle(candidates, random);
-        fillAttempt(catalog.part, count, candidates, 0, new ArrayList<>(), null, callback);
+        fillAttempt(catalog.part, count, candidates, 0, new ArrayList<>(), new HashSet<>(), callback);
     }
 
     void loadMulti(int[] counts, Random random, AttemptCallback callback) {
@@ -282,12 +290,16 @@ public class ListeningRepository {
             // Walk the shuffled order rather than the order in which the reads finished.
             for (Task<ListeningSession> task : batch) {
                 ListeningSession unit = task.getResult();
-                if (unit != null && (audioPaths == null || audioPaths.add(ListeningAttempt.audioPath(unit.audioUrl)))) {
+                if (unit != null && claimAudio(audioPaths, unit)) {
                     units.add(unit);
                 }
             }
             fillAttempt(part, count, candidates, end, units, audioPaths, callback);
         }).addOnFailureListener(error -> callback.failed(loadErrorResource(error)));
+    }
+
+    static boolean claimAudio(Set<String> audioPaths, ListeningSession unit) {
+        return audioPaths == null || audioPaths.add(ListeningAttempt.audioPath(unit.audioUrl));
     }
 
     Task<ListeningSession> resolve(ListeningCatalogEntry entry) {
