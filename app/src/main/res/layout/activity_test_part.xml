@@ -127,10 +127,24 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="14dp"
-                android:text="Select a Part to Practice"
+                android:id="@+id/tvSectionHint"
+                android:text="Chọn Part để bắt đầu"
                 android:textColor="#101B42"
-                android:textSize="20sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvFlaggedQuestions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:drawableStart="@drawable/ic_question_flag"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical"
+                android:lineSpacingExtra="3dp"
+                android:text="@string/no_flags"
+                android:textColor="#596783"
+                android:textSize="14sp" />
 
             <!-- PART 1 -->
             <LinearLayout
