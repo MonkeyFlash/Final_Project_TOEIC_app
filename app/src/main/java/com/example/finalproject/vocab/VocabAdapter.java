@@ -21,26 +21,18 @@ public class VocabAdapter extends RecyclerView.Adapter<VocabAdapter.VocabViewHol
         void onSoundClick(String word);
     }
 
-    // Giao diện để bắt sự kiện khi người dùng bấm nút đánh dấu Learned
-    public interface OnLearnedToggleListener {
-        void onLearnedToggle(VocabularyItem item, int position);
-    }
-
     private Context context;
     private List<VocabularyItem> listWords;
     private OnSoundClickListener soundListener;
-    private OnLearnedToggleListener learnedToggleListener;
 
     public VocabAdapter(
             Context context,
             List<VocabularyItem> listWords,
-            OnSoundClickListener soundListener,
-            OnLearnedToggleListener learnedToggleListener
+            OnSoundClickListener soundListener
     ) {
         this.context = context;
         this.listWords = listWords;
         this.soundListener = soundListener;
-        this.learnedToggleListener = learnedToggleListener;
     }
 
     @NonNull
@@ -58,30 +50,22 @@ public class VocabAdapter extends RecyclerView.Adapter<VocabAdapter.VocabViewHol
 
         // Đổ dữ liệu vào các TextView
         holder.tvWord.setText(item.getWord());
-        holder.tvPos.setText(item.getPOS());
         holder.tvPronunciation.setText(item.getPronunciation());
         holder.tvMeaning.setText(item.getMeaning());
 
-        // Đổi màu và chữ của nút Learned theo trạng thái đã học
+        // Chỉ hiển thị trạng thái đã học / chưa học (được cập nhật khi làm Quiz)
         if (item.isLearned()) {
             holder.tvLearnedBadge.setText("✓ Learned");
             holder.tvLearnedBadge.setBackgroundResource(R.drawable.bg_card_green);
             holder.tvLearnedBadge.setTextColor(Color.parseColor("#159B4B"));
         } else {
-            holder.tvLearnedBadge.setText("Mark learned");
+            holder.tvLearnedBadge.setText("Not learned");
             holder.tvLearnedBadge.setBackgroundResource(R.drawable.bg_status_new);
             holder.tvLearnedBadge.setTextColor(Color.parseColor("#2585F7"));
         }
 
-        // Bắt sự kiện bấm nút đánh dấu Learned
-        holder.tvLearnedBadge.setOnClickListener(v -> {
-            if (learnedToggleListener != null) {
-                learnedToggleListener.onLearnedToggle(item, position);
-            }
-        });
-
         // Bắt sự kiện bấm nút phát âm
-        holder.btnSound.setOnClickListener(v -> {
+        holder.btnSpeaker.setOnClickListener(v -> {
             if (soundListener != null) {
                 soundListener.onSoundClick(item.getWord());
             }
@@ -99,15 +83,14 @@ public class VocabAdapter extends RecyclerView.Adapter<VocabAdapter.VocabViewHol
 
     // Lớp ViewHolder giữ các View của từng dòng
     public static class VocabViewHolder extends RecyclerView.ViewHolder {
-        TextView tvWord, tvPos, tvPronunciation, tvMeaning, btnSound, tvLearnedBadge;
+        TextView tvWord, tvPronunciation, tvMeaning, btnSpeaker, tvLearnedBadge;
 
         public VocabViewHolder(@NonNull View itemView) {
             super(itemView);
             tvWord = itemView.findViewById(R.id.tvWord);
-            tvPos = itemView.findViewById(R.id.tvPos);
             tvPronunciation = itemView.findViewById(R.id.tvPronunciation);
             tvMeaning = itemView.findViewById(R.id.tvMeaning);
-            btnSound = itemView.findViewById(R.id.btnSound);
+            btnSpeaker = itemView.findViewById(R.id.btnSpeaker);
             tvLearnedBadge = itemView.findViewById(R.id.tvLearnedBadge);
         }
     }

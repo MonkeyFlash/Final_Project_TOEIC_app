@@ -26,7 +26,7 @@ import java.util.Locale;
 
 public class VocabQuiz extends AppCompatActivity {
 
-    int MAX_QUESTIONS = 10;
+    int MAX_QUESTIONS = 40; // Mỗi chủ đề có duy nhất 1 bài Quiz tối đa 40 câu
 
     TextView btnBack, tvQuizTopicTitle, tvQuizProgress, tvQuizScore;
     TextView btnQuizSpeaker, tvQuizWord, tvQuizPronunciation, tvQuizPos;
@@ -47,8 +47,7 @@ public class VocabQuiz extends AppCompatActivity {
     int topicId = 1;
     String topicName = "";
 
-    ArrayList<VocabularyItem> topicWords = new ArrayList<>();
-    ArrayList<VocabularyItem> allSampleWords = new ArrayList<>();
+    ArrayList<VocabularyItem> topicWords = new ArrayList<>(); // Danh sách từ của chủ đề hiện tại
     ArrayList<QuizQuestion> quizQuestions = new ArrayList<>();
 
     int currentQuestionIndex = 0;
@@ -126,6 +125,7 @@ public class VocabQuiz extends AppCompatActivity {
         if (topicName != null && !topicName.isEmpty()) {
             tvQuizTopicTitle.setText(topicName + " · Quiz");
         }
+        tvQuizProgress.setText("Question 1/" + MAX_QUESTIONS);
     }
 
     private void initTextToSpeech() {
@@ -165,12 +165,18 @@ public class VocabQuiz extends AppCompatActivity {
                 .whereEqualTo("topic", topicId)
                 .get()
                 .addOnSuccessListener(snapshots -> {
+                    if (isFinishing() || isDestroyed()) return;
+
                     topicWords.clear();
                     for (DocumentSnapshot doc : snapshots) {
-                        VocabularyItem item = doc.toObject(VocabularyItem.class);
-                        if (item != null && item.getMeaning() != null && !item.getMeaning().trim().isEmpty()) {
-                            item.setId(doc.getId());
-                            topicWords.add(item);
+                        try {
+                            VocabularyItem item = doc.toObject(VocabularyItem.class);
+                            if (item != null && item.getMeaning() != null && !item.getMeaning().trim().isEmpty()) {
+                                item.setId(doc.getId());
+                                topicWords.add(item);
+                            }
+                        } catch (Exception e) {
+                            // Bỏ qua document bị lỗi định dạng nếu có
                         }
                     }
 
@@ -180,46 +186,19 @@ public class VocabQuiz extends AppCompatActivity {
                         return;
                     }
 
-                    // Nếu chủ đề có ít hơn 4 từ thì tải thêm từ chủ đề khác làm đáp án nhiễu
-                    if (topicWords.size() < 4) {
-                        loadExtraWrongOptions();
-                    } else {
-                        allSampleWords.clear();
-                        allSampleWords.addAll(topicWords);
-                        startQuizSession();
-                    }
+                    startQuizSession();
                 })
                 .addOnFailureListener(e -> {
+                    if (isFinishing() || isDestroyed()) return;
                     Toast.makeText(this, "Lỗi tải dữ liệu Quiz: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                     finish();
                 });
     }
 
-    private void loadExtraWrongOptions() {
-        db.collection("vocabulary")
-                .limit(20)
-                .get()
-                .addOnSuccessListener(snapshots -> {
-                    allSampleWords.clear();
-                    allSampleWords.addAll(topicWords);
-                    for (DocumentSnapshot doc : snapshots) {
-                        VocabularyItem item = doc.toObject(VocabularyItem.class);
-                        if (item != null && item.getMeaning() != null && !item.getMeaning().trim().isEmpty()) {
-                            allSampleWords.add(item);
-                        }
-                    }
-                    startQuizSession();
-                })
-                .addOnFailureListener(e -> {
-                    allSampleWords.clear();
-                    allSampleWords.addAll(topicWords);
-                    startQuizSession();
-                });
-    }
-
-    // Tạo bộ câu hỏi và bắt đầu làm bài
+    // Xáo trộn ngẫu nhiên danh sách từ của chủ đề mỗi lần vào làm bài (tối đa 40 câu)
     private void startQuizSession() {
         quizQuestions.clear();
+
         ArrayList<VocabularyItem> shuffled = new ArrayList<>(topicWords);
         Collections.shuffle(shuffled);
 
@@ -238,36 +217,30 @@ public class VocabQuiz extends AppCompatActivity {
         displayQuestion();
     }
 
-    // Tạo 1 câu hỏi gồm 1 đáp án đúng và 3 đáp án sai
+    // Tạo 1 câu hỏi gồm 1 đáp án đúng và 3 đáp án nhiễu lấy ngẫu nhiên trong cùng chủ đề
     private QuizQuestion createQuestion(VocabularyItem target) {
         String correctMeaning = target.getMeaning().trim();
         ArrayList<String> wrongMeanings = new ArrayList<>();
 
-        ArrayList<VocabularyItem> candidates = new ArrayList<>(allSampleWords);
+        ArrayList<VocabularyItem> candidates = new ArrayList<>(topicWords);
         Collections.shuffle(candidates);
-        for (VocabularyItem candidate : candidates) {
-            if (candidate.getMeaning() == null) continue;
+
+        for (int i = 0; i < candidates.size(); i++) {
+            VocabularyItem candidate = candidates.get(i);
             String meaning = candidate.getMeaning().trim();
-            if (!meaning.isEmpty()
-                    && !meaning.equalsIgnoreCase(correctMeaning)
-                    && !wrongMeanings.contains(meaning)) {
+
+            if (!meaning.equalsIgnoreCase(correctMeaning) && !containsMeaning(wrongMeanings, meaning)) {
                 wrongMeanings.add(meaning);
-                if (wrongMeanings.size() == 3) break;
+            }
+
+            if (wrongMeanings.size() == 3) {
+                break;
             }
         }
 
-        // Dự phòng nếu ngân hàng dữ liệu có quá ít từ
-        String[] backupMeanings = {
-                "cuộc họp nội bộ",
-                "kế hoạch tài chính",
-                "chuyến công tác",
-                "hợp đồng lao động"
-        };
-        for (String backup : backupMeanings) {
-            if (wrongMeanings.size() == 3) break;
-            if (!backup.equalsIgnoreCase(correctMeaning) && !wrongMeanings.contains(backup)) {
-                wrongMeanings.add(backup);
-            }
+        // Phòng trường hợp hiếm không đủ 3 nghĩa khác nhau để tránh lỗi vượt chỉ số mảng
+        while (wrongMeanings.size() < 3) {
+            wrongMeanings.add("Đáp án khác " + (wrongMeanings.size() + 1));
         }
 
         ArrayList<String> options = new ArrayList<>();
@@ -279,6 +252,16 @@ public class VocabQuiz extends AppCompatActivity {
         return new QuizQuestion(target, options, correctIndex);
     }
 
+    // Kiểm tra xem nghĩa đã có trong danh sách đáp án nhiễu chưa (không phân biệt chữ hoa/thường)
+    private boolean containsMeaning(ArrayList<String> list, String meaning) {
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).equalsIgnoreCase(meaning)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // Hiển thị câu hỏi hiện tại lên màn hình
     private void displayQuestion() {
         if (currentQuestionIndex >= quizQuestions.size()) return;
@@ -288,7 +271,7 @@ public class VocabQuiz extends AppCompatActivity {
         VocabularyItem item = q.wordItem;
 
         tvQuizProgress.setText("Question " + (currentQuestionIndex + 1) + "/" + quizQuestions.size());
-        tvQuizWord.setText(item.getWord());
+        tvQuizWord.setText(item.getWord() != null ? item.getWord() : "");
 
         if (item.getPronunciation() != null) {
             tvQuizPronunciation.setText(item.getPronunciation());
@@ -335,6 +318,9 @@ public class VocabQuiz extends AppCompatActivity {
             tvFeedbackTitle.setText("✗ Chưa chính xác! Đáp án đúng: " + q.options.get(q.correctIndex));
             tvFeedbackTitle.setTextColor(Color.parseColor("#D93025"));
             layoutQuizFeedback.setBackgroundResource(R.drawable.bg_status_progress);
+
+            // Trả lời sai thì cập nhật lại trạng thái chưa học
+            VocabProgressHelper.saveWordLearned(this, topicId, q.wordItem.getId(), false);
         } else {
             score++;
             tvQuizScore.setText("Score: " + score);
@@ -342,17 +328,8 @@ public class VocabQuiz extends AppCompatActivity {
             tvFeedbackTitle.setTextColor(Color.parseColor("#159B4B"));
             layoutQuizFeedback.setBackgroundResource(R.drawable.bg_card_green);
 
-            // Tự động lưu trạng thái đã học lên Firestore khi trả lời đúng
-            long threeDaysLater = System.currentTimeMillis() + 3L * 24 * 60 * 60 * 1000;
-            VocabProgressHelper.saveWordProgress(
-                    q.wordItem.getId(),
-                    topicId,
-                    q.wordItem.getWord(),
-                    true,
-                    "quiz_correct",
-                    threeDaysLater,
-                    null
-            );
+            // Trả lời đúng thì cập nhật trạng thái đã học (Learned)
+            VocabProgressHelper.saveWordLearned(this, topicId, q.wordItem.getId(), true);
         }
 
         String example = q.wordItem.getExample();
@@ -396,14 +373,14 @@ public class VocabQuiz extends AppCompatActivity {
         tvResultPercent.setText("Accuracy: " + percent + "%");
 
         if (percent >= 80) {
-            tvResultMessage.setText("Xuất sắc! Các từ trả lời đúng đã được đánh dấu Learned trên Firestore.");
+            tvResultMessage.setText("Xuất sắc! Các từ trả lời đúng đã được đánh dấu Learned.");
         } else if (percent >= 50) {
             tvResultMessage.setText("Khá tốt! Hãy ôn lại các từ còn nhầm lẫn bằng Flashcard nhé.");
         } else {
             tvResultMessage.setText("Cố gắng lên! Bạn có thể luyện lại với Flashcard trước khi làm Quiz.");
         }
 
-        VocabProgressHelper.saveQuizResult(topicId, topicName, score, total);
+        VocabProgressHelper.saveQuizResult(this, score, total);
     }
 
     private void speakCurrentWord() {

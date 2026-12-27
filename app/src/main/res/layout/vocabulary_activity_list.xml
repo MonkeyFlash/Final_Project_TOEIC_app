@@ -119,7 +119,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
-                    android:text="75%"
+                    android:text="0%"
                     android:textColor="#2585F7"
                     android:textSize="40sp"
                     android:textStyle="bold" />
@@ -132,7 +132,7 @@
                     android:layout_height="12dp"
                     android:layout_marginTop="5dp"
                     android:max="100"
-                    android:progress="75"
+                    android:progress="0"
                     android:progressTint="#2585F7"
                     android:progressBackgroundTint="#E1E5EB" />
 
@@ -141,7 +141,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="45/60 words learned · 15 to review"
+                    android:text="0/0 words learned · 0 to review"
                     android:textColor="#596783"
                     android:textSize="14sp" />
 
