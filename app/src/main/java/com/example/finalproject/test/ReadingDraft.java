@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 
 import com.google.firebase.firestore.DocumentSnapshot;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -92,6 +93,37 @@ final class ReadingDraft {
             }
         }
         return false;
+    }
+
+    /**
+     * Có dữ liệu Listening Part 1–4 trên tài liệu attempt không: field {@code part1..4}
+     * khác null hoặc map {@code answers.part1..4} không rỗng. Thuần Java để test offline.
+     */
+    static boolean hasRemoteListeningData(Map<String, ?> attemptData) {
+        if (attemptData == null) return false;
+        for (int part = 1; part <= 4; part++) {
+            if (attemptData.get("part" + part) != null) return true;
+            if (hasContent(attemptData.get("answers.part" + part))) return true;
+            Object answers = attemptData.get("answers");
+            if (answers instanceof Map) {
+                Object partAnswers = ((Map<?, ?>) answers).get("part" + part);
+                if (hasContent(partAnswers)) return true;
+            }
+        }
+        return false;
+    }
+
+    /** Chặn nộp bài nếu có dữ liệu Listening ở draft local hoặc trên tài liệu attempt. */
+    static boolean blocksSubmission(boolean localHasListeningData, Map<String, ?> attemptData) {
+        return localHasListeningData || hasRemoteListeningData(attemptData);
+    }
+
+    private static boolean hasContent(Object value) {
+        if (value == null) return false;
+        if (value instanceof Map) return !((Map<?, ?>) value).isEmpty();
+        if (value instanceof Collection) return !((Collection<?>) value).isEmpty();
+        if (value instanceof String) return !((String) value).trim().isEmpty();
+        return true;
     }
 
     void clear() {

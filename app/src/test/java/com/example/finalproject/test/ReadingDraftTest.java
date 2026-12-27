@@ -104,6 +104,56 @@ public class ReadingDraftTest {
         }
     }
 
+    @Test public void remoteListeningDataBlocksSubmissionWithoutLocalDraft() {
+        assertFalse(ReadingDraft.hasRemoteListeningData(null));
+        assertFalse(ReadingDraft.hasRemoteListeningData(new HashMap<>()));
+        assertFalse(ReadingDraft.blocksSubmission(false, null));
+        assertFalse(ReadingDraft.blocksSubmission(false, new HashMap<>()));
+
+        Map<String, Object> readingOnly = new HashMap<>();
+        readingOnly.put("part5", 20L);
+        Map<String, Object> readingAnswers = new HashMap<>();
+        readingAnswers.put("part5", "mock_tests/test01/part05/q101");
+        readingOnly.put("answers", readingAnswers);
+        assertFalse(ReadingDraft.hasRemoteListeningData(readingOnly));
+        assertFalse(ReadingDraft.blocksSubmission(false, readingOnly));
+
+        for (int part = 1; part <= 4; part++) {
+            Map<String, Object> withPart = new HashMap<>();
+            withPart.put("part" + part, 1L);
+            assertTrue("Thiếu chặn part" + part, ReadingDraft.hasRemoteListeningData(withPart));
+            assertTrue(ReadingDraft.blocksSubmission(false, withPart));
+
+            Map<String, Object> partMap = new HashMap<>();
+            partMap.put("mock_tests/test01/part0" + part + "/q1", "A");
+            Map<String, Object> answers = new HashMap<>();
+            answers.put("part" + part, partMap);
+            Map<String, Object> withAnswers = new HashMap<>();
+            withAnswers.put("answers", answers);
+            assertTrue("Thiếu chặn answers.part" + part,
+                    ReadingDraft.hasRemoteListeningData(withAnswers));
+            assertTrue(ReadingDraft.blocksSubmission(false, withAnswers));
+
+            Map<String, Object> dotted = new HashMap<>();
+            dotted.put("answers.part" + part, partMap);
+            assertTrue(ReadingDraft.hasRemoteListeningData(dotted));
+        }
+
+        Map<String, Object> emptyPartMap = new HashMap<>();
+        emptyPartMap.put("part1", new HashMap<>());
+        Map<String, Object> emptyAnswers = new HashMap<>();
+        emptyAnswers.put("answers", emptyPartMap);
+        assertFalse(ReadingDraft.hasRemoteListeningData(emptyAnswers));
+
+        Map<String, Object> nullParts = new HashMap<>();
+        nullParts.put("part1", null);
+        nullParts.put("part2", null);
+        assertFalse(ReadingDraft.hasRemoteListeningData(nullParts));
+
+        assertTrue(ReadingDraft.blocksSubmission(true, null));
+        assertTrue(ReadingDraft.blocksSubmission(true, readingOnly));
+    }
+
     /** SharedPreferences giả trong bộ nhớ để test offline không cần Robolectric/Android. */
     private static final class FakePrefs implements SharedPreferences {
         private final Map<String, Object> data = new LinkedHashMap<>();

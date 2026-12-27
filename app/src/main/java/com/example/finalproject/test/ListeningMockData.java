@@ -1,11 +1,14 @@
 package com.example.finalproject.test;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -187,6 +190,10 @@ final class ListeningMockData {
             if (!unitIds.add(unit.id)) {
                 return "Trùng unit " + unit.id + " ở Part " + part + ".";
             }
+            if (!validUnitPath(part, unit.path, unit.id)) {
+                return "Part " + part + " unit " + unit.id
+                        + " có đường dẫn không hợp lệ: " + unit.path;
+            }
             if (unit.declaredPart == null || unit.declaredPart != part) {
                 return "Part " + part + " unit " + unit.id + " thiếu hoặc sai trường part.";
             }
@@ -219,6 +226,10 @@ final class ListeningMockData {
                 }
                 if (numericId(item.id) != item.questionNumber) {
                     return "questionNumber lệch với ID ở câu " + item.id + ".";
+                }
+                if (!validItemPath(part, unit, item)) {
+                    return "Part " + part + " câu " + item.id
+                            + " có đường dẫn không hợp lệ: " + item.path;
                 }
                 if (!itemPaths.add(item.path)) {
                     return "Trùng đường dẫn câu hỏi " + item.path + ".";
@@ -294,8 +305,35 @@ final class ListeningMockData {
     }
 
     private static boolean https(String url) {
-        return url != null && url.startsWith("https://") && url.length() > 8
-                && !url.contains(" ") && !url.contains("\n");
+        if (url == null || url.isEmpty()) return false;
+        if (url.contains(" ") || url.contains("\n") || url.contains("\r")
+                || url.contains("\t")) {
+            return false;
+        }
+        try {
+            URI uri = new URI(url);
+            if (!"https".equalsIgnoreCase(uri.getScheme())) return false;
+            String host = uri.getHost();
+            if (host == null || host.isEmpty()) return false;
+            if (host.startsWith(".") || host.endsWith(".") || host.indexOf('.') < 0) {
+                return false;
+            }
+            return true;
+        } catch (URISyntaxException e) {
+            return false;
+        }
+    }
+
+    private static boolean validUnitPath(int part, String path, String id) {
+        if (path == null || id == null || id.isEmpty()) return false;
+        String prefix = String.format(Locale.US, "mock_tests/test\\d{2}/part%02d/", part);
+        return path.matches(prefix + "q\\d+") && path.endsWith("/" + id);
+    }
+
+    private static boolean validItemPath(int part, Unit unit, Item item) {
+        if (item.path == null || unit.path == null || item.id == null) return false;
+        if (part <= 2) return item.path.equals(unit.path);
+        return item.path.equals(unit.path + "/questions/" + item.id);
     }
 
     private static String tail(String path) {
@@ -313,7 +351,20 @@ final class ListeningMockData {
     private static Integer integer(Map<String, ?> fields, String key) {
         if (fields == null) return null;
         Object value = fields.get(key);
-        if (value instanceof Number) return ((Number) value).intValue();
+        if (value instanceof Integer) return (Integer) value;
+        if (value instanceof Long) {
+            long longValue = (Long) value;
+            if (longValue < Integer.MIN_VALUE || longValue > Integer.MAX_VALUE) return null;
+            return (int) longValue;
+        }
+        if (value instanceof Number) {
+            Number number = (Number) value;
+            double doubleValue = number.doubleValue();
+            if (Double.isNaN(doubleValue) || Double.isInfinite(doubleValue)) return null;
+            int intValue = number.intValue();
+            if ((double) intValue != doubleValue) return null;
+            return intValue;
+        }
         if (value instanceof String && !((String) value).isEmpty()) {
             try {
                 return Integer.parseInt(((String) value).trim());

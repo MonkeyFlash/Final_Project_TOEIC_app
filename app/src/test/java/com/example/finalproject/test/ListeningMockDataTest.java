@@ -165,6 +165,237 @@ public class ListeningMockDataTest {
         assertNotNull(ListeningMockData.validate(2, build(2, missingAnswerDocs)));
     }
 
+    @Test public void sortsShuffledGroupedDocumentsForPart3AndPart4() throws Exception {
+        Map<String, Map<String, Object>> reversed = new LinkedHashMap<>();
+        List<Map.Entry<String, Map<String, Object>>> entries =
+                new ArrayList<>(fixture().entrySet());
+        Collections.reverse(entries);
+        for (Map.Entry<String, Map<String, Object>> entry : entries) {
+            reversed.put(entry.getKey(), entry.getValue());
+        }
+
+        List<ListeningMockData.Unit> part3 = build(3, reversed);
+        assertNull(ListeningMockData.validate(3, part3));
+        assertEquals(13, part3.size());
+        int next = 32;
+        for (ListeningMockData.Unit unit : part3) {
+            assertEquals("q" + next, unit.id);
+            for (int i = 0; i < 3; i++) {
+                assertEquals(next + i, unit.questions.get(i).questionNumber);
+            }
+            next += 3;
+        }
+        assertEquals(71, next);
+
+        List<ListeningMockData.Unit> part4 = build(4, reversed);
+        assertNull(ListeningMockData.validate(4, part4));
+        assertEquals(10, part4.size());
+        int next4 = 71;
+        for (ListeningMockData.Unit unit : part4) {
+            assertEquals("q" + next4, unit.id);
+            for (int i = 0; i < 3; i++) {
+                assertEquals(next4 + i, unit.questions.get(i).questionNumber);
+            }
+            next4 += 3;
+        }
+        assertEquals(101, next4);
+
+        ListeningMockData.Unit q32 = units(3).get(0);
+        List<ListeningMockData.Item> shuffledItems = new ArrayList<>(q32.questions);
+        Collections.reverse(shuffledItems);
+        List<ListeningMockData.Item> sortedItems = ListeningMockData.sortItems(shuffledItems);
+        assertEquals(32, sortedItems.get(0).questionNumber);
+        assertEquals(33, sortedItems.get(1).questionNumber);
+        assertEquals(34, sortedItems.get(2).questionNumber);
+
+        List<ListeningMockData.Unit> shuffledUnits = new ArrayList<>(part4);
+        Collections.reverse(shuffledUnits);
+        List<ListeningMockData.Unit> sortedUnits = ListeningMockData.sortUnits(shuffledUnits);
+        assertEquals("q71", sortedUnits.get(0).id);
+        assertEquals("q98", sortedUnits.get(9).id);
+    }
+
+    @Test public void rejectsMissingAudioUrlForPart1AndPart2() throws Exception {
+        Map<String, Map<String, Object>> docs = fixture();
+        docs.get("mock_tests/test01/part01/q1").remove("audioUrl");
+        String error = ListeningMockData.validate(1, build(1, docs));
+        assertNotNull(error);
+        assertTrue(error.contains("audioUrl"));
+
+        docs = fixture();
+        docs.get("mock_tests/test01/part02/q7").remove("audioUrl");
+        error = ListeningMockData.validate(2, build(2, docs));
+        assertNotNull(error);
+        assertTrue(error.contains("audioUrl"));
+    }
+
+    @Test public void rejectsDuplicateAndOutOfRangeQuestionNumber() throws Exception {
+        Map<String, Map<String, Object>> docs = fixture();
+        docs.get("mock_tests/test01/part01/q2").put("questionNumber", 1L);
+        String error = ListeningMockData.validate(1, build(1, docs));
+        assertNotNull(error);
+        assertTrue(error.contains("questionNumber"));
+
+        docs = fixture();
+        docs.get("mock_tests/test01/part03/q68/questions/q70").put("questionNumber", 101L);
+        error = ListeningMockData.validate(3, build(3, docs));
+        assertNotNull(error);
+        assertTrue(error.contains("questionNumber"));
+
+        docs = fixture();
+        docs.get("mock_tests/test01/part04/q71/questions/q72").put("questionNumber", 71L);
+        error = ListeningMockData.validate(4, build(4, docs));
+        assertNotNull(error);
+
+        List<ListeningMockData.Unit> part1 = units(1);
+        ListeningMockData.Unit last = part1.get(5);
+        ListeningMockData.Item lastItem = last.questions.get(0);
+        String badPath = "mock_tests/test01/part01/q7";
+        ListeningMockData.Item badItem = new ListeningMockData.Item(
+                "q7", badPath, 7, lastItem.question, lastItem.optionA,
+                lastItem.optionB, lastItem.optionC, lastItem.optionD,
+                lastItem.correctAnswer, lastItem.explanation);
+        part1.set(5, new ListeningMockData.Unit(last.part, "q7", badPath,
+                last.declaredPart, last.audioUrl, last.audioText, last.imageUrl,
+                Collections.singletonList(badItem)));
+        error = ListeningMockData.validate(1, part1);
+        assertNotNull(error);
+        assertTrue(error.contains("liên tục"));
+    }
+
+    @Test public void rejectsPart2MissingOptionAOrCorrectAnswer() throws Exception {
+        Map<String, Map<String, Object>> docs = fixture();
+        docs.get("mock_tests/test01/part02/q7").remove("optionA");
+        String error = ListeningMockData.validate(2, build(2, docs));
+        assertNotNull(error);
+        assertTrue(error.contains("A–C"));
+
+        docs = fixture();
+        docs.get("mock_tests/test01/part02/q31").remove("correctAnswer");
+        error = ListeningMockData.validate(2, build(2, docs));
+        assertNotNull(error);
+        assertTrue(error.contains("correctAnswer"));
+    }
+
+    @Test public void parsesAudioTextAndExplanation() {
+        Map<String, Object> flat = new HashMap<>();
+        flat.put("part", 1L);
+        flat.put("questionNumber", 1L);
+        flat.put("audioUrl", "https://example.com/audio.mp3");
+        flat.put("audioText", "Audio transcript");
+        flat.put("imageUrl", "https://example.com/image.png");
+        flat.put("optionA", "A");
+        flat.put("optionB", "B");
+        flat.put("optionC", "C");
+        flat.put("optionD", "D");
+        flat.put("correctAnswer", "A");
+        flat.put("explanation", "Giải thích");
+        ListeningMockData.Unit unit = ListeningMockData.flatUnit(
+                1, "mock_tests/test01/part01/q1", flat);
+        assertNotNull(unit);
+        assertEquals("Audio transcript", unit.audioText);
+        assertEquals("Giải thích", unit.questions.get(0).explanation);
+
+        Map<String, Object> grouped = new HashMap<>();
+        grouped.put("part", 3L);
+        grouped.put("audioUrl", "https://example.com/grouped.mp3");
+        grouped.put("audioText", "Grouped transcript");
+        ListeningMockData.Item child = new ListeningMockData.Item(
+                "q32", "mock_tests/test01/part03/q32/questions/q32", 32,
+                "Question?", "A", "B", "C", "D", "A", "Child explanation");
+        ListeningMockData.Unit groupedUnit = ListeningMockData.groupedUnit(
+                3, "mock_tests/test01/part03/q32", grouped, Collections.singletonList(child));
+        assertNotNull(groupedUnit);
+        assertEquals("Grouped transcript", groupedUnit.audioText);
+        assertEquals("Child explanation", groupedUnit.questions.get(0).explanation);
+    }
+
+    @Test public void integerRejectsFractionalNumbers() throws Exception {
+        Map<String, Object> fields = new HashMap<>();
+        fields.put("part", 2.9);
+        fields.put("questionNumber", 2.9);
+        fields.put("audioUrl", "https://example.com/audio.mp3");
+        fields.put("question", "Q");
+        fields.put("optionA", "A");
+        fields.put("optionB", "B");
+        fields.put("optionC", "C");
+        fields.put("optionD", "D");
+        fields.put("correctAnswer", "A");
+        ListeningMockData.Unit unit = ListeningMockData.flatUnit(
+                1, "mock_tests/test01/part01/q1", fields);
+        assertNotNull(unit);
+        assertNull(unit.declaredPart);
+        assertEquals(-1, unit.questions.get(0).questionNumber);
+
+        fields.put("part", 2.0);
+        fields.put("questionNumber", 2.0);
+        ListeningMockData.Unit exact = ListeningMockData.flatUnit(
+                1, "mock_tests/test01/part01/q2", fields);
+        assertEquals(Integer.valueOf(2), exact.declaredPart);
+        assertEquals(2, exact.questions.get(0).questionNumber);
+
+        Map<String, Map<String, Object>> docs = fixture();
+        docs.get("mock_tests/test01/part02/q7").put("part", 2.9);
+        String error = ListeningMockData.validate(2, build(2, docs));
+        assertNotNull(error);
+        assertTrue(error.contains("part"));
+    }
+
+    @Test public void rejectsMalformedUrlsAndAcceptsFixtureUrls() throws Exception {
+        String[] malformed = {
+                "http://example.com/audio.mp3",
+                "https:///audio.mp3",
+                "https://",
+                "https://exa mple.com/audio.mp3",
+                "https://example.com/audio.mp3\n",
+                "https://x/audio.mp3",
+                "ftp://example.com/audio.mp3",
+                "not-a-url"
+        };
+        for (String url : malformed) {
+            Map<String, Map<String, Object>> docs = fixture();
+            docs.get("mock_tests/test01/part01/q1").put("audioUrl", url);
+            String error = ListeningMockData.validate(1, build(1, docs));
+            assertNotNull("URL phải bị từ chối: " + url, error);
+            assertTrue(error.contains("audioUrl"));
+        }
+
+        Map<String, Map<String, Object>> badImageDocs = fixture();
+        badImageDocs.get("mock_tests/test01/part01/q1").put("imageUrl", "https:///img.png");
+        String imageError = ListeningMockData.validate(1, build(1, badImageDocs));
+        assertNotNull(imageError);
+        assertTrue(imageError.contains("imageUrl"));
+
+        for (int part = 1; part <= 4; part++) {
+            assertNull(ListeningMockData.validate(part, units(part)));
+        }
+    }
+
+    @Test public void rejectsDocumentPathOutsideExpectedTestAndPartPrefix() throws Exception {
+        List<ListeningMockData.Unit> part1 = units(1);
+        ListeningMockData.Unit first = part1.get(0);
+        part1.set(0, new ListeningMockData.Unit(first.part, first.id,
+                "users/uid/part01/q1", first.declaredPart, first.audioUrl,
+                first.audioText, first.imageUrl, first.questions));
+        String error = ListeningMockData.validate(1, part1);
+        assertNotNull(error);
+        assertTrue(error.contains("đường dẫn"));
+
+        List<ListeningMockData.Unit> part3 = units(3);
+        ListeningMockData.Unit unit = part3.get(0);
+        List<ListeningMockData.Item> items = new ArrayList<>(unit.questions);
+        ListeningMockData.Item item = items.get(0);
+        items.set(0, new ListeningMockData.Item(item.id,
+                "mock_tests/test01/part04/q32/questions/q32",
+                item.questionNumber, item.question, item.optionA, item.optionB,
+                item.optionC, item.optionD, item.correctAnswer, item.explanation));
+        part3.set(0, new ListeningMockData.Unit(unit.part, unit.id, unit.path,
+                unit.declaredPart, unit.audioUrl, unit.audioText, unit.imageUrl, items));
+        error = ListeningMockData.validate(3, part3);
+        assertNotNull(error);
+        assertTrue(error.contains("đường dẫn"));
+    }
+
     private static int imageCount(List<ListeningMockData.Unit> units) {
         int count = 0;
         for (ListeningMockData.Unit unit : units) {

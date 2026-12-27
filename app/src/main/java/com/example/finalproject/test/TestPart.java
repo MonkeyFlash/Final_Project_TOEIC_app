@@ -416,7 +416,7 @@ public class TestPart extends AppCompatActivity {
                     }
                     DocumentSnapshot doc = snapshot.getDocuments().get(0);
                     ReadingDraft local = new ReadingDraft(this, uid, doc.getId());
-                    if (local.hasListeningData()) {
+                    if (ReadingDraft.blocksSubmission(local.hasListeningData(), doc.getData())) {
                         new AlertDialog.Builder(this)
                                 .setTitle("Chưa thể nộp bài")
                                 .setMessage("Listening Part 1–4 chưa được chấm trong bản này. "

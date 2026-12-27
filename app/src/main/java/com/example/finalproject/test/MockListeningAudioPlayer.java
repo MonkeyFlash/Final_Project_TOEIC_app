@@ -9,7 +9,8 @@ import android.os.Looper;
 
 /**
  * Phát audio Mock Listening đúng một lượt: tự tải và tự phát, không pause/seek/tua/đổi tốc độ.
- * Mọi lỗi kỹ thuật (mạng, timeout, focus) đều dừng player và báo cho UI để người dùng thử lại.
+ * Mọi lỗi kỹ thuật (mạng, timeout, focus) đều dừng player và báo cho UI; UI chỉ cho thử lại
+ * khi audio chưa từng bắt đầu phát (xem {@link ListeningAudioPolicy}).
  */
 final class MockListeningAudioPlayer {
     enum State { IDLE, LOADING, PREPARED, PLAYING, COMPLETED, ERROR, FOCUS_LOST }
@@ -47,10 +48,15 @@ final class MockListeningAudioPlayer {
     };
 
     MockListeningAudioPlayer(Context context, Listener listener) {
-        this.audioManager = (AudioManager) context.getApplicationContext()
-                .getSystemService(Context.AUDIO_SERVICE);
+        Context appContext = context == null ? null : context.getApplicationContext();
+        this.audioManager = appContext == null ? null
+                : (AudioManager) appContext.getSystemService(Context.AUDIO_SERVICE);
         this.listener = listener;
         this.focusListener = this::handleFocusChange;
+    }
+
+    private void abandonFocus() {
+        if (audioManager != null) audioManager.abandonAudioFocus(focusListener);
     }
 
     private void handleFocusChange(int change) {
@@ -59,7 +65,7 @@ final class MockListeningAudioPlayer {
             generation++;
             state = State.FOCUS_LOST;
             stopPlayer();
-            audioManager.abandonAudioFocus(focusListener);
+            abandonFocus();
             listener.onFocusLost();
         }
     }
@@ -93,7 +99,7 @@ final class MockListeningAudioPlayer {
                 cancelTimeout();
                 state = State.COMPLETED;
                 stopPlayer();
-                audioManager.abandonAudioFocus(focusListener);
+                abandonFocus();
                 listener.onCompleted();
             });
             next.setOnErrorListener((mp, what, extra) -> {
@@ -117,6 +123,10 @@ final class MockListeningAudioPlayer {
 
     private void startPlaying(MediaPlayer mp, int token) {
         if (mp != player || token != generation) return;
+        if (audioManager == null) {
+            fail("Không truy cập được âm thanh thiết bị. Vui lòng thử lại.");
+            return;
+        }
         if (audioManager.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC,
                 AudioManager.AUDIOFOCUS_GAIN_TRANSIENT) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
             fail("Thiết bị đang sử dụng âm thanh. Vui lòng thử lại.");
@@ -140,7 +150,7 @@ final class MockListeningAudioPlayer {
         generation++;
         state = State.ERROR;
         stopPlayer();
-        audioManager.abandonAudioFocus(focusListener);
+        abandonFocus();
         listener.onError(message);
     }
 
@@ -174,6 +184,6 @@ final class MockListeningAudioPlayer {
         generation++;
         state = State.IDLE;
         stopPlayer();
-        if (audioManager != null) audioManager.abandonAudioFocus(focusListener);
+        abandonFocus();
     }
 }

@@ -9,6 +9,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -72,13 +73,16 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     private boolean loaded;
     private boolean locked;
     private boolean imageReady;
+    private String lastRenderedKey;
+    private AlertDialog exitDialog;
 
     private TextView tvPartTitle, tvProgress, tvTimer, tvAudioStatus;
     private TextView btnBack, btnRetryAudio, btnRetryImage, btnRetryLoad, tvStateMessage;
     private TextView btnPrevious, btnNext;
     private ProgressBar audioProgress, loadingSpinner;
     private ImageView ivQuestionImage;
-    private View contentScroll, statePanel;
+    private ScrollView contentScroll;
+    private View statePanel;
     private LinearLayout questionContainer;
 
     @Override
@@ -163,12 +167,20 @@ abstract class ListeningPartActivity extends AppCompatActivity {
 
             @Override public void onError(String message) {
                 if (!isCurrentAudio()) return;
-                setAudioStatus(message, true);
+                boolean played = currentUnitPlayed();
+                if (played) audioProgress.setProgress(100);
+                setAudioStatus(ListeningAudioPolicy.failureMessage(message, played),
+                        ListeningAudioPolicy.canRetryAfterFailure(played));
             }
 
             @Override public void onFocusLost() {
                 if (!isCurrentAudio()) return;
-                setAudioStatus("Audio bị gián đoạn do mất quyền phát âm thanh. Nhấn Thử lại nếu cần.", true);
+                boolean played = currentUnitPlayed();
+                if (played) audioProgress.setProgress(100);
+                setAudioStatus(ListeningAudioPolicy.failureMessage(
+                                "Audio bị gián đoạn do mất quyền phát âm thanh. Nhấn Thử lại nếu cần.",
+                                played),
+                        ListeningAudioPolicy.canRetryAfterFailure(played));
             }
         });
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -203,6 +215,7 @@ abstract class ListeningPartActivity extends AppCompatActivity {
         btnRetryLoad.setOnClickListener(v -> loadData());
         btnRetryAudio.setOnClickListener(v -> retryCurrentAudio());
         btnRetryImage.setOnClickListener(v -> {
+            if (handleIfTimeUp()) return;
             if (!locked) renderCurrent();
         });
         btnPrevious.setOnClickListener(v -> move(-1));
@@ -220,21 +233,27 @@ abstract class ListeningPartActivity extends AppCompatActivity {
 
     private void confirmExit() {
         if (isFinishing() || isDestroyed()) return;
-        new AlertDialog.Builder(this)
+        if (exitDialog != null && exitDialog.isShowing()) return;
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle("Thoát Part " + part + "?")
                 .setMessage("Tiến độ đã được lưu trên thiết bị. Bạn có thể quay lại Part này trong thời gian làm bài.")
                 .setNegativeButton("Ở lại", null)
-                .setPositiveButton("Thoát", (dialog, which) -> {
-                    localDraft.rememberPosition(part, currentIndex);
+                .setPositiveButton("Thoát", (d, which) -> {
+                    if (localDraft != null) localDraft.rememberPosition(part, currentIndex);
                     finish();
                 })
-                .show();
+                .create();
+        dialog.setOnDismissListener(d -> exitDialog = null);
+        exitDialog = dialog;
+        dialog.show();
     }
 
     private void loadData() {
+        if (handleIfTimeUp()) return;
         final int token = ++loadToken;
         releaseAudio();
         loaded = false;
+        lastRenderedKey = null;
         units.clear();
         questionOrder.clear();
         showLoadingState();
@@ -325,6 +344,7 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     }
 
     private void finishLoad(List<ListeningMockData.Unit> sorted) {
+        if (handleIfTimeUp()) return;
         String error = ListeningMockData.validate(part, sorted);
         if (error != null) {
             showLoadError(error);
@@ -382,6 +402,7 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     }
 
     private void renderCurrent() {
+        if (handleIfTimeUp()) return;
         int token = ++renderToken;
         releaseAudio();
         btnRetryAudio.setVisibility(View.GONE);
@@ -391,6 +412,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
         localDraft.rememberPosition(part, currentIndex);
         final ListeningMockData.Unit unit = units.get(currentIndex);
         final String key = unitKey(unit);
+        boolean unitChanged = !key.equals(lastRenderedKey);
+        lastRenderedKey = key;
 
         if (part <= 2) {
             tvProgress.setText("Câu " + (currentIndex + 1) + "/" + units.size());
@@ -429,7 +452,15 @@ abstract class ListeningPartActivity extends AppCompatActivity {
         for (ListeningMockData.Item item : unit.questions) {
             addQuestionBlock(item);
         }
+        if (unitChanged) scrollContentToTop();
         maybeStartAudio();
+    }
+
+    private void scrollContentToTop() {
+        if (contentScroll == null) return;
+        contentScroll.post(() -> {
+            if (contentScroll != null) contentScroll.scrollTo(0, 0);
+        });
     }
 
     private void loadImage(String url, int token, String unitKey) {
@@ -469,7 +500,7 @@ abstract class ListeningPartActivity extends AppCompatActivity {
         ImageButton flag = block.findViewById(R.id.btnFlagQuestion);
         updateFlagIcon(flag, localDraft.isFlagged(part, item.path));
         flag.setOnClickListener(v -> {
-            if (locked || remainingTime() <= 0) return;
+            if (handleIfTimeUp() || locked) return;
             localDraft.toggleFlag(part, item.path, order);
             updateFlagIcon(flag, localDraft.isFlagged(part, item.path));
         });
@@ -509,7 +540,7 @@ abstract class ListeningPartActivity extends AppCompatActivity {
 
     private void bindOption(View block, int optionId, String path, String choice) {
         block.findViewById(optionId).setOnClickListener(v -> {
-            if (locked || remainingTime() <= 0) return;
+            if (handleIfTimeUp() || locked) return;
             answers.put(path, choice);
             localDraft.choose(part, path, choice);
             showSelection(block, choice);
@@ -539,7 +570,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     }
 
     private void move(int delta) {
-        if (locked || !loaded || units.isEmpty() || remainingTime() <= 0) return;
+        if (handleIfTimeUp()) return;
+        if (locked || !loaded || units.isEmpty()) return;
         int next = currentIndex + delta;
         if (next < 0 || next >= units.size()) return;
         currentIndex = next;
@@ -549,7 +581,14 @@ abstract class ListeningPartActivity extends AppCompatActivity {
 
     private void setAudioStatus(String text, boolean retryVisible) {
         tvAudioStatus.setText(text);
-        btnRetryAudio.setVisibility(retryVisible && !locked ? View.VISIBLE : View.GONE);
+        boolean showRetry = retryVisible && !locked && !currentUnitPlayed();
+        btnRetryAudio.setVisibility(showRetry ? View.VISIBLE : View.GONE);
+    }
+
+    private boolean currentUnitPlayed() {
+        if (localDraft == null || units.isEmpty()) return false;
+        int index = Math.max(0, Math.min(currentIndex, units.size() - 1));
+        return localDraft.isAudioPlayed(part, unitKey(units.get(index)));
     }
 
     private boolean isCurrentAudio() {
@@ -557,6 +596,7 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     }
 
     private void maybeStartAudio() {
+        if (handleIfTimeUp()) return;
         if (!loaded || locked || !started || units.isEmpty() || !imageReady) return;
         ListeningMockData.Unit unit = units.get(currentIndex);
         String key = unitKey(unit);
@@ -569,12 +609,26 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     }
 
     private void retryCurrentAudio() {
+        if (handleIfTimeUp()) return;
         if (!loaded || locked || !started || units.isEmpty()) return;
-        startAudio(units.get(currentIndex));
+        if (!currentUnitPlayed()) {
+            startAudio(units.get(currentIndex));
+            return;
+        }
+        audioProgress.setProgress(100);
+        setAudioStatus(ListeningAudioPolicy.INTERRUPTED_LOCKED_MESSAGE, false);
     }
 
     private void startAudio(ListeningMockData.Unit unit) {
+        if (handleIfTimeUp()) return;
         if (unit == null || unit.audioUrl == null || unit.audioUrl.isEmpty()) return;
+        boolean played = localDraft != null
+                && localDraft.isAudioPlayed(part, unitKey(unit));
+        if (!ListeningAudioPolicy.canStartAudio(played)) {
+            audioProgress.setProgress(100);
+            setAudioStatus(ListeningAudioPolicy.INTERRUPTED_LOCKED_MESSAGE, false);
+            return;
+        }
         audioRenderToken = renderToken;
         audioProgress.setProgress(0);
         setAudioStatus("Đang tải audio…", false);
@@ -591,6 +645,15 @@ abstract class ListeningPartActivity extends AppCompatActivity {
         return Math.max(0, sectionEndMs - System.currentTimeMillis());
     }
 
+    /** Chặn hành động sau deadline: hết giờ thì kết thúc màn và trả về true. */
+    private boolean handleIfTimeUp() {
+        if (remainingTime() <= 0) {
+            timeUp();
+            return true;
+        }
+        return false;
+    }
+
     private static String formatTime(long millis) {
         long seconds = Math.max(0, (millis + 999) / 1000);
         return String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60);
@@ -600,7 +663,7 @@ abstract class ListeningPartActivity extends AppCompatActivity {
         if (locked || isFinishing() || isDestroyed()) return;
         locked = true;
         releaseAudio();
-        localDraft.rememberPosition(part, currentIndex);
+        if (localDraft != null) localDraft.rememberPosition(part, currentIndex);
         btnPrevious.setEnabled(false);
         btnNext.setEnabled(false);
         btnRetryAudio.setVisibility(View.GONE);
@@ -668,6 +731,7 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     @Override
     protected void onStop() {
         started = false;
+        dismissExitDialog();
         if (sectionListener != null) {
             sectionListener.remove();
             sectionListener = null;
@@ -682,13 +746,19 @@ abstract class ListeningPartActivity extends AppCompatActivity {
         super.onStop();
     }
 
+    private void dismissExitDialog() {
+        if (exitDialog != null) {
+            if (exitDialog.isShowing()) exitDialog.dismiss();
+            exitDialog = null;
+        }
+    }
+
     @Override
     protected void onDestroy() {
         releaseAudio();
-        try {
-            Glide.with(this).clear(ivQuestionImage);
-        } catch (RuntimeException ignored) {
-            // Activity đã huỷ hoặc chưa có ảnh.
+        dismissExitDialog();
+        if (ivQuestionImage != null) {
+            Glide.with(getApplicationContext()).clear(ivQuestionImage);
         }
         super.onDestroy();
     }
