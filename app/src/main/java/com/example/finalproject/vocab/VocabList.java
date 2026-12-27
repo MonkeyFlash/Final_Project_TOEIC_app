@@ -108,8 +108,7 @@ public class VocabList extends AppCompatActivity {
         vocabAdapter = new VocabAdapter(
                 this,
                 listWords,
-                word -> speakWord(word),
-                (item, position) -> toggleWordLearned(item, position)
+                word -> speakWord(word)
         );
         rvVocabulary.setAdapter(vocabAdapter);
     }
@@ -191,36 +190,6 @@ public class VocabList extends AppCompatActivity {
         vocabAdapter.notifyDataSetChanged();
     }
 
-    // Đổi trạng thái Learned / Mark learned và lưu lên Firestore
-    private void toggleWordLearned(VocabularyItem item, int position) {
-        boolean oldState = item.isLearned();
-        boolean newState = !oldState;
-
-        // Cập nhật giao diện trước cho mượt
-        item.setLearned(newState);
-        vocabAdapter.notifyItemChanged(position);
-        updateProgressUI();
-
-        String statusText = newState ? "learned" : "unlearned";
-        VocabProgressHelper.saveWordProgress(
-                item.getId(),
-                topicId,
-                item.getWord(),
-                newState,
-                statusText,
-                0L,
-                (success, errorMessage) -> {
-                    if (!success) {
-                        // Nếu lưu lỗi thì trả lại trạng thái cũ
-                        item.setLearned(oldState);
-                        vocabAdapter.notifyItemChanged(position);
-                        updateProgressUI();
-                        Toast.makeText(VocabList.this, "Lỗi lưu tiến độ: " + errorMessage, Toast.LENGTH_SHORT).show();
-                    }
-                }
-        );
-    }
-
     // Phát âm từ vựng bằng TextToSpeech
     private void speakWord(String word) {
         if (tts != null && word != null && !word.isEmpty()) {
@@ -251,19 +220,18 @@ public class VocabList extends AppCompatActivity {
                 });
     }
 
-    // Tải danh sách từ đã học của người dùng và cập nhật giao diện
+    // Tải danh sách từ đã học từ SharedPreferences và cập nhật giao diện
     private void refreshLearnedProgress() {
-        VocabProgressHelper.loadLearnedIdsForTopic(topicId, learnedIds -> {
-            for (VocabularyItem item : allWords) {
-                if (item.getId() != null && learnedIds.contains(item.getId())) {
-                    item.setLearned(true);
-                } else {
-                    item.setLearned(false);
-                }
+        ArrayList<String> learnedIds = VocabProgressHelper.getLearnedIdsForTopic(this, topicId);
+        for (VocabularyItem item : allWords) {
+            if (item.getId() != null && learnedIds.contains(item.getId())) {
+                item.setLearned(true);
+            } else {
+                item.setLearned(false);
             }
-            filterWords(edtSearchWord.getText().toString());
-            updateProgressUI();
-        });
+        }
+        filterWords(edtSearchWord.getText().toString());
+        updateProgressUI();
     }
 
     // Cập nhật Progress Card và Word Count khớp với số từ đã học thực tế

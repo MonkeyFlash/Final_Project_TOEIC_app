@@ -44,7 +44,7 @@
                 android:id="@+id/tvWordProgress"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="12/60"
+                android:text="1/40"
                 android:textColor="#DCEBFF"
                 android:textSize="13sp" />
 
@@ -169,56 +169,57 @@
             android:textColor="#8798B5"
             android:textSize="14sp" />
 
-        <!-- REVIEW BUTTONS -->
+        <!-- NAVIGATION BUTTONS -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="75dp"
+            android:layout_height="56dp"
             android:orientation="horizontal">
 
-            <!-- EASY -->
+            <!-- TỪ TRƯỚC -->
             <Button
-                android:id="@+id/btnEasy"
+                android:id="@+id/btnPrev"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:layout_marginEnd="4dp"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="#DCEBFF"
+                android:minWidth="0dp"
+                android:text="← Từ trước"
+                android:textAllCaps="false"
+                android:textColor="#1764CC"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- TỪ SAU -->
+            <Button
+                android:id="@+id/btnNext"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:backgroundTint="#2585F7"
+                android:minWidth="0dp"
+                android:text="Từ sau →"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- LUYỆN TẬP NGAY (HIỆN Ở TỪ CUỐI CÙNG) -->
+            <Button
+                android:id="@+id/btnPracticeNow"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
                 android:backgroundTint="#24B58A"
                 android:minWidth="0dp"
-                android:text="✓ Easy\n3 days"
+                android:text="Luyện tập ngay"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <!-- HARD -->
-            <Button
-                android:id="@+id/btnHard"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginHorizontal="4dp"
-                android:backgroundTint="#F3A43B"
-                android:minWidth="0dp"
-                android:text="! Hard\n10–20 min"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <!-- CAN'T REMEMBER -->
-            <Button
-                android:id="@+id/btnForgot"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginStart="4dp"
-                android:backgroundTint="#F05252"
-                android:minWidth="0dp"
-                android:text="✕ Can't\nRemember\n1–5 min"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
 
         </LinearLayout>
 

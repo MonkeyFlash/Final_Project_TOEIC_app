@@ -58,20 +58,6 @@
 
                 </LinearLayout>
 
-                <!-- SEARCH -->
-                <EditText
-                    android:id="@+id/edtSearch"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_search"
-                    android:hint="Search vocabulary topics..."
-                    android:padding="12dp"
-                    android:textColor="@color/white"
-                    android:textColorHint="@color/white"
-                    android:textSize="14sp"
-                    android:singleLine="true" />
-
             </LinearLayout>
 
             <!-- TOPIC LIST -->
@@ -400,17 +386,6 @@
                         android:textSize="28sp" />
 
                 </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvEmptySearch"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:gravity="center"
-                    android:text="No matching topics found"
-                    android:textColor="#596783"
-                    android:textSize="15sp"
-                    android:visibility="gone" />
 
             </LinearLayout>
 

@@ -31,25 +31,14 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvPos"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:text="n./v."
-                android:textColor="#30466D"
-                android:textSize="14sp" />
-
-            <TextView
                 android:id="@+id/tvLearnedBadge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:background="@drawable/bg_status_new"
-                android:clickable="true"
-                android:focusable="true"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="5dp"
-                android:text="Mark learned"
+                android:text="Not learned"
                 android:textColor="#2585F7"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -77,14 +66,13 @@
     </LinearLayout>
 
     <TextView
-        android:id="@+id/btnSound"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+        android:id="@+id/btnSpeaker"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
         android:layout_marginStart="8dp"
         android:background="@drawable/bg_card_blue"
         android:gravity="center"
-        android:text="◖))"
-        android:textColor="#FFFFFF"
-        android:textSize="17sp" />
+        android:text="🔊"
+        android:textSize="22sp" />
 
 </LinearLayout>
