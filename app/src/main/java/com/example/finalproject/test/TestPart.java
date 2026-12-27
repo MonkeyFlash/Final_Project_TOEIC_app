@@ -107,21 +107,7 @@ public class TestPart extends AppCompatActivity {
 
     }
     private Class<?> getPartActivity(int part) {
-
-        switch (part) {
-
-            // case 1: return TestPart1.class;
-            // case 2: return TestPart2.class;
-            // case 3: return TestPart3.class;
-            // case 4: return TestPart4.class;
-
-            case 5: return TestPart5.class;
-
-             case 6: return TestPart6.class;
-             case 7: return TestPart7.class;
-
-            default: return null;
-        }
+        return PartActivityRouter.activityFor(part);
     }
     private void checkAttempt(int part) {
 
@@ -225,12 +211,10 @@ public class TestPart extends AppCompatActivity {
                 });
     }
     private void openPart(int part) {
-
-        isLoading = false;
-
         Class<?> activity = getPartActivity(part);
 
         if (activity == null || isFinishing() || isDestroyed()) {
+            isLoading = false;
             return;
         }
 
@@ -238,6 +222,16 @@ public class TestPart extends AppCompatActivity {
         if (part <= 4) {
 
             ListeningTimer.startTimer(this, testId);
+            long sectionEndMs = ListeningTimer.getEndTime(this, testId);
+            db.collection("users").document(FirebaseAuth.getInstance().getUid())
+                    .collection("mock_test_results").document(attemptId)
+                    .update("listeningEndMs", sectionEndMs)
+                    .addOnSuccessListener(unused -> launchPart(activity, part, sectionEndMs))
+                    .addOnFailureListener(error -> {
+                        isLoading = false;
+                        Toast.makeText(this, error.getMessage(), Toast.LENGTH_LONG).show();
+                    });
+            return;
 
         } else {
 
@@ -245,11 +239,18 @@ public class TestPart extends AppCompatActivity {
             ReadingTimer.startTimer(this, testId);
         }
 
+        launchPart(activity, part, 0);
+    }
+
+    private void launchPart(Class<?> activity, int part, long sectionEndMs) {
+        isLoading = false;
+        if (isFinishing() || isDestroyed()) return;
         Intent intent = new Intent(this, activity);
 
         intent.putExtra("testId", testId);
         intent.putExtra("attemptId", attemptId);
         intent.putExtra("part", part);
+        if (part <= 4) intent.putExtra("sectionEndMs", sectionEndMs);
 
         startActivity(intent);
     }

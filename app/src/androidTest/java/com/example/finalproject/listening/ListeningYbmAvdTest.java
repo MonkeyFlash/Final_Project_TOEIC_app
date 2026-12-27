@@ -23,6 +23,8 @@ import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
 import androidx.test.runner.lifecycle.Stage;
 
 import com.example.finalproject.R;
+import com.example.finalproject.test.TestPart;
+import com.example.finalproject.test.ListeningTimer;
 import com.example.finalproject.ui.MainActivity;
 import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.FirebaseApp;
@@ -69,8 +71,8 @@ public class ListeningYbmAvdTest {
                 .setStorageBucket("demo-listening-qa.appspot.com")
                 .build();
         FirebaseApp.initializeApp(context(), options);
-        FirebaseFirestore.getInstance().useEmulator("10.0.2.2", 18871);
-        FirebaseAuth.getInstance().useEmulator("10.0.2.2", 18872);
+        FirebaseFirestore.getInstance().useEmulator("127.0.0.1", 18871);
+        FirebaseAuth.getInstance().useEmulator("127.0.0.1", 18872);
     }
 
     @Test public void allFortyFullPartsAndRandomUseRealRepositoryAgainstLoopback() throws Exception {
@@ -209,6 +211,181 @@ public class ListeningYbmAvdTest {
                     .check(matches(withText(containsString("thiếu câu hỏi")))));
             screenshot("14-mock-t02-thieu-du-lieu");
         }
+    }
+
+    @Test public void mockHubOpensAllFourListeningPartsWithOfflineFirestoreFixture() throws Exception {
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+        String uid = Tasks.await(auth.signInAnonymously(), 15, TimeUnit.SECONDS)
+                .getUser().getUid();
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        int testId = 10;
+        String testName = String.format(Locale.ROOT, "test%02d", testId);
+        String attemptId = "entry-fixture-" + System.nanoTime();
+        seedMockListeningFixture(db, testName);
+        seedMockReadingPart5Fixture(db, testName);
+        Map<String, Object> attempt = new HashMap<>();
+        attempt.put("testId", testId);
+        attempt.put("status", "in_progress");
+        attempt.put("listeningEndMs", System.currentTimeMillis() + 45 * 60_000L);
+        for (int part = 1; part <= 7; part++) attempt.put("part" + part, null);
+        Tasks.await(db.collection("users").document(uid).collection("mock_test_results")
+                .document(attemptId).set(attempt), 15, TimeUnit.SECONDS);
+
+        int[] partViews = {R.id.itemPart1, R.id.itemPart2, R.id.itemPart3, R.id.itemPart4};
+        String[] progress = {"Câu 1/6", "Câu 1/25", "Unit 1/13", "Unit 1/10"};
+        try (ActivityScenario<TestPart> hub = ActivityScenario.launch(new Intent(context(), TestPart.class)
+                .putExtra("testId", testId))) {
+            for (int part = 1; part <= 4; part++) {
+                final String expectedProgress = progress[part - 1];
+                final int expectedPart = part;
+                onView(withId(partViews[part - 1])).perform(click());
+                onView(withText(containsString("Part " + part + " · Listening")))
+                        .check(matches(isDisplayed()));
+                await(15_000, () -> {
+                    AtomicReference<String> visibleState = new AtomicReference<>("no resumed activity");
+                    InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+                        java.util.Collection<Activity> resumed = ActivityLifecycleMonitorRegistry.getInstance()
+                                .getActivitiesInStage(Stage.RESUMED);
+                        if (!resumed.isEmpty()) {
+                            Activity active = resumed.iterator().next();
+                            android.widget.TextView progressView = active.findViewById(R.id.tvProgress);
+                            android.widget.TextView stateView = active.findViewById(R.id.tvStateMessage);
+                            visibleState.set(active.getClass().getSimpleName() + " progress="
+                                    + (progressView == null ? "missing" : progressView.getText())
+                                    + " state=" + (stateView == null ? "missing" : stateView.getText()));
+                        }
+                    });
+                    assertTrue("Expected loaded fixture for Part " + expectedPart + ": " + visibleState.get(),
+                            visibleState.get().contains("progress=" + expectedProgress));
+                });
+                DocumentSnapshot activeAttempt = Tasks.await(db.collection("users").document(uid)
+                        .collection("mock_test_results").document(attemptId).get(Source.SERVER),
+                        15, TimeUnit.SECONDS);
+                Long persistedDeadline = activeAttempt.getLong("listeningEndMs");
+                assertNotNull("Listening deadline must be attached to the attempt", persistedDeadline);
+                AtomicReference<Long> launchedDeadline = new AtomicReference<>(0L);
+                InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+                    Activity active = ActivityLifecycleMonitorRegistry.getInstance()
+                            .getActivitiesInStage(Stage.RESUMED).iterator().next();
+                    launchedDeadline.set(active.getIntent().getLongExtra("sectionEndMs", 0));
+                });
+                assertEquals("Activity timer and remote guard must share one deadline",
+                        persistedDeadline, launchedDeadline.get());
+                onView(withId(R.id.tvTimer)).check(matches(not(withText("00:00"))));
+                InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+                    Activity active = ActivityLifecycleMonitorRegistry.getInstance()
+                            .getActivitiesInStage(Stage.RESUMED).iterator().next();
+                    android.widget.LinearLayout questions = active.findViewById(R.id.questionContainer);
+                    questions.getChildAt(0).findViewById(R.id.optionA).performClick();
+                });
+                onView(withId(R.id.btnBack)).perform(click());
+                onView(withText("Thoát"))
+                        .inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
+                onView(withId(partViews[part - 1])).check(matches(isDisplayed()));
+                boolean savedPartAnswer = false;
+                for (String key : context().getSharedPreferences("reading_draft_" + uid + "_" + attemptId,
+                        Context.MODE_PRIVATE).getAll().keySet()) {
+                    if (key.startsWith(part + ":mock_tests/test10/part")) savedPartAnswer = true;
+                }
+                assertTrue("Part " + part + " answer should survive return to the hub", savedPartAnswer);
+            }
+            onView(withId(R.id.itemPart5)).perform(click());
+            await(15_000, () -> onView(withId(R.id.tvQuestionNumber))
+                    .check(matches(withText("Question 1/30"))));
+            onView(withId(R.id.tvTimer)).check(matches(not(withText("00:00"))));
+            onView(withId(R.id.btnBack)).perform(click());
+            onView(withText("Tiếp tục làm bài"))
+                    .inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
+        }
+    }
+
+    @Test public void expiredListeningDeadlineBlocksPartLaunchFromHub() throws Exception {
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+        String uid = Tasks.await(auth.signInAnonymously(), 15, TimeUnit.SECONDS)
+                .getUser().getUid();
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        int testId = 9;
+        String attemptId = "expired-listening-" + System.nanoTime();
+        long deadline = System.currentTimeMillis() - 1_000;
+        context().getSharedPreferences("ListeningTimer", Context.MODE_PRIVATE).edit()
+                .putLong("endTime_" + testId, deadline).commit();
+        Map<String, Object> attempt = new HashMap<>();
+        attempt.put("testId", testId);
+        attempt.put("status", "in_progress");
+        attempt.put("listeningEndMs", deadline);
+        for (int part = 1; part <= 7; part++) attempt.put("part" + part, null);
+        Tasks.await(db.collection("users").document(uid).collection("mock_test_results")
+                .document(attemptId).set(attempt), 15, TimeUnit.SECONDS);
+
+        try (ActivityScenario<TestPart> hub = ActivityScenario.launch(new Intent(context(), TestPart.class)
+                .putExtra("testId", testId))) {
+            onView(withId(R.id.itemPart1)).perform(click());
+            await(10_000, () -> onView(withId(R.id.tvListeningTimer)).check(matches(isDisplayed())));
+            DocumentSnapshot saved = Tasks.await(db.collection("users").document(uid)
+                    .collection("mock_test_results").document(attemptId).get(Source.SERVER),
+                    15, TimeUnit.SECONDS);
+            assertEquals("Expired local timer deadline must remain the attempt guard",
+                    Long.valueOf(deadline), saved.getLong("listeningEndMs"));
+        } finally {
+            ListeningTimer.resetTimer(context(), testId);
+        }
+    }
+
+    private static void seedMockReadingPart5Fixture(FirebaseFirestore db, String testName) throws Exception {
+        com.google.firebase.firestore.WriteBatch batch = db.batch();
+        for (int number = 101; number <= 130; number++) {
+            Map<String, Object> question = new HashMap<>();
+            question.put("questionNumber", number);
+            question.put("question", "Offline Reading fixture question " + number);
+            question.put("optionA", "Reading A");
+            question.put("optionB", "Reading B");
+            question.put("optionC", "Reading C");
+            question.put("optionD", "Reading D");
+            question.put("correctAnswer", "A");
+            batch.set(db.collection("mock_tests").document(testName).collection("part05")
+                    .document("q" + number), question);
+        }
+        Tasks.await(batch.commit(), 20, TimeUnit.SECONDS);
+    }
+
+    private static void seedMockListeningFixture(FirebaseFirestore db, String testName) throws Exception {
+        com.google.firebase.firestore.WriteBatch batch = db.batch();
+        for (int part = 1; part <= 4; part++) {
+            int first = new int[]{0, 1, 7, 32, 71}[part];
+            int units = new int[]{0, 6, 25, 13, 10}[part];
+            int questionsPerUnit = part <= 2 ? 1 : 3;
+            for (int unitIndex = 0; unitIndex < units; unitIndex++) {
+                int firstQuestion = first + unitIndex * questionsPerUnit;
+                String unitId = "q" + firstQuestion;
+                DocumentReference parent = db.collection("mock_tests").document(testName)
+                        .collection(String.format(Locale.ROOT, "part%02d", part)).document(unitId);
+                Map<String, Object> unit = listeningFixtureFields(part, firstQuestion);
+                if (part == 1) unit.put("imageUrl", "https://127.0.0.1:1/image");
+                batch.set(parent, unit);
+                if (part >= 3) {
+                    for (int offset = 0; offset < 3; offset++) {
+                        int question = firstQuestion + offset;
+                        batch.set(parent.collection("questions").document("q" + question),
+                                listeningFixtureFields(part, question));
+                    }
+                }
+            }
+        }
+        Tasks.await(batch.commit(), 20, TimeUnit.SECONDS);
+    }
+
+    private static Map<String, Object> listeningFixtureFields(int part, int questionNumber) {
+        Map<String, Object> fields = new HashMap<>();
+        fields.put("part", part);
+        fields.put("audioUrl", "https://127.0.0.1:1/audio");
+        fields.put("questionNumber", questionNumber);
+        fields.put("question", "Offline fixture question " + questionNumber);
+        fields.put("correctAnswer", "A");
+        fields.put("optionA", "Fixture A");
+        fields.put("optionB", "Fixture B");
+        fields.put("optionC", "Fixture C");
+        if (part != 2) fields.put("optionD", "Fixture D");
+        return fields;
     }
 
     @Test public void countdownSwipeRotationSubmitFiltersReviewAndRetry() throws Exception {
