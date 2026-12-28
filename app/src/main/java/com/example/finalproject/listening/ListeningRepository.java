@@ -197,7 +197,7 @@ public class ListeningRepository {
         }
         List<ListeningCatalogEntry> candidates = new ArrayList<>(catalog.entries);
         Collections.shuffle(candidates, random);
-        fillAttempt(catalog.part, count, candidates, 0, new ArrayList<>(), new HashSet<>(), callback);
+        fillAttempt(catalog.part, count, candidates, 0, new ArrayList<>(), new HashSet<>(), true, callback);
     }
 
     void loadMulti(int[] counts, Random random, AttemptCallback callback) {
@@ -231,7 +231,7 @@ public class ListeningRepository {
             public void loaded(Catalog catalog) {
                 List<ListeningCatalogEntry> candidates = new ArrayList<>(catalog.entries);
                 Collections.shuffle(candidates, random);
-                fillAttempt(part, counts[part], candidates, 0, new ArrayList<>(), audioPaths,
+                fillAttempt(part, counts[part], candidates, 0, new ArrayList<>(), audioPaths, false,
                         new AttemptCallback() {
                             public void loaded(ListeningAttempt attempt) {
                                 for (int i = 0; i < attempt.unitCount(); i++) units.add(attempt.unit(i));
@@ -267,15 +267,17 @@ public class ListeningRepository {
                 return;
             }
         }
-        fillAttempt(catalog.part, count, selected, 0, new ArrayList<>(), null, callback);
+        fillAttempt(catalog.part, count, selected, 0, new ArrayList<>(), null, false, callback);
     }
 
     private void fillAttempt(int part, int count, List<ListeningCatalogEntry> candidates, int offset,
-                            List<ListeningSession> units, Set<String> audioPaths, AttemptCallback callback) {
+                            List<ListeningSession> units, Set<String> audioPaths, boolean allowPartial,
+                            AttemptCallback callback) {
         int remaining = count - units.size();
         if (remaining == 0 || offset == candidates.size()) {
-            if (remaining > 0) callback.failed(R.string.listening_insufficient_questions);
-            else {
+            if (remaining > 0 && (!allowPartial || units.isEmpty())) {
+                callback.failed(R.string.listening_insufficient_questions);
+            } else {
                 ListeningAttempt attempt = new ListeningAttempt(part, units);
                 if (attempt.isValid()) callback.loaded(attempt);
                 else callback.failed(R.string.listening_invalid_unit);
@@ -294,7 +296,7 @@ public class ListeningRepository {
                     units.add(unit);
                 }
             }
-            fillAttempt(part, count, candidates, end, units, audioPaths, callback);
+            fillAttempt(part, count, candidates, end, units, audioPaths, allowPartial, callback);
         }).addOnFailureListener(error -> callback.failed(loadErrorResource(error)));
     }
 
