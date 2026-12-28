@@ -386,6 +386,70 @@ public class ListeningYbmAvdTest {
         }
     }
 
+    @Test public void mockListeningPartOneAndTwoHideFixtureTextAndKeepAnswerDrafts() throws Exception {
+        String uid = Tasks.await(FirebaseAuth.getInstance().signInAnonymously(), 15, TimeUnit.SECONDS)
+                .getUser().getUid();
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        int testId = 18;
+        String testName = String.format(Locale.ROOT, "test%02d", testId);
+        String attemptId = "mock-textless-" + System.nanoTime();
+        seedMockListeningFixture(db, testName);
+        long deadline = System.currentTimeMillis() + 45 * 60_000L;
+        Map<String, Object> attempt = new HashMap<>();
+        attempt.put("testId", testId);
+        attempt.put("status", "in_progress");
+        attempt.put("listeningEndMs", deadline);
+        for (int part = 1; part <= 7; part++) attempt.put("part" + part, null);
+        Tasks.await(db.collection("users").document(uid).collection("mock_test_results")
+                .document(attemptId).set(attempt), 15, TimeUnit.SECONDS);
+
+        int[] parts = {1, 2};
+        Class<?>[] activities = {com.example.finalproject.test.TestPart1.class,
+                com.example.finalproject.test.TestPart2.class};
+        int[] options = {R.id.optionA, R.id.optionB};
+        for (int i = 0; i < parts.length; i++) {
+            int part = parts[i];
+            int optionId = options[i];
+            Intent intent = new Intent(context(), activities[i])
+                    .putExtra("testId", testId)
+                    .putExtra("attemptId", attemptId)
+                    .putExtra("sectionEndMs", deadline);
+            try (ActivityScenario<?> scenario = ActivityScenario.launch(intent)) {
+                await(15_000, () -> onView(withId(R.id.tvProgress))
+                        .check(matches(withText(part == 1 ? "Câu 1/6" : "Câu 1/25"))));
+                InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+                    Activity active = ActivityLifecycleMonitorRegistry.getInstance()
+                            .getActivitiesInStage(Stage.RESUMED).iterator().next();
+                    android.widget.LinearLayout questions = active.findViewById(R.id.questionContainer);
+                    android.view.View block = questions.getChildAt(0);
+                    assertEquals(android.view.View.GONE,
+                            block.findViewById(R.id.tvQuestion).getVisibility());
+                    int[] answerTextIds = {R.id.tvAnswerA, R.id.tvAnswerB, R.id.tvAnswerC, R.id.tvAnswerD};
+                    for (int answerTextId : answerTextIds) {
+                        assertEquals("Fixture answer text must never be shown in Part " + part,
+                                android.view.View.GONE,
+                                block.findViewById(answerTextId).getVisibility());
+                    }
+                    assertEquals("Part 1 image area visibility", part == 1
+                                    ? android.view.View.VISIBLE : android.view.View.GONE,
+                            active.findViewById(R.id.ivQuestionImage).getVisibility());
+                    assertEquals("A choice remains visible", android.view.View.VISIBLE,
+                            block.findViewById(R.id.optionA).getVisibility());
+                    block.findViewById(optionId).performClick();
+                });
+                screenshot("mock-part" + part + "-letters-only");
+                String expectedChoice = part == 1 ? "A" : "B";
+                boolean savedChoice = false;
+                for (Object value : context().getSharedPreferences(
+                        "reading_draft_" + uid + "_" + attemptId, Context.MODE_PRIVATE)
+                        .getAll().values()) {
+                    if (expectedChoice.equals(value)) savedChoice = true;
+                }
+                assertTrue("Part " + part + " answer choice must be saved locally", savedChoice);
+            }
+        }
+    }
+
     @Test public void expiredListeningDeadlineBlocksPartLaunchFromHub() throws Exception {
         FirebaseAuth auth = FirebaseAuth.getInstance();
         String uid = Tasks.await(auth.signInAnonymously(), 15, TimeUnit.SECONDS)
