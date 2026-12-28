@@ -180,7 +180,11 @@ public class ListeningLearn extends AppCompatActivity {
         play.setOnClickListener(v -> {
             if (canPlay()) audio.toggle();
         });
+        findViewById(R.id.btnReviewPlayAudio).setOnClickListener(v -> {
+            if (review && canPlay()) audio.replay();
+        });
         findViewById(R.id.btnReplay).setVisibility(replayAllowed ? View.VISIBLE : View.GONE);
+        findViewById(R.id.listeningReplayControls).setVisibility(replayAllowed || review ? View.VISIBLE : View.GONE);
         findViewById(R.id.btnReplay).setOnClickListener(v -> {
             if (canPlay() && replayAllowed) audio.replay();
         });
@@ -227,6 +231,8 @@ public class ListeningLearn extends AppCompatActivity {
         });
         findViewById(R.id.btnSubmit).setOnClickListener(v -> confirmSubmit());
         findViewById(R.id.btnBack).setOnClickListener(v -> leave());
+        findViewById(R.id.btnBack).setContentDescription(getString(review
+                ? R.string.listening_back_to_results : R.string.listening_back));
         findViewById(R.id.btnTranscript).setOnClickListener(v -> {
             transcriptOpen = !transcriptOpen;
             displayReview();
@@ -254,6 +260,9 @@ public class ListeningLearn extends AppCompatActivity {
         play.setText(playing ? "Ⅱ" : "▶");
         play.setContentDescription(playing ? getString(R.string.listening_pause_audio) : getString(R.string.listening_play_audio));
         play.setEnabled(canPlay());
+        View reviewPlay = findViewById(R.id.btnReviewPlayAudio);
+        reviewPlay.setVisibility(review ? View.VISIBLE : View.GONE);
+        reviewPlay.setEnabled(canPlay());
         seek.setEnabled(canPlay() && replayAllowed);
         findViewById(R.id.btnReplay).setEnabled(canPlay() && replayAllowed);
         findViewById(R.id.btnSpeed).setEnabled(ready);
@@ -463,6 +472,11 @@ public class ListeningLearn extends AppCompatActivity {
         if (test > 0) position += getString(R.string.listening_with_test_number, test);
         if (q.questionNumber > 0) position += getString(R.string.listening_original_number, q.questionNumber);
         ((TextView) findViewById(R.id.tvQuestionNumber)).setText(position);
+        TextView reviewPlay = findViewById(R.id.btnReviewPlayAudio);
+        reviewPlay.setText(currentPart() >= 3 ? R.string.listening_review_play_group
+                : R.string.listening_review_play_question);
+        reviewPlay.setContentDescription(getString(currentPart() >= 3
+                ? R.string.listening_review_play_group : R.string.listening_review_play_question));
         ((TextView) findViewById(R.id.tvListeningQuestion)).setText(currentPart() >= 3 ? q.question
                 : currentPart() == 1 ? getString(R.string.listening_prompt_p1) : getString(R.string.listening_prompt_p2));
         for (int i = 0; i < optionIds.length; i++) {
@@ -482,6 +496,8 @@ public class ListeningLearn extends AppCompatActivity {
         previous.setText(crossesPart(previousIndex) ? R.string.listening_previous_part
                 : crossesSegment(previousIndex) ? R.string.listening_previous_passage
                 : R.string.listening_previous_question);
+        previous.setTextColor(getColor(previous.isEnabled() ? R.color.listening_field_text
+                : R.color.listening_muted_text));
         int nextIndex = adjacent(1);
         boolean canAdvance = nextIndex >= 0;
         TextView next = findViewById(R.id.btnListeningNext);
@@ -491,12 +507,12 @@ public class ListeningLearn extends AppCompatActivity {
                 : crossesPart(nextIndex) ? R.string.listening_next_part
                 : crossesSegment(nextIndex) ? R.string.listening_next_passage
                 : R.string.listening_next_question);
-        next.setBackgroundResource(last ? R.drawable.bg_listening_button_blue : 0);
-        next.setTextColor(getColor(last ? R.color.listening_on_button
-                : next.isEnabled() ? R.color.listening_text : R.color.listening_muted_text));
+        next.setBackgroundResource(next.isEnabled() ? R.drawable.bg_button_blue : R.drawable.bg_white_card);
+        next.setTextColor(getColor(next.isEnabled() ? R.color.listening_on_button
+                : R.color.listening_muted_text));
         TextView submit = findViewById(R.id.btnSubmit);
         submit.setText(getString(R.string.listening_back_to_results));
-        submit.setVisibility(review ? View.VISIBLE : View.GONE);
+        submit.setVisibility(View.GONE);
         findViewById(R.id.listeningExplanation).setVisibility(review ? View.VISIBLE : View.GONE);
         if (review) displayReview();
     }

@@ -33,7 +33,7 @@ public class ListeningList extends AppCompatActivity {
         // Mixed and full practice remain implemented, but are hidden from the approved entry menu.
 
         LinearLayout structure = findViewById(R.id.b5Structure);
-        structure.setBackgroundResource(R.drawable.b5_card);
+        structure.setBackgroundResource(R.drawable.bg_white_card);
         structure.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
         structure.addView(ui.text(getString(R.string.listening_structure), 13, R.color.b5_text, true));
         LinearLayout meter = new LinearLayout(this);
@@ -53,7 +53,7 @@ public class ListeningList extends AppCompatActivity {
         }
 
         LinearLayout statsRow = findViewById(R.id.b5Stats);
-        statsRow.setBackgroundResource(R.drawable.b5_card);
+        statsRow.setBackgroundResource(R.drawable.bg_white_card);
         statsRow.setElevation(ui.dp(2));
         LinearLayout.LayoutParams statsSpace = (LinearLayout.LayoutParams) statsRow.getLayoutParams();
         statsSpace.topMargin = ui.dp(12);
@@ -80,7 +80,7 @@ public class ListeningList extends AppCompatActivity {
                          int icon, String title, String detail, Runnable action) {
         LinearLayout row = ui.card(palette, icon, null, title, detail, 81);
         row.setId(id);
-        row.setBackgroundResource(R.drawable.b5_card);
+        row.setBackgroundResource(R.drawable.bg_white_card);
         ui.arrow(row);
         ui.interaction(row);
         row.setOnClickListener(v -> action.run());

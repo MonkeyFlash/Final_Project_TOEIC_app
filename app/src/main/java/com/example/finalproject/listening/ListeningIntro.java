@@ -54,7 +54,7 @@ public class ListeningIntro extends AppCompatActivity {
         replay.setChecked(state == null || state.getBoolean(EXTRA_REPLAY, true));
         ui.setHeader(getString(R.string.listening_part_heading, part), R.string.listening_part_details);
         LinearLayout banner = findViewById(R.id.b5PartBanner);
-        banner.setBackgroundResource(R.drawable.b5_card);
+        banner.setBackgroundResource(R.drawable.bg_white_card);
         banner.addView(ui.partCard(part, 61));
 
         bindInfo(ui);
@@ -96,8 +96,9 @@ public class ListeningIntro extends AppCompatActivity {
     }
 
     private void configurePanel(LinearLayout panel, ListeningSetupUi ui) {
-        panel.setBackgroundResource(R.drawable.b5_card);
-        panel.setPadding(ui.dp(11), ui.dp(10), ui.dp(11), ui.dp(8));
+        panel.setBackgroundResource(R.drawable.bg_white_card);
+        panel.setElevation(ui.dp(2));
+        panel.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(10));
     }
 
     private void addTests(ListeningSetupUi ui) {

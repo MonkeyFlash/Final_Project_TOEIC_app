@@ -99,6 +99,17 @@ final class ListeningSetupUi {
         TextView description = activity.findViewById(R.id.practiceHeaderSubtitle);
         description.setText(subtitle);
         description.setVisibility(View.VISIBLE);
+        View header = activity.findViewById(R.id.practiceHeader);
+        ViewGroup.LayoutParams headerParams = header.getLayoutParams();
+        boolean picker = activity.findViewById(R.id.b5PartRows) != null;
+        boolean setup = activity.findViewById(R.id.btnStartListening) != null;
+        int headerHeight = picker ? 155 : setup ? 56 : 110;
+        if (setup) description.setVisibility(View.GONE);
+        headerParams.height = dp(headerHeight);
+        header.setLayoutParams(headerParams);
+        TextView titleView = activity.findViewById(R.id.practiceHeaderTitle);
+        titleView.setTextSize(picker ? 23 : setup ? 16 : 17);
+        if (!setup) description.setTextSize(picker ? 16 : 14);
     }
 
     static String partTitle(android.content.Context context, int part) {
@@ -170,27 +181,38 @@ final class ListeningSetupUi {
         LinearLayout row = new LinearLayout(activity);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(dp(height));
-        row.setPadding(dp(12), dp(10), dp(12), dp(10));
+        row.setPadding(dp(12), dp(12), dp(12), dp(12));
         row.setElevation(dp(2));
         LinearLayout badge = vertical();
         badge.setGravity(Gravity.CENTER);
-        badge.setBackground(fill(PART_TINT[palette], 13));
-        row.addView(badge, new LinearLayout.LayoutParams(dp(56), dp(56)));
+        badge.setBackground(eyebrow == null ? fill(PART_TINT[palette], 13) : fill(PART_COLOR[palette], 13));
+        row.addView(badge, new LinearLayout.LayoutParams(dp(eyebrow == null ? 56 : 75),
+                dp(eyebrow == null ? 56 : 100)));
         if (eyebrow != null) {
-            TextView label = text(eyebrow, 10, PART_COLOR[palette], true);
+            TextView label = text("PART", 14, android.R.color.white, true);
             label.setGravity(Gravity.CENTER);
             badge.addView(label);
+            TextView number = text(String.valueOf(palette + 1), 32, android.R.color.white, true);
+            number.setGravity(Gravity.CENTER);
+            badge.addView(number);
+            ImageView illustration = new ImageView(activity);
+            illustration.setImageResource(icon);
+            illustration.setColorFilter(activity.getColor(PART_COLOR[palette]));
+            illustration.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            LinearLayout.LayoutParams iconSpace = new LinearLayout.LayoutParams(dp(35), dp(35));
+            iconSpace.setMarginStart(dp(12));
+            row.addView(illustration, iconSpace);
+        } else {
+            ImageView illustration = new ImageView(activity);
+            illustration.setImageResource(icon);
+            illustration.setColorFilter(activity.getColor(PART_COLOR[palette]));
+            illustration.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            badge.addView(illustration, new LinearLayout.LayoutParams(dp(28), dp(28)));
         }
-        ImageView illustration = new ImageView(activity);
-        illustration.setImageResource(icon);
-        illustration.setColorFilter(activity.getColor(PART_COLOR[palette]));
-        illustration.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        int iconSize = dp(eyebrow == null ? 28 : 24);
-        badge.addView(illustration, new LinearLayout.LayoutParams(iconSize, iconSize));
 
         LinearLayout copy = vertical();
         LinearLayout.LayoutParams space = new LinearLayout.LayoutParams(0, -2, 1);
-        space.setMarginStart(dp(12));
+        space.setMarginStart(dp(eyebrow == null ? 12 : 16));
         row.addView(copy, space);
         copy.addView(text(title, 16, R.color.b5_text, true));
         copy.addView(text(detail, 12, R.color.b5_muted, false));

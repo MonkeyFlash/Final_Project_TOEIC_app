@@ -24,34 +24,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- QUESTION NUMBER + BOOKMARK -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="38dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/tvQuestionNumber"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text=""
-                    android:textColor="@color/listening_text"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <ImageView
-                    android:id="@+id/btnBookmark"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:padding="4dp"
-                    android:src="@android:drawable/btn_star_big_off"
-                    android:contentDescription="@string/listening_bookmark"
-                android:visibility="gone" />
-
-            </LinearLayout>
-
             <!-- QUESTION IMAGE -->
             <ImageView
                 android:id="@+id/imgListening"
@@ -74,7 +46,7 @@
             <!-- AUDIO PLAYER CARD -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="116dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/bg_listening_card"
                 android:orientation="vertical"
@@ -139,8 +111,9 @@
 
                 <!-- REPLAY + SPEED -->
                 <LinearLayout
+                    android:id="@+id/listeningReplayControls"
                     android:layout_width="match_parent"
-                    android:layout_height="42dp"
+                    android:layout_height="32dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingHorizontal="4dp">
@@ -188,224 +161,261 @@
             <TextView
                 android:id="@+id/btnRetryAudio"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="54dp"
                 android:gravity="center_vertical"
                 android:text="@string/listening_retry_audio"
                 android:textColor="@color/listening_accent"
                 android:visibility="gone" />
-            <TextView
-                android:id="@+id/tvListeningQuestion"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="8dp"
-                android:textColor="@color/listening_text"
-                android:textSize="17sp" />
-
-            <!-- ANSWER OPTIONS -->
             <LinearLayout
-                android:id="@+id/layoutAnswers"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:orientation="vertical">
-
-                <!-- OPTION A -->
-                <LinearLayout
-                    android:id="@+id/optionA"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="7dp"
-                    android:background="@drawable/bg_listening_answer_option"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="10dp"
-                android:minHeight="52dp">
-
-                    <androidx.appcompat.widget.AppCompatRadioButton
-                        android:id="@+id/rbA"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:clickable="false"
-                        android:focusable="false"
-                        app:buttonTint="@color/listening_choice" />
-
-                    <TextView
-                        android:layout_width="25dp"
-                        android:layout_height="wrap_content"
-                        android:text="A"
-                        android:textColor="@color/listening_text"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvAnswerA"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text=""
-                        android:textColor="@color/listening_text"
-                        android:textSize="13sp" />
-
-                </LinearLayout>
-
-                <!-- OPTION B -->
-                <LinearLayout
-                    android:id="@+id/optionB"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="7dp"
-                    android:background="@drawable/bg_listening_answer_option"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="10dp"
-                android:minHeight="52dp">
-
-                    <androidx.appcompat.widget.AppCompatRadioButton
-                        android:id="@+id/rbB"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:clickable="false"
-                        android:focusable="false"
-                        app:buttonTint="@color/listening_choice" />
-
-                    <TextView
-                        android:layout_width="25dp"
-                        android:layout_height="wrap_content"
-                        android:text="B"
-                        android:textColor="@color/listening_text"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvAnswerB"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text=""
-                        android:textColor="@color/listening_text"
-                        android:textSize="13sp" />
-
-                </LinearLayout>
-
-                <!-- OPTION C -->
-                <LinearLayout
-                    android:id="@+id/optionC"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="7dp"
-                    android:background="@drawable/bg_listening_answer_option"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="10dp"
-                android:minHeight="52dp">
-
-                    <androidx.appcompat.widget.AppCompatRadioButton
-                        android:id="@+id/rbC"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:clickable="false"
-                        android:focusable="false"
-                        app:buttonTint="@color/listening_choice" />
-
-                    <TextView
-                        android:layout_width="25dp"
-                        android:layout_height="wrap_content"
-                        android:text="C"
-                        android:textColor="@color/listening_text"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvAnswerC"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text=""
-                        android:textColor="@color/listening_text"
-                        android:textSize="13sp" />
-
-                </LinearLayout>
-
-                <!-- OPTION D -->
-                <LinearLayout
-                    android:id="@+id/optionD"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="7dp"
-                    android:background="@drawable/bg_listening_answer_option"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="10dp"
-                android:minHeight="52dp">
-
-                    <androidx.appcompat.widget.AppCompatRadioButton
-                        android:id="@+id/rbD"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:clickable="false"
-                        android:focusable="false"
-                        app:buttonTint="@color/listening_choice" />
-
-                    <TextView
-                        android:layout_width="25dp"
-                        android:layout_height="wrap_content"
-                        android:text="D"
-                        android:textColor="@color/listening_text"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvAnswerD"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text=""
-                        android:textColor="@color/listening_text"
-                        android:textSize="13sp" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/listeningExplanation"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/bg_listening_explanation"
-                android:padding="12dp"
                 android:layout_marginTop="12dp"
-                android:visibility="gone">
+                android:background="@drawable/bg_white_card"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="14dp">
+
                 <TextView
-                    android:id="@+id/tvListeningExplanation"
+                    android:id="@+id/tvQuestionNumber"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:textColor="@color/listening_muted_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvListeningQuestion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="0dp"
                     android:textColor="@color/listening_text"
-                    android:textSize="14sp" />
-                <Button
-                    android:id="@+id/btnTranscript"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnReviewPlayAudio"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_primary_button"
+                    android:text="@string/listening_review_play_audio"
                     android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
                     android:visibility="gone" />
-                <TextView
-                    android:id="@+id/tvTranscript"
+
+                <!-- ANSWER OPTIONS -->
+                <LinearLayout
+                    android:id="@+id/layoutAnswers"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/listening_text"
-                    android:visibility="gone" />
-                <Button
-                    android:id="@+id/btnTranslation"
+                    android:layout_marginTop="18dp"
+                    android:orientation="vertical">
+
+                    <!-- OPTION A -->
+                    <LinearLayout
+                        android:id="@+id/optionA"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:background="@drawable/bg_listening_answer_option"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="10dp"
+                        android:minHeight="45dp">
+
+                        <androidx.appcompat.widget.AppCompatRadioButton
+                            android:id="@+id/rbA"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:clickable="false"
+                            android:focusable="false"
+                            app:buttonTint="@color/listening_choice" />
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="wrap_content"
+                            android:text="A"
+                            android:textColor="@color/listening_text"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvAnswerA"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text=""
+                            android:textColor="@color/listening_text"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                    <!-- OPTION B -->
+                    <LinearLayout
+                        android:id="@+id/optionB"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:background="@drawable/bg_listening_answer_option"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="10dp"
+                        android:minHeight="45dp">
+
+                        <androidx.appcompat.widget.AppCompatRadioButton
+                            android:id="@+id/rbB"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:clickable="false"
+                            android:focusable="false"
+                            app:buttonTint="@color/listening_choice" />
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="wrap_content"
+                            android:text="B"
+                            android:textColor="@color/listening_text"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvAnswerB"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text=""
+                            android:textColor="@color/listening_text"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                    <!-- OPTION C -->
+                    <LinearLayout
+                        android:id="@+id/optionC"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:background="@drawable/bg_listening_answer_option"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="10dp"
+                        android:minHeight="45dp">
+
+                        <androidx.appcompat.widget.AppCompatRadioButton
+                            android:id="@+id/rbC"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:clickable="false"
+                            android:focusable="false"
+                            app:buttonTint="@color/listening_choice" />
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="wrap_content"
+                            android:text="C"
+                            android:textColor="@color/listening_text"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvAnswerC"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text=""
+                            android:textColor="@color/listening_text"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                    <!-- OPTION D -->
+                    <LinearLayout
+                        android:id="@+id/optionD"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="7dp"
+                        android:background="@drawable/bg_listening_answer_option"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="10dp"
+                        android:minHeight="45dp">
+
+                        <androidx.appcompat.widget.AppCompatRadioButton
+                            android:id="@+id/rbD"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:clickable="false"
+                            android:focusable="false"
+                            app:buttonTint="@color/listening_choice" />
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="wrap_content"
+                            android:text="D"
+                            android:textColor="@color/listening_text"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvAnswerD"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text=""
+                            android:textColor="@color/listening_text"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/listeningExplanation"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textAllCaps="false"
-                    android:visibility="gone" />
-                <TextView
-                    android:id="@+id/tvTranslation"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/listening_text"
-                    android:visibility="gone" />
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_listening_explanation"
+                    android:padding="12dp"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone">
+                    <TextView
+                        android:id="@+id/tvListeningExplanation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/listening_text"
+                        android:textSize="14sp" />
+                    <Button
+                        android:id="@+id/btnTranscript"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAllCaps="false"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/tvTranscript"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/listening_text"
+                        android:visibility="gone" />
+                    <Button
+                        android:id="@+id/btnTranslation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAllCaps="false"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/tvTranslation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/listening_text"
+                        android:visibility="gone" />
+                </LinearLayout>
             </LinearLayout>
 
         </LinearLayout>
@@ -444,7 +454,7 @@
     <LinearLayout
         android:id="@+id/listeningNavigation"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="76dp"
         android:orientation="vertical"
         android:gravity="center"
         android:paddingHorizontal="16dp"
@@ -458,25 +468,34 @@
             <TextView
                 android:id="@+id/btnListeningPrevious"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="54dp"
                 android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_white_card"
                 android:gravity="center"
                 android:text="@string/listening_previous_question"
-                android:textColor="@color/listening_field_text" />
+                android:textColor="@color/listening_field_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
             <TextView
                 android:id="@+id/btnListeningNext"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="54dp"
                 android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_button_blue"
                 android:gravity="center"
                 android:text="@string/listening_next_question"
-                android:textColor="@color/listening_text" />
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/btnSubmit"
             android:layout_width="match_parent"
             android:layout_height="54dp"
+            android:layout_marginTop="6dp"
             android:background="@drawable/bg_listening_button_blue"
             android:gravity="center"
             android:text="@string/listening_submit"

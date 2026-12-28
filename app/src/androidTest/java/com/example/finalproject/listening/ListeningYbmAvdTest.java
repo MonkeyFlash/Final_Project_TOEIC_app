@@ -418,7 +418,7 @@ public class ListeningYbmAvdTest {
         return fields;
     }
 
-    @Test public void countdownSwipeRotationSubmitFiltersReviewAndRetry() throws Exception {
+    @Test public void countdownSwipeRotationSubmitAndReview() throws Exception {
         FirebaseAuth.getInstance().signOut();
         Context context = context();
         SharedPreferences stats = context.getSharedPreferences("ListeningStats", Context.MODE_PRIVATE);
@@ -462,22 +462,14 @@ public class ListeningYbmAvdTest {
             onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withText("Submit")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
         }
-        onView(withId(R.id.listeningResultDetails)).check(matches(withText("Correct 4 · Incorrect 1 · Blank 1")));
-        selectResultFilter(R.id.filterListeningCorrect);
-        onView(withContentDescription("Question 1 · Correct")).check(matches(isDisplayed()));
-        selectResultFilter(R.id.filterListeningBlank);
-        onView(withContentDescription("Question 3 · Blank")).check(matches(isDisplayed()));
-        selectResultFilter(R.id.filterListeningAll);
-        onView(withContentDescription("Question 2 · Incorrect")).check(matches(isDisplayed()));
-        selectResultFilter(R.id.filterListeningWrong);
-        rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
-        rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-        onView(withId(R.id.filterListeningWrong)).check(matches(isSelected()));
-        screenshot("05-ket-qua-loc");
-        onView(withContentDescription("Question 2 · Incorrect")).perform(scrollTo(), click());
-        onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
+        onView(withId(R.id.listeningResultCorrect)).check(matches(withText(containsString("4"))));
+        onView(withId(R.id.listeningResultWrong)).check(matches(withText(containsString("1"))));
+        onView(withId(R.id.listeningResultUnanswered)).check(matches(withText(containsString("1"))));
+        screenshot("05-ket-qua");
+        onView(withId(R.id.reviewListeningResult)).perform(click());
+        onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 1/6"))));
         onView(withId(R.id.tvListeningExplanation)).perform(scrollTo())
-                .check(matches(withText(containsString("Your answer: B"))));
+                .check(matches(withText(containsString("Your answer: A"))));
         onView(withId(R.id.btnTranscript)).perform(scrollTo(), click());
         onView(withId(R.id.tvTranscript)).check(matches(withText(containsString("Source: Fixture AVD"))));
         onView(withId(R.id.btnTranslation)).perform(scrollTo(), click());
@@ -487,11 +479,8 @@ public class ListeningYbmAvdTest {
         rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         screenshot("06-chua-bai");
         androidx.test.espresso.Espresso.pressBack();
-        await(() -> onView(withContentDescription("Question 2 · Incorrect")).check(matches(isDisplayed())));
-        onView(withId(R.id.retryListeningMistakes)).perform(scrollTo(), click());
-        await(() -> onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("1/3")))));
-        onView(withId(R.id.rbB)).check(matches(not(isChecked())));
-        screenshot("07-luyen-lai");
+        onView(withId(R.id.listeningResultScore)).check(matches(withText(containsString("4/6"))));
+        screenshot("07-xem-lai-xong");
         assertEquals(totalBefore + 6, stats.getInt("total_questions", 0));
         assertEquals(correctBefore + 4, stats.getInt("total_correct", 0));
         onView(withId(R.id.btnBack)).perform(click());
@@ -1128,13 +1117,14 @@ public class ListeningYbmAvdTest {
         }
         try {
             await(() -> onView(withId(R.id.listeningResultScore)).check(matches(withText(containsString("5/7")))));
-            onView(withId(R.id.listeningResultBreakdown)).check(matches(withText(containsString("Part 3 · 1/3 · Incorrect 1 · Blank 1"))));
+            onView(withId(R.id.listeningResultCorrect)).check(matches(withText(containsString("5"))));
+            onView(withId(R.id.listeningResultWrong)).check(matches(withText(containsString("1"))));
+            onView(withId(R.id.listeningResultUnanswered)).check(matches(withText(containsString("1"))));
             screenshot("b43-ket-qua-theo-part");
-            selectResultFilter(R.id.filterListeningWrong);
-            rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
-            onView(withId(R.id.filterListeningWrong)).check(matches(isSelected()));
-            rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-            onView(withContentDescription("Question 3 · Incorrect")).perform(scrollTo(), click());
+            onView(withId(R.id.reviewListeningResult)).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 1/7"))));
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 3/7"))));
             onView(withId(R.id.tvListeningExplanation)).check(matches(withText(containsString("Your answer: B"))));
             onView(withId(R.id.btnTranscript)).perform(scrollTo(), click());
@@ -1143,18 +1133,12 @@ public class ListeningYbmAvdTest {
             onView(withId(R.id.tvTranslation)).check(matches(withText("Bản dịch fixture.")));
             screenshot("b43-chua-cau-3");
             androidx.test.espresso.Espresso.pressBack();
-            selectResultFilter(R.id.filterListeningBlank);
-            onView(withContentDescription("Question 4 · Blank")).check(matches(isDisplayed()));
+            onView(withId(R.id.listeningResultScore)).check(matches(withText(containsString("5/7"))));
             assertServerCounters(user, 5, 7);
             InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
                     assertTrue(ListeningStats.get(context()).record(attemptId, 5, 7)));
-            onView(withId(R.id.retryListeningMistakes)).perform(scrollTo(), click());
-            await(() -> onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 1/3")))));
-            onView(withId(R.id.practiceHeaderTitle)).check(matches(withText(containsString("Part 3"))));
-            onView(withId(R.id.rbA)).check(matches(not(isChecked())));
-            screenshot("b43-luyen-lai-mot-cum");
             assertServerCounters(user, 5, 7);
-            androidx.test.espresso.Espresso.pressBack();
+            onView(withId(R.id.btnBack)).perform(click());
             onView(withText("Leave")).perform(click());
         } finally {
             auth.signOut();
@@ -1199,10 +1183,8 @@ public class ListeningYbmAvdTest {
             onView(withText(containsString("Blank: 100"))).check(matches(isDisplayed()));
             onView(withText("Submit")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
             await(() -> onView(withId(R.id.listeningResultScore)).check(matches(withText(containsString("0/100")))));
-            onView(withId(R.id.listeningResultBreakdown)).check(matches(withText(containsString("Part 4 · 0/30"))));
+            onView(withId(R.id.listeningResultUnanswered)).check(matches(withText(containsString("100"))));
             screenshot("b43-ket-qua-100");
-            onView(withId(R.id.retryListeningAll)).perform(scrollTo(), click());
-            await(() -> onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 1/100")))));
             androidx.test.espresso.Espresso.pressBack();
             onView(withText("Leave")).perform(click());
             androidx.test.espresso.Espresso.pressBack();
@@ -1232,13 +1214,6 @@ public class ListeningYbmAvdTest {
         scenario.onActivity(activity -> milliseconds[0] =
                 ((ListeningAudioPlayer) get(ListeningLearn.class, activity, "audio")).position());
         return milliseconds[0];
-    }
-
-    private static void selectResultFilter(int id) {
-        await(() -> {
-            onView(withId(id)).perform(scrollTo(), click());
-            onView(withId(id)).check(matches(isSelected()));
-        });
     }
 
     private static void redirectAudio(ListeningLearn activity, String clip) {
