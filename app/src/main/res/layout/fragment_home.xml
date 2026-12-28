@@ -89,7 +89,7 @@
 
             </LinearLayout>
 
-            <!-- DAILY GOAL -->
+            <!-- TOEIC SCORE GOAL -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -114,58 +114,62 @@
                         android:text="🎯"
                         android:textSize="27sp" />
 
-                    <LinearLayout
-                        android:layout_width="0dp"
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginStart="12dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Daily Goal"
-                            android:textColor="#101B42"
-                            android:textSize="17sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvDailyProgress"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="3/5 lessons"
-                            android:textColor="#596783"
-                            android:textSize="14sp" />
-
-                    </LinearLayout>
-
+                        android:text="@string/home_score_heading"
+                        android:textColor="#101B42"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
-
-                <ProgressBar
-                    android:id="@+id/progressDailyGoal"
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="9dp"
-                    android:layout_marginTop="14dp"
-                    android:max="5"
-                    android:progress="3"
-                    android:progressTint="#2585F7"
-                    android:progressBackgroundTint="#E4ECF7" />
 
                 <TextView
                     android:id="@+id/tvTargetScore"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="9dp"
-                    android:text="Target -- · Current -- ✎"
-                    android:textColor="#2585F7"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:textColor="#2369B4"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
                     android:minHeight="48dp"
+                    android:focusable="true"
                     android:background="?attr/selectableItemBackground" />
+
+                <ProgressBar
+                    android:id="@+id/progressTargetScore"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="9dp"
+                    android:layout_marginTop="4dp"
+                    android:importantForAccessibility="no"
+                    android:max="990"
+                    android:progress="0"
+                    android:progressTint="#2369B4"
+                    android:progressBackgroundTint="#E4ECF7" />
+
+                <TextView
+                    android:id="@+id/tvCurrentScore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:textColor="#087B70"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/progressCurrentScore"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="9dp"
+                    android:layout_marginTop="4dp"
+                    android:importantForAccessibility="no"
+                    android:max="990"
+                    android:progress="0"
+                    android:progressTint="#087B70"
+                    android:progressBackgroundTint="#E4ECF7" />
 
             </LinearLayout>
 

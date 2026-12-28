@@ -34,6 +34,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.Source;
@@ -339,6 +340,15 @@ abstract class ListeningPartActivity extends AppCompatActivity {
                 })
                 .addOnFailureListener(e -> {
                     if (token != loadToken || isFinishing() || isDestroyed()) return;
+                    for (int i = 0; i < tasks.size(); i++) {
+                        Exception cause = tasks.get(i).getException();
+                        if (cause == null) continue;
+                        String path = parents.get(i).getReference().collection("questions").getPath();
+                        String code = cause instanceof FirebaseFirestoreException
+                                ? ((FirebaseFirestoreException) cause).getCode().name() + ": " : "";
+                        showLoadError("Không tải được câu hỏi tại " + path + "\n" + code + message(cause));
+                        return;
+                    }
                     showLoadError("Không tải được câu hỏi: " + message(e));
                 });
     }
@@ -565,14 +575,19 @@ abstract class ListeningPartActivity extends AppCompatActivity {
         boolean hasNext = currentIndex < units.size() - 1;
         btnPrevious.setEnabled(hasPrevious && !locked);
         btnPrevious.setAlpha(hasPrevious && !locked ? 1f : 0.5f);
-        btnNext.setEnabled(hasNext && !locked);
-        btnNext.setAlpha(hasNext && !locked ? 1f : 0.5f);
+        btnNext.setText(hasNext ? getString(R.string.next) : "Về danh sách");
+        btnNext.setEnabled(!locked);
+        btnNext.setAlpha(!locked ? 1f : 0.5f);
     }
 
     private void move(int delta) {
         if (handleIfTimeUp()) return;
         if (locked || !loaded || units.isEmpty()) return;
         int next = currentIndex + delta;
+        if (next == units.size()) {
+            confirmExit();
+            return;
+        }
         if (next < 0 || next >= units.size()) return;
         currentIndex = next;
         localDraft.rememberPosition(part, currentIndex);

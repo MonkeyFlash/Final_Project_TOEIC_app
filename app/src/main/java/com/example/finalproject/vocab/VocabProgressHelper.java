@@ -60,6 +60,19 @@ public class VocabProgressHelper {
         return new ArrayList<>(savedSet);
     }
 
+    public static final String LEARNED_IDS = "learnedVocabularyIds";
+
+    public static java.util.Set<String> learnedIds(com.google.firebase.firestore.DocumentSnapshot profile) {
+        java.util.Set<String> result = new HashSet<>();
+        Object stored = profile.get(LEARNED_IDS);
+        if (stored instanceof java.util.List<?>) {
+            for (Object id : (java.util.List<?>) stored) {
+                if (id instanceof String) result.add((String) id);
+            }
+        }
+        return result;
+    }
+
     // Đếm số từ đã học của 1 chủ đề
     public static int getLearnedCountForTopic(Context context, int topicId) {
         if (context == null) {

@@ -53,4 +53,12 @@
     <string name="unflag_question">Bỏ cờ câu này</string>
     <string name="no_flags">Chưa có câu nào được cắm cờ</string>
     <string name="flagged_questions">Câu đã cắm cờ\n%1$s</string>
+    <string name="home_score_heading">TOEIC SCORE GOAL</string>
+    <string name="home_target_score">Goal: %1$s / 990   ✎</string>
+    <string name="home_current_score">Current (estimated): %1$s / 990</string>
+    <string name="stats_words">Words learned</string>
+    <string name="stats_latest_score">Latest TOEIC score (estimated)</string>
+    <string name="stats_no_score">No scored mock test yet</string>
+    <string name="stats_score_value">%1$d / 990</string>
+    <string name="stats_score_error">Could not load score</string>
 </resources>

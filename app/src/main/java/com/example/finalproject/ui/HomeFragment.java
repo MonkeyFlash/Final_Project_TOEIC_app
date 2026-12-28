@@ -10,6 +10,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 import android.widget.EditText;
 import android.text.InputType;
@@ -45,6 +46,9 @@ public class HomeFragment extends Fragment {
     FirebaseFirestore db;
     FirebaseStorage storage;
     private TextView tvTargetScore;
+    private TextView tvCurrentScore;
+    private ProgressBar progressTargetScore;
+    private ProgressBar progressCurrentScore;
     private Long targetScore = null;
     private Long currentScore = null;
     private ListenerRegistration avatarListener;
@@ -69,6 +73,10 @@ public class HomeFragment extends Fragment {
         storage = FirebaseStorage.getInstance();
         tvTargetScore = view.findViewById(R.id.tvTargetScore);
 
+        tvCurrentScore = view.findViewById(R.id.tvCurrentScore);
+        progressTargetScore = view.findViewById(R.id.progressTargetScore);
+        progressCurrentScore = view.findViewById(R.id.progressCurrentScore);
+        updateScoreDisplay();
         tvTargetScore.setOnClickListener(v -> showTargetDialog());
 
         if (auth.getCurrentUser() != null && auth.getCurrentUser().getEmail() != null) {
@@ -184,38 +192,12 @@ public class HomeFragment extends Fragment {
         String uid = auth.getUid();
         if (uid == null) return;
 
-        Query results = db.collection("users")
-                .document(uid)
-                .collection("mock_test_results")
-                .orderBy("submittedAt", Query.Direction.DESCENDING);
-
-        loadScorePage(results, uid, requireView());
-    }
-
-    private void loadScorePage(Query results, String uid, View homeView) {
-        // Lọc trạng thái theo từng trang để không cần index ghép trên Firestore.
-        final int pageSize = 5;
-        results.limit(pageSize).get()
-                .addOnSuccessListener(snapshot -> {
+        View homeView = requireView();
+        LatestMockScore.load(uid)
+                .addOnSuccessListener(score -> {
                     if (getView() != homeView || !uid.equals(auth.getUid())) return;
-
-                    for (DocumentSnapshot attempt : snapshot) {
-                        // Các lượt chưa nộp có submittedAt = null và nằm cuối danh sách.
-                        if (attempt.get("submittedAt") == null) return;
-                        if (!"completed".equals(attempt.get("status"))) continue;
-
-                        Object score = attempt.get("totalScore");
-                        if (score instanceof Number) {
-                            currentScore = ((Number) score).longValue();
-                            updateScoreDisplay();
-                            return;
-                        }
-                    }
-
-                    if (snapshot.size() == pageSize) {
-                        DocumentSnapshot last = snapshot.getDocuments().get(pageSize - 1);
-                        loadScorePage(results.startAfter(last), uid, homeView);
-                    }
+                    currentScore = score;
+                    updateScoreDisplay();
                 })
                 .addOnFailureListener(e -> {
                     if (getView() != homeView || !uid.equals(auth.getUid())) return;
@@ -234,9 +216,10 @@ public class HomeFragment extends Fragment {
                 ? String.valueOf(currentScore)
                 : "--";
 
-        tvTargetScore.setText(
-                "Target " + target + " · Current " + current + " ✎"
-        );
+        tvTargetScore.setText(getString(R.string.home_target_score, target));
+        tvCurrentScore.setText(getString(R.string.home_current_score, current));
+        progressTargetScore.setProgress(targetScore == null ? 0 : targetScore.intValue());
+        progressCurrentScore.setProgress(currentScore == null ? 0 : currentScore.intValue());
     }
 
 

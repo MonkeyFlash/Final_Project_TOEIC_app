@@ -53,42 +53,6 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <!-- Card 1: Study Streak -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_white_card"
-                    android:orientation="vertical"
-                    android:padding="20dp"
-                    android:elevation="2dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="🔥 Study Streak"
-                        android:textColor="#596783"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="5 Days Streak"
-                        android:textColor="#101B42"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Keep learning every day to maintain your streak!"
-                        android:textColor="#8798B5"
-                        android:textSize="12sp" />
-
-                </LinearLayout>
-
                 <!-- Card 2: Words Learned -->
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -102,7 +66,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="📚 Vocabulary Mastered"
+                        android:text="@string/stats_words"
                         android:textColor="#596783"
                         android:textSize="14sp" />
 
@@ -110,18 +74,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="128 Words"
+                        android:id="@+id/statsWordCount"
                         android:textColor="#101B42"
                         android:textSize="24sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="You are making great progress in vocabulary."
-                        android:textColor="#8798B5"
-                        android:textSize="12sp" />
 
                 </LinearLayout>
 
@@ -137,7 +94,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="🎯 Average Mock Test Score"
+                        android:text="@string/stats_latest_score"
                         android:textColor="#596783"
                         android:textSize="14sp" />
 
@@ -145,18 +102,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="650 Points"
+                        android:id="@+id/statsToeicScore"
                         android:textColor="#101B42"
                         android:textSize="24sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Target: 800+ TOEIC Score"
-                        android:textColor="#8798B5"
-                        android:textSize="12sp" />
 
                 </LinearLayout>
 
