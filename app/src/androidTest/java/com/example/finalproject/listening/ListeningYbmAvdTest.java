@@ -164,7 +164,13 @@ public class ListeningYbmAvdTest {
                 onView(withText("By Test")).check(doesNotExist());
                 onView(withText("Random")).check(doesNotExist());
                 onView(withText("Test 01")).check(doesNotExist());
+                onView(withText(containsString("nhóm ·"))).check(doesNotExist());
                 screenshot("item97-listening-part" + part + "-intro");
+                onView(withId(R.id.listeningAllowReplay)).perform(scrollTo(), click());
+                onView(withId(R.id.listeningAllowReplay)).check(matches(isNotChecked()));
+                screenshot("item97-listening-part" + part + "-intro-replay-off");
+                onView(withId(R.id.listeningAllowReplay)).perform(scrollTo(), click());
+                onView(withId(R.id.listeningAllowReplay)).check(matches(isChecked()));
                 if (part == 1) {
                     androidx.test.espresso.Espresso.pressBack();
                     await(() -> onView(withId(R.id.itemPart1)).check(matches(isDisplayed())));
@@ -175,7 +181,6 @@ public class ListeningYbmAvdTest {
                 boolean allowReplay = part == 1 || part == 3;
                 if (!allowReplay) {
                     onView(withId(R.id.listeningAllowReplay)).perform(scrollTo(), click());
-                    screenshot("item97-listening-part" + part + "-replay-off");
                 }
                 onView(withId(R.id.btnStartListening)).perform(click());
                 await(() -> onView(withId(R.id.tvQuestionNumber))
