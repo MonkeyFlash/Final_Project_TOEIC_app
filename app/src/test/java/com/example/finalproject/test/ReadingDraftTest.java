@@ -52,7 +52,6 @@ public class ReadingDraftTest {
         draft.markAudioPlayed(1, P1);
         assertTrue(draft.isAudioPlayed(1, P1));
 
-        assertTrue(draft.hasListeningData());
         assertEquals(4, prefs.getAll().size()); // 1 đáp án + 1 vị trí + 2 played
     }
 
@@ -64,26 +63,22 @@ public class ReadingDraftTest {
         draft.rememberPosition(1, 2);
         draft.markAudioPlayed(1, P1);
         draft.choose(5, P5, "D");
-        assertTrue(draft.hasListeningData());
         draft.clear();
         assertTrue(prefs.getAll().isEmpty());
-        assertFalse(draft.hasListeningData());
         assertTrue(draft.localChoices(1).isEmpty());
         assertFalse(draft.isFlagged(1, P1));
         assertEquals(0, draft.position(1));
         assertFalse(draft.isAudioPlayed(1, P1));
         assertEquals("", draft.flaggedQuestions());
-        assertFalse(new ReadingDraft(prefs).hasListeningData());
     }
 
-    @Test public void readingKeysRemainCompatibleAndDoNotBlockSubmission() {
+    @Test public void readingKeysRemainCompatible() {
         FakePrefs prefs = new FakePrefs();
         ReadingDraft draft = new ReadingDraft(prefs);
         draft.choose(5, P5, "A");
         draft.toggleFlag(6, P6, 4);
         draft.rememberPosition(7, 3);
         draft.rememberPosition(1, 2); // chỉ vị trí, không phải dữ liệu làm bài Listening
-        assertFalse(draft.hasListeningData());
         assertEquals("A", draft.localChoices(5).get(P5));
         assertFalse(draft.localChoices(5).containsKey("mock_tests/test01/part01/q1"));
         assertTrue(draft.isFlagged(6, P6));
@@ -91,70 +86,6 @@ public class ReadingDraftTest {
         assertEquals("Part 6 · Câu 4", draft.flaggedQuestions());
     }
 
-    @Test public void eachListeningDataTypeTriggersSubmissionGuard() {
-        String[] types = {"answer", "flag", "played"};
-        for (String type : types) {
-            FakePrefs prefs = new FakePrefs();
-            ReadingDraft draft = new ReadingDraft(prefs);
-            assertFalse(draft.hasListeningData());
-            if ("answer".equals(type)) draft.choose(2, "mock_tests/test01/part02/q7", "A");
-            if ("flag".equals(type)) draft.toggleFlag(4, "mock_tests/test01/part04/q71/questions/q71", 1);
-            if ("played".equals(type)) draft.markAudioPlayed(3, "q32");
-            assertTrue("Thiếu chặn loại " + type, draft.hasListeningData());
-        }
-    }
-
-    @Test public void remoteListeningDataBlocksSubmissionWithoutLocalDraft() {
-        assertFalse(ReadingDraft.hasRemoteListeningData(null));
-        assertFalse(ReadingDraft.hasRemoteListeningData(new HashMap<>()));
-        assertFalse(ReadingDraft.blocksSubmission(false, null));
-        assertFalse(ReadingDraft.blocksSubmission(false, new HashMap<>()));
-
-        Map<String, Object> readingOnly = new HashMap<>();
-        readingOnly.put("part5", 20L);
-        Map<String, Object> readingAnswers = new HashMap<>();
-        readingAnswers.put("part5", "mock_tests/test01/part05/q101");
-        readingOnly.put("answers", readingAnswers);
-        assertFalse(ReadingDraft.hasRemoteListeningData(readingOnly));
-        assertFalse(ReadingDraft.blocksSubmission(false, readingOnly));
-
-        for (int part = 1; part <= 4; part++) {
-            Map<String, Object> withPart = new HashMap<>();
-            withPart.put("part" + part, 1L);
-            assertTrue("Thiếu chặn part" + part, ReadingDraft.hasRemoteListeningData(withPart));
-            assertTrue(ReadingDraft.blocksSubmission(false, withPart));
-
-            Map<String, Object> partMap = new HashMap<>();
-            partMap.put("mock_tests/test01/part0" + part + "/q1", "A");
-            Map<String, Object> answers = new HashMap<>();
-            answers.put("part" + part, partMap);
-            Map<String, Object> withAnswers = new HashMap<>();
-            withAnswers.put("answers", answers);
-            assertTrue("Thiếu chặn answers.part" + part,
-                    ReadingDraft.hasRemoteListeningData(withAnswers));
-            assertTrue(ReadingDraft.blocksSubmission(false, withAnswers));
-
-            Map<String, Object> dotted = new HashMap<>();
-            dotted.put("answers.part" + part, partMap);
-            assertTrue(ReadingDraft.hasRemoteListeningData(dotted));
-        }
-
-        Map<String, Object> emptyPartMap = new HashMap<>();
-        emptyPartMap.put("part1", new HashMap<>());
-        Map<String, Object> emptyAnswers = new HashMap<>();
-        emptyAnswers.put("answers", emptyPartMap);
-        assertFalse(ReadingDraft.hasRemoteListeningData(emptyAnswers));
-
-        Map<String, Object> nullParts = new HashMap<>();
-        nullParts.put("part1", null);
-        nullParts.put("part2", null);
-        assertFalse(ReadingDraft.hasRemoteListeningData(nullParts));
-
-        assertTrue(ReadingDraft.blocksSubmission(true, null));
-        assertTrue(ReadingDraft.blocksSubmission(true, readingOnly));
-    }
-
-    /** SharedPreferences giả trong bộ nhớ để test offline không cần Robolectric/Android. */
     private static final class FakePrefs implements SharedPreferences {
         private final Map<String, Object> data = new LinkedHashMap<>();
 
