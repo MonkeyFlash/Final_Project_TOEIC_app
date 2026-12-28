@@ -57,8 +57,6 @@ public class ListeningIntro extends AppCompatActivity {
         ((TextView) findViewById(R.id.listeningIntroDetails)).setText(partDetails(part));
         ((TextView) findViewById(R.id.listeningIntroSkills)).setText(partSkills(part));
         ((TextView) findViewById(R.id.listeningIntroInstructions)).setText(partInstructions(part));
-        ((TextView) findViewById(R.id.listeningIntroCount)).setText(countLabel(part));
-
         model = new ViewModelProvider(this).get(IntroState.class);
         status = findViewById(R.id.tvIntroStatus);
         start = findViewById(R.id.btnStartListening);
@@ -96,13 +94,6 @@ public class ListeningIntro extends AppCompatActivity {
             case 3: return getString(R.string.listening_intro_instructions_p3);
             default: return getString(R.string.listening_intro_instructions_p4);
         }
-    }
-
-    private String countLabel(int selectedPart) {
-        int units = ListeningAttempt.unitLimit(selectedPart);
-        int questions = ListeningSetupUi.questions(selectedPart, units);
-        if (selectedPart < 3) return getString(R.string.listening_intro_count_questions, questions);
-        return getString(R.string.listening_intro_count_passages, units, questions);
     }
 
     private void render() {

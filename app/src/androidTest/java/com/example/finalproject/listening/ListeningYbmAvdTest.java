@@ -155,12 +155,11 @@ public class ListeningYbmAvdTest {
                 home.onActivity(activity -> activity.findViewById(R.id.cardListening).performClick());
                 await(() -> onView(withId(partRows[selectedPart - 1])).check(matches(isDisplayed())));
                 onView(withText("Practice Modes")).check(doesNotExist());
+                if (part == 1) screenshot("item97-listening-part-picker");
                 onView(withId(partRows[part - 1])).perform(scrollTo(), click());
                 await(() -> onView(withId(R.id.btnStartListening)).check(matches(isEnabled())));
                 int expectedQuestions = totals[part - 1];
-                String expectedCount = part < 3 ? String.valueOf(expectedQuestions)
-                        : (expectedQuestions / 3) + " nhóm · " + expectedQuestions;
-                onView(withId(R.id.listeningIntroCount)).check(matches(withText(containsString(expectedCount))));
+                onView(withText(containsString("ngẫu nhiên"))).check(doesNotExist());
                 onView(withId(R.id.listeningAllowReplay)).check(matches(isChecked()));
                 onView(withText("By Test")).check(doesNotExist());
                 onView(withText("Random")).check(doesNotExist());
@@ -175,7 +174,7 @@ public class ListeningYbmAvdTest {
 
                 boolean allowReplay = part == 1 || part == 3;
                 if (!allowReplay) {
-                    onView(withId(R.id.listeningAllowReplay)).perform(click());
+                    onView(withId(R.id.listeningAllowReplay)).perform(scrollTo(), click());
                     screenshot("item97-listening-part" + part + "-replay-off");
                 }
                 onView(withId(R.id.btnStartListening)).perform(click());
@@ -266,7 +265,7 @@ public class ListeningYbmAvdTest {
             });
             onView(withId(R.id.itemPart4)).perform(scrollTo(), click());
             await(() -> onView(withId(R.id.btnStartListening)).check(matches(isEnabled())));
-            onView(withId(R.id.listeningIntroCount)).check(matches(withText(containsString("10 nhóm · 30 câu hỏi"))));
+            onView(withText(containsString("ngẫu nhiên"))).check(doesNotExist());
             onView(withId(R.id.listeningAllowReplay)).check(matches(isChecked()));
             screenshot("11-part-4-intro");
             androidx.test.espresso.Espresso.pressBack();

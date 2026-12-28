@@ -24,21 +24,12 @@
             android:paddingBottom="4dp"
             android:focusableInTouchMode="true"
             android:id="@+id/b5Body">
-            <LinearLayout
-                android:id="@+id/b5Stats"
-                android:layout_width="match_parent"
-                android:layout_height="96dp"
-                android:background="@drawable/bg_white_card"
-                android:elevation="3dp"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:padding="8dp" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:layout_marginBottom="14dp"
-                android:text="Choose a part"
+                android:text="@string/listening_choose_part"
                 android:textColor="@color/b5_text"
                 android:textSize="22sp"
                 android:textStyle="bold" />
