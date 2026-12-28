@@ -268,8 +268,10 @@ public class ListeningLearn extends AppCompatActivity {
     }
 
     private void maybeAutoplay() {
-        if (!active || submitted || review || !canPlay() || playing || startingPlayback) return;
-        if (started[unit()] && !resumePlayback) return;
+        // A newly prepared unit always waits for the learner to press Play. Only
+        // resume audio that the learner had already started before an interruption.
+        if (!active || submitted || review || !canPlay() || playing || startingPlayback
+                || !resumePlayback) return;
         startingPlayback = true;
         if (audio.playOnce()) resumePlayback = false;
         startingPlayback = false;
