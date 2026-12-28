@@ -10,6 +10,12 @@ import com.example.finalproject.R;
 
 public class ListeningParts extends AppCompatActivity {
     private static final int[] PART_ITEMS = {R.id.itemPart1, R.id.itemPart2, R.id.itemPart3, R.id.itemPart4};
+    private ListeningStats stats;
+    private final ListeningStats.Observer statsObserver = (correct, total) -> {
+        ((android.widget.TextView) findViewById(R.id.tvTotalQuestions)).setText(correct + "/" + total);
+        long accuracy = total == 0 ? 0 : (100L * correct / total);
+        ((android.widget.TextView) findViewById(R.id.tvAccuracy)).setText(accuracy + "%");
+    };
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         ListeningSetupUi ui = new ListeningSetupUi(this, R.layout.activity_listening_parts);
@@ -28,5 +34,16 @@ public class ListeningParts extends AppCompatActivity {
             rowParams.bottomMargin = ui.dp(8);
             rows.addView(row, rowParams);
         }
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        stats = ListeningStats.get(this);
+        stats.observe(statsObserver);
+    }
+
+    @Override protected void onStop() {
+        if (stats != null) stats.remove(statsObserver);
+        super.onStop();
     }
 }

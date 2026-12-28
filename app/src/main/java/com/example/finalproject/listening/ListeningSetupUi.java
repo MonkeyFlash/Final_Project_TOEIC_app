@@ -156,6 +156,13 @@ final class ListeningSetupUi {
         return bg;
     }
 
+    private GradientDrawable gradientBadge(int palette) {
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{activity.getColor(PART_COLOR[palette]), activity.getColor(R.color.b5_button)});
+        bg.setCornerRadius(dp(13));
+        return bg;
+    }
+
     void addSpaced(LinearLayout parent, View view) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
         params.bottomMargin = dp(12);
@@ -185,7 +192,7 @@ final class ListeningSetupUi {
         row.setElevation(dp(2));
         LinearLayout badge = vertical();
         badge.setGravity(Gravity.CENTER);
-        badge.setBackground(eyebrow == null ? fill(PART_TINT[palette], 13) : fill(PART_COLOR[palette], 13));
+        badge.setBackground(eyebrow == null ? fill(PART_TINT[palette], 13) : gradientBadge(palette));
         row.addView(badge, new LinearLayout.LayoutParams(dp(eyebrow == null ? 56 : 75),
                 dp(eyebrow == null ? 56 : 100)));
         if (eyebrow != null) {

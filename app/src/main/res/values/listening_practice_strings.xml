@@ -18,7 +18,7 @@
     <string name="listening_bookmark">Bookmark</string>
     <string name="listening_question_photo">Question photo</string>
     <string name="listening_retry_image">Retry Image</string>
-    <string name="listening_replay">Replay</string>
+    <string name="listening_replay">↻  Replay</string>
     <string name="listening_audio_loading">Loading audio…</string>
     <string name="listening_listen_now">Listen Now</string>
     <string name="listening_retry_audio">Retry Audio</string>

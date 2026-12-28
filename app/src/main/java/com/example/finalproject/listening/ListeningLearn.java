@@ -9,6 +9,7 @@ import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -319,6 +320,10 @@ public class ListeningLearn extends AppCompatActivity {
     }
 
     private int adjacent(int direction) {
+        if (!review && currentPart() >= 3) {
+            int target = unit() * attempt.questionsPerUnit() + direction * attempt.questionsPerUnit();
+            return target >= 0 && target < attempt.questionCount() ? target : -1;
+        }
         for (int next = index + direction; next >= 0 && next < attempt.questionCount(); next += direction) {
             if (!review || filter < 0 || attempt.questionStatus(next, answers) == filter) return next;
         }
@@ -370,7 +375,9 @@ public class ListeningLearn extends AppCompatActivity {
         breakTarget = -1;
         renderBreak();
         if (newUnit) {
-            if ((newPart || currentPart() == 1) && !review) findViewById(R.id.listeningContent).scrollTo(0, 0);
+            if ((newPart || currentPart() == 1 || currentPart() >= 3) && !review) {
+                findViewById(R.id.listeningContent).scrollTo(0, 0);
+            }
             displayImage();
             prepareAudio();
             startReadingClock();
@@ -467,11 +474,14 @@ public class ListeningLearn extends AppCompatActivity {
     private void displayQuestion() {
         ((TextView) findViewById(R.id.practiceHeaderTitle)).setText(ListeningSetupUi.partTitle(this, currentPart()));
         ListeningSubQuestion q = attempt.questionAt(index);
-        int test = attempt.unitAt(index).testNumber();
         String position = getString(R.string.listening_question_position, index + 1, attempt.questionCount());
-        if (test > 0) position += getString(R.string.listening_with_test_number, test);
-        if (q.questionNumber > 0) position += getString(R.string.listening_original_number, q.questionNumber);
         ((TextView) findViewById(R.id.tvQuestionNumber)).setText(position);
+        boolean groupedPage = currentPart() >= 3 && !review;
+        findViewById(R.id.tvQuestionNumber).setVisibility(groupedPage ? View.GONE : View.VISIBLE);
+        findViewById(R.id.tvListeningQuestion).setVisibility(groupedPage ? View.GONE : View.VISIBLE);
+        findViewById(R.id.layoutAnswers).setVisibility(groupedPage ? View.GONE : View.VISIBLE);
+        findViewById(R.id.listeningGroupQuestions).setVisibility(groupedPage ? View.VISIBLE : View.GONE);
+        if (groupedPage) renderGroupQuestions();
         TextView reviewPlay = findViewById(R.id.btnReviewPlayAudio);
         reviewPlay.setText(currentPart() >= 3 ? R.string.listening_review_play_group
                 : R.string.listening_review_play_question);
@@ -515,6 +525,65 @@ public class ListeningLearn extends AppCompatActivity {
         submit.setVisibility(View.GONE);
         findViewById(R.id.listeningExplanation).setVisibility(review ? View.VISIBLE : View.GONE);
         if (review) displayReview();
+    }
+
+    private void renderGroupQuestions() {
+        LinearLayout container = findViewById(R.id.listeningGroupQuestions);
+        container.removeAllViews();
+        int first = unit() * attempt.questionsPerUnit();
+        for (int offset = 0; offset < attempt.questionsPerUnit(); offset++) {
+            int questionIndex = first + offset;
+            ListeningSubQuestion question = attempt.questionAt(questionIndex);
+            LinearLayout card = new LinearLayout(this);
+            card.setId(new int[]{R.id.listeningGroupQuestion1, R.id.listeningGroupQuestion2,
+                    R.id.listeningGroupQuestion3}[offset]);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setPadding(dp(12), dp(12), dp(12), dp(8));
+            card.setBackgroundResource(R.drawable.bg_white_card);
+            card.setElevation(dp(2));
+            LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(-1, -2);
+            cardParams.topMargin = dp(10);
+            container.addView(card, cardParams);
+            TextView number = new TextView(this);
+            number.setText(getString(R.string.listening_question_position,
+                    questionIndex + 1, attempt.questionCount()));
+            number.setTextColor(getColor(R.color.listening_muted_text));
+            number.setTextSize(13);
+            number.setTypeface(null, android.graphics.Typeface.BOLD);
+            card.addView(number);
+            TextView prompt = new TextView(this);
+            prompt.setText(question.question);
+            prompt.setTextColor(getColor(R.color.listening_text));
+            prompt.setTextSize(16);
+            prompt.setTypeface(null, android.graphics.Typeface.BOLD);
+            LinearLayout.LayoutParams promptParams = new LinearLayout.LayoutParams(-1, -2);
+            promptParams.topMargin = dp(8);
+            card.addView(prompt, promptParams);
+            for (int choice = 0; choice < 4; choice++) {
+                final int selectedChoice = choice;
+                String letter = String.valueOf((char) ('A' + choice));
+                RadioButton option = new RadioButton(this);
+                int[][] groupOptionIds = {
+                        {R.id.listeningGroup1A, R.id.listeningGroup1B, R.id.listeningGroup1C, R.id.listeningGroup1D},
+                        {R.id.listeningGroup2A, R.id.listeningGroup2B, R.id.listeningGroup2C, R.id.listeningGroup2D},
+                        {R.id.listeningGroup3A, R.id.listeningGroup3B, R.id.listeningGroup3C, R.id.listeningGroup3D}
+                };
+                option.setId(groupOptionIds[offset][choice]);
+                option.setText(letter + "  " + question.option(choice));
+                option.setTextColor(getColor(R.color.listening_text));
+                option.setTextSize(14);
+                option.setChecked(letter.equals(answers.get(questionIndex)));
+                option.setOnClickListener(view -> {
+                    answers.set(questionIndex, letter);
+                    renderGroupQuestions();
+                });
+                card.addView(option, new LinearLayout.LayoutParams(-1, dp(48)));
+            }
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private boolean crossesPart(int target) {
