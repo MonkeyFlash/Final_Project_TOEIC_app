@@ -53,6 +53,9 @@ final class MockSubmission {
     }
 
     Task<String> submit() {
+        // Được TestPart gọi sau xác nhận nộp cả bài: đọc answer key server cho các path đã
+        // chọn, chấm Part 1–4 thành Listening và 5–7 thành Reading, rồi ghi một transaction.
+        // Nếu attempt đã đổi trạng thái/answers từ lần đọc summary, transaction từ chối ghi.
         List<Task<DocumentSnapshot>> reads = new ArrayList<>();
         for (int part = 1; part <= 7; part++) {
             Map<String, String> answers = choices(part);

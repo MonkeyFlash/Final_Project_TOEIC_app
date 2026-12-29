@@ -362,6 +362,9 @@ public class ListeningLearn extends AppCompatActivity {
     }
 
     private void moveTo(int next) {
+        // index đi theo câu phẳng, còn player/state đi theo unit: P3 index 0,1,2 cùng
+        // unit A/audio A; index 3 chuyển sang unit B/audio B. Đổi câu trong A chỉ render
+        // lại View ở Activity này; chỉ đổi unit mới cần chuẩn bị media khác.
         boolean newUnit = attempt.unitIndex(next) != unit();
         if (newUnit) {
             // Cùng unit (ví dụ câu 1→2 trong P3/P4) chỉ đổi câu; sang unit mới mới reset
@@ -590,8 +593,9 @@ public class ListeningLearn extends AppCompatActivity {
 
     private void submit(int[] score) {
         if (submitted) return;
-        // Hai bộ đếm Practice là tổng câu đúng và tổng câu đã làm; lượt Thi thử không đi qua
-        // màn này nên không cộng vào SharedPreferences của Luyện Listening.
+        // Chỉ sau nút xác nhận mới cộng đúng/tổng vào ListeningStats; total là questionCount,
+        // nên đáp án sai và bỏ trống vẫn tăng mẫu số. Thi thử dùng TestPart/MockSubmission.
+        // Nếu SharedPreferences báo ghi lỗi, giữ màn làm bài để người học thử nộp lại.
         if (!ListeningStats.get(this).record(score[0], attempt.questionCount())) {
             Toast.makeText(this, getString(R.string.listening_stats_failed), Toast.LENGTH_LONG).show();
             return;

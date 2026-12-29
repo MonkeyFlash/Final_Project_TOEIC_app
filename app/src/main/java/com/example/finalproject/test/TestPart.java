@@ -241,8 +241,9 @@ public class TestPart extends AppCompatActivity {
     }
 
     private void enterSection(DocumentSnapshot doc, int part, String uid, boolean finishOther) {
-        // Khi chuyển sang Listening sau Reading (hoặc ngược lại), transaction chốt deadline
-        // section cũ trước khi cấp sectionEndMs cho màn Part; đáp án vẫn thuộc một attempt.
+        // Hub đọc attempt đang làm rồi chốt đồng hồ trong transaction trước khi mở Activity.
+        // Callback thành công trả clock mới về đây; nếu đổi Reading↔Listening thì section cũ
+        // dừng, section mới nhận deadline riêng nhưng vẫn dùng cùng attemptId và bộ đáp án.
         isLoading = true;
         db.runTransaction(tx -> {
             DocumentSnapshot latest = tx.get(doc.getReference());
@@ -330,7 +331,9 @@ public class TestPart extends AppCompatActivity {
         intent.putExtra("testId", testId);
         intent.putExtra("attemptId", attemptId);
         intent.putExtra("part", part);
-        // Activity Listening cần deadline cụ thể để tự khóa thao tác ngay cả khi hub nằm nền.
+        // Đây là hợp đồng hub→Part: test/attempt/part định danh đề và lượt, deadline giúp
+        // Activity tự chặn thao tác khi hub ở nền, draft mang lựa chọn remote đã đọc để gộp
+        // với bản local mới hơn. Part kết thúc thì finish() quay lại chính hub/attempt này.
         intent.putExtra("sectionEndMs", clock.deadline(part));
         intent.putExtra("draft", draft);
 

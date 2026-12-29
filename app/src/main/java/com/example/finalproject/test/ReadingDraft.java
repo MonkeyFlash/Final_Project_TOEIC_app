@@ -23,6 +23,8 @@ final class ReadingDraft {
     }
 
     void choose(int part, String path, String choice) {
+        // Key gồm Part + document path vì các unit có thể trùng ID câu con; giá trị chỉ là
+        // lựa chọn hiện tại, còn điểm chỉ được tính trong MockSubmission lúc nộp chung.
         prefs.edit().putString(part + ":" + path, choice).apply();
     }
 
@@ -68,6 +70,8 @@ final class ReadingDraft {
     }
 
     Map<String, String> mergeChoices(Map<String, String> remote, int part) {
+        // Hub truyền đáp án đã đọc từ attempt làm nền; ghi đè bằng SharedPreferences local
+        // để giữ lần chọn mới chưa kịp ghi Firestore. Chỉ lấy key có prefix đúng Part.
         Map<String, String> answers = remote == null
                 ? new HashMap<>() : new HashMap<>(remote);
         String prefix = part + ":";

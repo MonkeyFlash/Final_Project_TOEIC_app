@@ -40,7 +40,9 @@ public final class ListeningStats {
     }
 
     boolean record(int correct, int total) {
-        // Ghi cả hai giá trị trong cùng một transaction để màn thống kê luôn đọc cặp số đồng bộ.
+        // Được ListeningLearn.submit gọi sau xác nhận: correct là số đúng của lượt, total là
+        // số câu trong lượt (kể cả sai/trống). Cộng vào đúng hai khóa trên thiết bị để hub
+        // hiển thị tổng tích lũy; Mock/Thi thử không gọi hàm này.
         if (total <= 0 || correct < 0 || correct > total) return false;
         boolean written = preferences.edit()
                 .putInt(CORRECT, preferences.getInt(CORRECT, 0) + correct)

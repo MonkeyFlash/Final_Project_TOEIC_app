@@ -154,6 +154,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
             @Override public void onPlaying() {
                 if (!isCurrentAudio()) return;
                 ListeningMockData.Unit unit = units.get(currentIndex);
+                // Chỉ đánh dấu sau callback start thành công, không phải lúc bấm Play; từ đây
+                // draft khóa nghe lại unit qua điều hướng/lifecycle nhưng vẫn cho sửa đáp án.
                 localDraft.markAudioPlayed(part, unitKey(unit));
                 audioProgress.setProgress(0);
                 setAudioStatus("Đang phát · một lượt nghe", false);
@@ -173,6 +175,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
 
             @Override public void onError(String message) {
                 if (!isCurrentAudio()) return;
+                // Lỗi trước khi phát còn có thể retry; lỗi sau onPlaying giữ unit đã dùng và
+                // policy ẩn nút retry để không vô tình cấp lượt nghe thứ hai.
                 boolean played = currentUnitPlayed();
                 if (played) audioProgress.setProgress(100);
                 setAudioStatus(ListeningAudioPolicy.failureMessage(message, played),

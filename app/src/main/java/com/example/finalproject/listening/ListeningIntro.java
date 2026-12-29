@@ -129,10 +129,13 @@ public class ListeningIntro extends AppCompatActivity {
 
     private void launchAttempt() {
         ListeningAttempt attempt = model.pending;
+        // ViewModel nhận attempt qua callback của Repository; chỉ Activity đã RESUMED mới
+        // đổi màn. Xóa pending trước render để callback/render kế tiếp không mở Learn lần hai.
         model.pending = null;
         render();
         try {
-            // Intent mang ID của snapshot đã lưu; ListeningLearn đọc lại toàn bộ các nhóm từ ID này.
+            // Snapshot lưu cả danh sách unit/câu và metadata audio; Intent chỉ chuyển ID cùng
+            // lựa chọn replay để Learn đọc lại đúng một attempt, không sao chép object đề vào extras.
             startActivity(new Intent(this, ListeningLearn.class)
                     .putExtra(ListeningAttempt.EXTRA_ID, attempt.save(this))
                     .putExtra(EXTRA_REPLAY, model.attemptReplay));
