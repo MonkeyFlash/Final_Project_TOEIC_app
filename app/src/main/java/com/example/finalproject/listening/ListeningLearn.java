@@ -46,7 +46,6 @@ public class ListeningLearn extends AppCompatActivity {
     private ArrayList<String> answers;
     private int index;
     private int breakTarget = -1;
-    private int filter;
     private int[] positions;
     private int[] readingLeft;
     private boolean[] started;
@@ -97,7 +96,6 @@ public class ListeningLearn extends AppCompatActivity {
         }
         index = Math.max(0, Math.min(input.getInt("index"), attempt.questionCount() - 1));
         breakTarget = input.getInt("breakTarget", -1);
-        filter = input.getInt("filter", -1);
         review = input.getBoolean("review");
         if (!review) statsOwner = state == null ? ListeningStats.currentUid() : state.getString("statsOwner");
         replayAllowed = review || input.getBoolean(ListeningIntro.EXTRA_REPLAY, true);
@@ -319,14 +317,8 @@ public class ListeningLearn extends AppCompatActivity {
     }
 
     private int adjacent(int direction) {
-        if (!review && currentPart() >= 3) {
-            int target = index + direction;
-            return target >= 0 && target < attempt.questionCount() ? target : -1;
-        }
-        for (int next = index + direction; next >= 0 && next < attempt.questionCount(); next += direction) {
-            if (!review || filter < 0 || attempt.questionStatus(next, answers) == filter) return next;
-        }
-        return -1;
+        int target = index + direction;
+        return target >= 0 && target < attempt.questionCount() ? target : -1;
     }
 
     private void navigate(int direction) {
@@ -678,7 +670,6 @@ public class ListeningLearn extends AppCompatActivity {
         out.putStringArrayList("answers", answers);
         out.putInt("index", index);
         out.putInt("breakTarget", breakTarget);
-        out.putInt("filter", filter);
         out.putBoolean("review", review);
         out.putBoolean(ListeningIntro.EXTRA_REPLAY, replayAllowed);
         out.putIntArray("positions", positions);

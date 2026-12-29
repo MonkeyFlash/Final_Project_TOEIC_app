@@ -234,6 +234,17 @@ public class ListeningYbmAvdTest {
         }
     }
 
+    @Test public void smallCatalogKeepsAvailableRandomPracticeQuestions() throws Exception {
+        ListeningCatalogEntry onlyEntry = row(1, 1, 1);
+        ListeningAttempt attempt = readAttempt(callback -> new ListeningRepository().loadRandom(
+                new ListeningRepository.Catalog(1, Collections.singletonList(onlyEntry)), 6,
+                new Random(17), callback));
+
+        assertEquals(1, attempt.unitCount());
+        assertEquals(1, attempt.questionCount());
+        assertTrue(attempt.isValid());
+    }
+
     private static void assertAttemptShape(int part, int expectedQuestions) {
         AtomicReference<Activity> current = new AtomicReference<>();
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> current.set(

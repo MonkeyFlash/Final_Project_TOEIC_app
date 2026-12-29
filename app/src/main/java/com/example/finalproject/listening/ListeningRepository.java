@@ -87,12 +87,10 @@ public class ListeningRepository {
 
     public static final class Catalog {
         public final List<ListeningCatalogEntry> entries;
-        public final boolean serverEmpty;
         private final int part;
 
         private Catalog(int part, QuerySnapshot result) {
             this.part = part;
-            serverEmpty = result.isEmpty();
             List<ListeningCatalogEntry> validParents = new ArrayList<>();
             for (DocumentSnapshot document : result.getDocuments()) {
                 ListeningCatalogEntry entry = ListeningCatalogEntry.read(
@@ -104,7 +102,6 @@ public class ListeningRepository {
 
         Catalog(int part, List<ListeningCatalogEntry> entries) {
             this.part = part;
-            serverEmpty = entries.isEmpty();
             this.entries = ybmEntries(entries);
         }
 
