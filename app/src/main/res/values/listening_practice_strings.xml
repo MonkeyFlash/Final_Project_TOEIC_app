@@ -102,7 +102,6 @@
     <string name="listening_vietnamese_translation">Vietnamese Translation</string>
     <string name="listening_confirm_submit">Submit practice?</string>
     <string name="listening_keep_practicing">Keep Practicing</string>
-    <string name="listening_submit_account">Sign in with the account that started this session to submit.</string>
     <string name="listening_stats_failed">Could not save your statistics. Try submitting again.</string>
     <string name="listening_confirm_leave">Leave practice?</string>
     <string name="listening_confirm_leave_detail">Your answers will be lost if you leave without submitting.</string>

@@ -34,15 +34,12 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Locale;
-import java.util.Objects;
-import java.util.UUID;
 
 public class ListeningLearn extends AppCompatActivity {
     private static final int READ_MS = 10_000;
     private final Handler clock = new Handler(Looper.getMainLooper());
     private ListeningAttempt attempt;
     private String attemptId;
-    private String statsAttemptId, statsOwner;
     private ArrayList<String> answers;
     private int index;
     private int breakTarget = -1;
@@ -88,8 +85,6 @@ public class ListeningLearn extends AppCompatActivity {
             return;
         }
         attemptId = input.getString(ListeningAttempt.EXTRA_ID);
-        statsAttemptId = attemptId != null ? attemptId : input.getString("statsAttemptId");
-        if (statsAttemptId == null) statsAttemptId = UUID.randomUUID().toString();
         answers = input.getStringArrayList("answers");
         if (answers == null || answers.size() != attempt.questionCount()) {
             answers = new ArrayList<>();
@@ -98,7 +93,6 @@ public class ListeningLearn extends AppCompatActivity {
         index = Math.max(0, Math.min(input.getInt("index"), attempt.questionCount() - 1));
         breakTarget = input.getInt("breakTarget", -1);
         review = input.getBoolean("review");
-        if (!review) statsOwner = state == null ? ListeningStats.currentUid() : state.getString("statsOwner");
         replayAllowed = review || input.getBoolean(ListeningIntro.EXTRA_REPLAY, true);
         speed = input.getFloat("speed", 1f);
         int units = attempt.unitCount();
@@ -575,11 +569,7 @@ public class ListeningLearn extends AppCompatActivity {
 
     private void submit(int[] score) {
         if (submitted) return;
-        if (!Objects.equals(statsOwner, ListeningStats.currentUid())) {
-            Toast.makeText(this, getString(R.string.listening_submit_account), Toast.LENGTH_LONG).show();
-            return;
-        }
-        if (!ListeningStats.get(this).record(statsAttemptId, score[0], attempt.questionCount())) {
+        if (!ListeningStats.get(this).record(score[0], attempt.questionCount())) {
             Toast.makeText(this, getString(R.string.listening_stats_failed), Toast.LENGTH_LONG).show();
             return;
         }
@@ -669,8 +659,6 @@ public class ListeningLearn extends AppCompatActivity {
         // Activity mới đọc lại cùng snapshot của lượt làm, còn các mảng dưới giữ tiến độ từng nhóm.
         if (attemptId != null) out.putString(ListeningAttempt.EXTRA_ID, attemptId);
         else out.putSerializable("session", attempt.unitAt(0));
-        out.putString("statsAttemptId", statsAttemptId);
-        out.putString("statsOwner", statsOwner);
         out.putStringArrayList("answers", answers);
         out.putInt("index", index);
         out.putInt("breakTarget", breakTarget);

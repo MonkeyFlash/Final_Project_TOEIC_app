@@ -15,7 +15,6 @@ import androidx.fragment.app.Fragment;
 
 import com.example.finalproject.R;
 import com.example.finalproject.auth.Login;
-import com.example.finalproject.listening.ListeningStats;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FieldValue;
@@ -47,7 +46,6 @@ public class MainActivity extends AppCompatActivity {
         });
         initView();
         if (!authCheck()) return;
-        ListeningStats.get(this);
         tabChange(savedInstanceState);
         saveUserToFirestore();
     }

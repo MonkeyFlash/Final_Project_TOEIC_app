@@ -893,100 +893,25 @@ public class ListeningYbmAvdTest {
         }
     }
 
-    @Test public void existingAccountDedupRotationOfflineAndSwitch() throws Exception {
-        org.junit.Assume.assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("localAuth")));
-        FirebaseAuth auth = FirebaseAuth.getInstance();
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
-        String email = "listening-a-" + System.nanoTime() + "@example.test";
-        String password = "emulator-test-password";
-        auth.signOut();
-        try {
-            Tasks.await(auth.createUserWithEmailAndPassword(email, password), 15, TimeUnit.SECONDS);
-            String uid = auth.getCurrentUser().getUid();
-            DocumentReference first = db.collection("users").document(uid);
-            Map<String, Object> old = new HashMap<>();
-            old.put("listening_total_questions", 100L);
-            old.put("listening_correct_questions", 80L);
-            old.put("displayName", "Old emulator user");
-            Tasks.await(first.set(old), 15, TimeUnit.SECONDS);
-            auth.signOut();
-            Tasks.await(auth.signInWithEmailAndPassword(email, password), 15, TimeUnit.SECONDS);
-            try (ActivityScenario<ListeningList> list = ActivityScenario.launch(ListeningList.class)) {
-                await(() -> onView(withId(R.id.tvTotalQuestions)).check(matches(withText("80/100"))));
-                screenshot("fix-tai-khoan-cu");
-            }
-            try (ActivityScenario<ListeningLearn> learn = ActivityScenario.launch(practice(context(), 2, 1, true))) {
-                onView(withId(R.id.optionA)).perform(scrollTo(), click());
-                onView(withId(R.id.btnListeningNext)).perform(click());
-                onView(withText("Submit")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
-            }
-            await(() -> onView(withId(R.id.listeningResultScore)).check(matches(withText(containsString("1/1")))));
-            rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
-            rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-            assertServerCounters(first, 81, 101);
-            androidx.test.espresso.Espresso.pressBackUnconditionally();
-
-            try (ActivityScenario<ListeningList> list = ActivityScenario.launch(ListeningList.class)) {
-                await(() -> onView(withId(R.id.tvTotalQuestions)).check(matches(withText("81/101"))));
-                screenshot("fix-da-dong-bo");
-                Tasks.await(db.disableNetwork(), 15, TimeUnit.SECONDS);
-                String a = "attempt-A", b = "attempt-B";
-                list.onActivity(activity -> {
-                    ListeningStats stats = ListeningStats.get(activity);
-                    assertTrue(stats.record(a, 1, 1));
-                    assertTrue(stats.record(a, 1, 1));
-                    assertTrue(stats.record(b, 1, 1));
-                    assertTrue(stats.record(a, 1, 1));
-                });
-                await(() -> onView(withId(R.id.tvTotalQuestions)).check(matches(withText("83/103"))));
-                list.recreate();
-                onView(withId(R.id.tvTotalQuestions)).check(matches(withText("83/103")));
-                screenshot("fix-thong-ke-offline");
-                auth.signOut();
-                Tasks.await(auth.createUserWithEmailAndPassword("listening-b-" + System.nanoTime()
-                        + "@example.test", password), 15, TimeUnit.SECONDS);
-                DocumentReference second = db.collection("users").document(auth.getCurrentUser().getUid());
-                await(() -> onView(withId(R.id.tvTotalQuestions)).check(matches(withText("0/0"))));
-                screenshot("fix-doi-tai-khoan");
-                Tasks.await(db.enableNetwork(), 15, TimeUnit.SECONDS);
-                list.onActivity(activity -> assertTrue(ListeningStats.get(activity).record(a, 0, 1)));
-                assertServerCounters(second, 0, 1);
-                try {
-                    Tasks.await(first.get(Source.SERVER), 15, TimeUnit.SECONDS);
-                    fail("Second account could read the first account's counters");
-                } catch (java.util.concurrent.ExecutionException denied) {
-                    assertTrue(denied.getCause() instanceof com.google.firebase.firestore.FirebaseFirestoreException);
-                    assertEquals(com.google.firebase.firestore.FirebaseFirestoreException.Code.PERMISSION_DENIED,
-                            ((com.google.firebase.firestore.FirebaseFirestoreException) denied.getCause()).getCode());
-                }
-                auth.signOut();
-                Tasks.await(auth.signInWithEmailAndPassword(email, password), 15, TimeUnit.SECONDS);
-                assertServerCounters(first, 83, 103);
-                list.onActivity(activity -> assertTrue(ListeningStats.get(activity).record(a, 1, 1)));
-                onView(withId(R.id.tvTotalQuestions)).check(matches(withText("83/103")));
-                assertServerCounters(first, 83, 103);
-                assertEquals("Old emulator user", Tasks.await(first.get(Source.SERVER),
-                        15, TimeUnit.SECONDS).getString("displayName"));
-                android.util.Log.i("ListeningYbmQA", "UID A: 80/100 → 81/101 after submit and rotations"
-                        + " → 83/103 after offline A–A–B–A; UID B isolated at 0/1");
-            }
+    @Test public void listeningStatsRemainDeviceWideAndUseOnlyTwoLocalCounters() throws Exception {
+        SharedPreferences stats = context().getSharedPreferences("ListeningStats", Context.MODE_PRIVATE);
+        stats.edit().clear().putInt("total_questions", 20).putInt("total_correct", 13).commit();
+        try (ActivityScenario<ListeningList> list = ActivityScenario.launch(ListeningList.class)) {
+            onView(withId(R.id.tvTotalQuestions)).check(matches(withText("13/20")));
+            list.onActivity(activity -> {
+                ListeningStats counter = ListeningStats.get(activity);
+                assertTrue(counter.record(1, 3));
+                assertTrue(counter.record(0, 2));
+            });
+            onView(withId(R.id.tvTotalQuestions)).check(matches(withText("14/25")));
+            list.recreate();
+            onView(withId(R.id.tvTotalQuestions)).check(matches(withText("14/25")));
+            assertEquals(14, stats.getInt("total_correct", 0));
+            assertEquals(25, stats.getInt("total_questions", 0));
+            assertEquals(2, stats.getAll().size());
         } finally {
-            Tasks.await(db.enableNetwork(), 15, TimeUnit.SECONDS);
-            auth.signOut();
+            stats.edit().clear().commit();
         }
-    }
-
-    private static void assertServerCounters(DocumentReference doc, long correct, long total) throws Exception {
-        long deadline = SystemClock.elapsedRealtime() + 25_000;
-        DocumentSnapshot snapshot;
-        do {
-            snapshot = Tasks.await(doc.get(Source.SERVER), 8, TimeUnit.SECONDS);
-            if (Long.valueOf(correct).equals(snapshot.getLong("listening_correct_questions"))
-                    && Long.valueOf(total).equals(snapshot.getLong("listening_total_questions"))) return;
-            SystemClock.sleep(150);
-        } while (SystemClock.elapsedRealtime() < deadline);
-        assertEquals(Long.valueOf(total), snapshot.getLong("listening_total_questions"));
-        assertEquals(Long.valueOf(correct), snapshot.getLong("listening_correct_questions"));
     }
 
     @Test public void partOneWaitsForImageRetriesAndIgnoresPreviousRequest() throws Exception {
@@ -1194,10 +1119,6 @@ public class ListeningYbmAvdTest {
             screenshot("b43-chua-cau-3");
             androidx.test.espresso.Espresso.pressBack();
             onView(withId(R.id.listeningResultScore)).check(matches(withText(containsString("5/7"))));
-            assertServerCounters(user, 5, 7);
-            InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
-                    assertTrue(ListeningStats.get(context()).record(attemptId, 5, 7)));
-            assertServerCounters(user, 5, 7);
             onView(withId(R.id.btnBack)).perform(click());
         } finally {
             auth.signOut();
