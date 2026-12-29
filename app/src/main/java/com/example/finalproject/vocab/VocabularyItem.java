@@ -1,8 +1,10 @@
 package com.example.finalproject.vocab;
 
 import com.google.firebase.firestore.Exclude;
+import com.google.firebase.firestore.IgnoreExtraProperties;
 import com.google.firebase.firestore.PropertyName;
 
+@IgnoreExtraProperties
 public class VocabularyItem {
     @Exclude
     private String id;
@@ -11,10 +13,8 @@ public class VocabularyItem {
 
     @PropertyName("POS")
     private String POS;
-    private String audio;
     private String example;
     private String meaning;
-    private String picture;
     private String pronunciation;
     private int topic;
     private String word;
@@ -22,12 +22,10 @@ public class VocabularyItem {
     public VocabularyItem() {
     }
 
-    public VocabularyItem(String POS, String audio, String example, String meaning, String picture, String pronunciation, int topic, String word) {
+    public VocabularyItem(String POS, String example, String meaning, String pronunciation, int topic, String word) {
         this.POS = POS;
-        this.audio = audio;
         this.example = example;
         this.meaning = meaning;
-        this.picture = picture;
         this.pronunciation = pronunciation;
         this.topic = topic;
         this.word = word;
@@ -63,14 +61,6 @@ public class VocabularyItem {
         this.POS = POS;
     }
 
-    public String getAudio() {
-        return audio;
-    }
-
-    public void setAudio(String audio) {
-        this.audio = audio;
-    }
-
     public String getExample() {
         return example;
     }
@@ -95,14 +85,6 @@ public class VocabularyItem {
         if (this.meaning == null || this.meaning.isEmpty()) {
             this.meaning = meaning;
         }
-    }
-
-    public String getPicture() {
-        return picture;
-    }
-
-    public void setPicture(String picture) {
-        this.picture = picture;
     }
 
     public String getPronunciation() {
