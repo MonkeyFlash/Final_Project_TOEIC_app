@@ -319,6 +319,8 @@ public class VocabQuiz extends AppCompatActivity {
             tvFeedbackTitle.setTextColor(Color.parseColor("#D93025"));
             layoutQuizFeedback.setBackgroundResource(R.drawable.bg_status_progress);
 
+            // Trả lời sai thì cập nhật lại trạng thái chưa thuộc
+            VocabProgressHelper.saveWordLearned(this, topicId, q.wordItem.getId(), false);
         } else {
             score++;
             tvQuizScore.setText("Score: " + score);
@@ -326,6 +328,8 @@ public class VocabQuiz extends AppCompatActivity {
             tvFeedbackTitle.setTextColor(Color.parseColor("#159B4B"));
             layoutQuizFeedback.setBackgroundResource(R.drawable.bg_card_green);
 
+            // Trả lời đúng thì lưu trạng thái đã thuộc từ (Learned)
+            VocabProgressHelper.saveWordLearned(this, topicId, q.wordItem.getId(), true);
         }
 
         String example = q.wordItem.getExample();
@@ -369,7 +373,7 @@ public class VocabQuiz extends AppCompatActivity {
         tvResultPercent.setText("Accuracy: " + percent + "%");
 
         if (percent >= 80) {
-            tvResultMessage.setText("Xuất sắc! Bạn đã hoàn thành bài Quiz.");
+            tvResultMessage.setText("Xuất sắc! Các từ trả lời đúng đã được đánh dấu Learned.");
         } else if (percent >= 50) {
             tvResultMessage.setText("Khá tốt! Hãy ôn lại các từ còn nhầm lẫn bằng Flashcard nhé.");
         } else {

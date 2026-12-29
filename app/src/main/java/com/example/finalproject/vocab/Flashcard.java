@@ -21,12 +21,6 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 import java.util.Locale;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.Collections;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FieldValue;
-import com.google.firebase.firestore.SetOptions;
 
 public class Flashcard extends AppCompatActivity {
 
@@ -39,10 +33,6 @@ public class Flashcard extends AppCompatActivity {
     TextView btnSpeaker, tvWord, tvPronunciation, tvWordType;
     View dividerLine;
     TextView tvMeaning, tvExample, tvFlip;
-    private Button btnMarkLearned;
-    private final Set<String> learned = new HashSet<>();
-    private final Set<String> saving = new HashSet<>();
-    private String uid;
     Button btnPrev, btnNext, btnPracticeNow;
 
     // 2. Dữ liệu và Firestore
@@ -79,13 +69,6 @@ public class Flashcard extends AppCompatActivity {
 
         initViews();
         setupEvents();
-        uid = FirebaseAuth.getInstance().getUid();
-        if (uid != null) {
-            db.collection("users").document(uid).get().addOnSuccessListener(this, profile -> {
-                learned.addAll(VocabProgressHelper.learnedIds(profile));
-                refreshLearnedButton();
-            });
-        }
 
         // Tải danh sách từ vựng từ Firebase
         loadWordsFromDatabase();
@@ -107,7 +90,6 @@ public class Flashcard extends AppCompatActivity {
         tvExample = findViewById(R.id.tvExample);
         tvFlip = findViewById(R.id.tvFlip);
 
-        btnMarkLearned = findViewById(R.id.btnMarkLearned);
         btnPrev = findViewById(R.id.btnPrev);
         btnNext = findViewById(R.id.btnNext);
         btnPracticeNow = findViewById(R.id.btnPracticeNow);
@@ -128,7 +110,6 @@ public class Flashcard extends AppCompatActivity {
 
     private void setupEvents() {
         // Nút quay lại
-        btnMarkLearned.setOnClickListener(v -> markCurrentWordLearned());
         btnBack.setOnClickListener(v -> finish());
 
         // Bấm vào thẻ hoặc dòng chữ "Chạm để xem nghĩa" để lật thẻ
@@ -180,7 +161,6 @@ public class Flashcard extends AppCompatActivity {
     private void displayCurrentCard() {
         if (listWords.isEmpty() || currentIndex >= listWords.size()) return;
 
-        refreshLearnedButton();
         VocabularyItem currentItem = listWords.get(currentIndex);
 
         // Cập nhật số thứ tự: Ví dụ "1/40"
@@ -226,37 +206,6 @@ public class Flashcard extends AppCompatActivity {
     }
 
     // Chuyển sang từ sau
-    private void refreshLearnedButton() {
-        if (listWords.isEmpty()) return;
-        String id = listWords.get(currentIndex).getId();
-        boolean marked = learned.contains(id);
-        btnMarkLearned.setEnabled(uid != null && !marked && !saving.contains(id));
-        btnMarkLearned.setText(marked ? "Đã thuộc" : saving.contains(id) ? "Đang lưu…" : "Thuộc");
-    }
-
-    private void markCurrentWordLearned() {
-        if (listWords.isEmpty() || uid == null || !uid.equals(FirebaseAuth.getInstance().getUid())) return;
-        String id = listWords.get(currentIndex).getId();
-        if (id == null || learned.contains(id) || !saving.add(id)) return;
-        refreshLearnedButton();
-        db.collection("users").document(uid)
-                .set(Collections.singletonMap(VocabProgressHelper.LEARNED_IDS,
-                        FieldValue.arrayUnion(id)), SetOptions.merge())
-                .addOnCompleteListener(task -> {
-                    saving.remove(id);
-                    if (!uid.equals(FirebaseAuth.getInstance().getUid())) return;
-                    if (task.isSuccessful()) {
-                        learned.add(id);
-                        VocabProgressHelper.saveWordLearned(getApplicationContext(), topicId, id, true);
-                    }
-                    if (isFinishing() || isDestroyed()) return;
-                    refreshLearnedButton();
-                    if (!task.isSuccessful()) {
-                        Toast.makeText(this, "Chưa lưu được từ. Hãy thử lại.", Toast.LENGTH_SHORT).show();
-                    }
-                });
-    }
-
     private void showNextWord() {
         if (currentIndex < listWords.size() - 1) {
             currentIndex++;

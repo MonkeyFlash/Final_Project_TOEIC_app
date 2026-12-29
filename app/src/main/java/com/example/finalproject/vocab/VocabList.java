@@ -3,10 +3,6 @@ package com.example.finalproject.vocab;
 import android.content.Intent;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.view.View;
-import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -28,16 +24,14 @@ import java.util.Locale;
 
 public class VocabList extends AppCompatActivity {
 
-    TextView btnBack, btnSearch, tvTopicName, tvProgressDetail, tvWordCount, tvProgressPercent;
-    EditText edtSearchWord;
+    TextView btnBack, tvTopicName, tvProgressDetail, tvWordCount, tvProgressPercent;
     ProgressBar progressVocabulary;
     TextView btnStudyFlashcard, btnQuiz;
 
     // RecyclerView và Adapter hiển thị danh sách từ vựng
     RecyclerView rvVocabulary;
     VocabAdapter vocabAdapter;
-    ArrayList<VocabularyItem> allWords = new ArrayList<>();  // Lưu toàn bộ từ của chủ đề
-    ArrayList<VocabularyItem> listWords = new ArrayList<>(); // Lưu danh sách đang hiển thị (sau khi lọc)
+    ArrayList<VocabularyItem> listWords = new ArrayList<>();
 
     FirebaseFirestore db;
     int topicId = 1;
@@ -77,15 +71,13 @@ public class VocabList extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         // Cập nhật lại tiến độ khi người dùng học Flashcard hoặc Quiz xong quay về
-        if (!allWords.isEmpty()) {
+        if (!listWords.isEmpty()) {
             refreshLearnedProgress();
         }
     }
 
     private void initViews() {
         btnBack = findViewById(R.id.btnBack);
-        btnSearch = findViewById(R.id.btnSearch);
-        edtSearchWord = findViewById(R.id.edtSearchWord);
         tvTopicName = findViewById(R.id.tvTopicName);
         tvProgressDetail = findViewById(R.id.tvProgressDetail);
         tvWordCount = findViewById(R.id.tvWordCount);
@@ -103,12 +95,11 @@ public class VocabList extends AppCompatActivity {
     // Thiết lập RecyclerView và Adapter
     private void setupRecyclerView() {
         rvVocabulary.setLayoutManager(new LinearLayoutManager(this));
-        rvVocabulary.setNestedScrollingEnabled(false);
 
         vocabAdapter = new VocabAdapter(
                 this,
                 listWords,
-                word -> speakWord(word)
+                this::speakWord
         );
         rvVocabulary.setAdapter(vocabAdapter);
     }
@@ -124,33 +115,6 @@ public class VocabList extends AppCompatActivity {
 
     private void setupEvents() {
         btnBack.setOnClickListener(v -> finish());
-
-        // Bấm nút kính lúp để ẩn/hiện ô tìm kiếm
-        btnSearch.setOnClickListener(v -> {
-            if (edtSearchWord.getVisibility() == View.VISIBLE) {
-                edtSearchWord.setText("");
-                edtSearchWord.setVisibility(View.GONE);
-            } else {
-                edtSearchWord.setVisibility(View.VISIBLE);
-                edtSearchWord.requestFocus();
-            }
-        });
-
-        // Lọc từ vựng ngay khi gõ chữ vào ô tìm kiếm
-        edtSearchWord.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                filterWords(s.toString());
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
 
         // Mở màn hình Flashcard
         btnStudyFlashcard.setOnClickListener(v -> {
@@ -169,27 +133,6 @@ public class VocabList extends AppCompatActivity {
         });
     }
 
-    // Lọc danh sách từ theo từ tiếng Anh, nghĩa tiếng Việt hoặc từ loại
-    private void filterWords(String query) {
-        String key = query.trim().toLowerCase();
-        listWords.clear();
-
-        if (key.isEmpty()) {
-            listWords.addAll(allWords);
-        } else {
-            for (VocabularyItem item : allWords) {
-                String word = item.getWord() != null ? item.getWord().toLowerCase() : "";
-                String meaning = item.getMeaning() != null ? item.getMeaning().toLowerCase() : "";
-                String pos = item.getPOS() != null ? item.getPOS().toLowerCase() : "";
-
-                if (word.contains(key) || meaning.contains(key) || pos.contains(key)) {
-                    listWords.add(item);
-                }
-            }
-        }
-        vocabAdapter.notifyDataSetChanged();
-    }
-
     // Phát âm từ vựng bằng TextToSpeech
     private void speakWord(String word) {
         if (tts != null && word != null && !word.isEmpty()) {
@@ -203,46 +146,41 @@ public class VocabList extends AppCompatActivity {
                 .whereEqualTo("topic", topicId)
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
-                    allWords.clear();
+                    listWords.clear();
 
                     for (DocumentSnapshot document : queryDocumentSnapshots) {
                         VocabularyItem item = document.toObject(VocabularyItem.class);
                         if (item != null) {
                             item.setId(document.getId());
-                            allWords.add(item);
+                            listWords.add(item);
                         }
                     }
 
                     refreshLearnedProgress();
                 })
-                .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Lỗi tải từ vựng: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                });
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "Lỗi tải từ vựng: " + e.getMessage(), Toast.LENGTH_SHORT).show()
+                );
     }
 
     // Tải danh sách từ đã học từ SharedPreferences và cập nhật giao diện
     private void refreshLearnedProgress() {
         ArrayList<String> learnedIds = VocabProgressHelper.getLearnedIdsForTopic(this, topicId);
-        for (VocabularyItem item : allWords) {
-            if (item.getId() != null && learnedIds.contains(item.getId())) {
-                item.setLearned(true);
-            } else {
-                item.setLearned(false);
-            }
-        }
-        filterWords(edtSearchWord.getText().toString());
-        updateProgressUI();
-    }
-
-    // Cập nhật Progress Card và Word Count khớp với số từ đã học thực tế
-    private void updateProgressUI() {
-        int totalWords = allWords.size();
         int learnedWords = 0;
-        for (VocabularyItem item : allWords) {
-            if (item.isLearned()) {
+        for (VocabularyItem item : listWords) {
+            boolean isLearned = item.getId() != null && learnedIds.contains(item.getId());
+            item.setLearned(isLearned);
+            if (isLearned) {
                 learnedWords++;
             }
         }
+        vocabAdapter.notifyDataSetChanged();
+        updateProgressUI(learnedWords);
+    }
+
+    // Cập nhật Progress Card và Word Count khớp với số từ đã học thực tế
+    private void updateProgressUI(int learnedWords) {
+        int totalWords = listWords.size();
 
         int percent = 0;
         if (totalWords > 0) {
