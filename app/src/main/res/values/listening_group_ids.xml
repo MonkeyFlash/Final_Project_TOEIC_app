@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="listeningGroupQuestion1" type="id" />
+    <item name="listeningGroupQuestion2" type="id" />
+    <item name="listeningGroupQuestion3" type="id" />
+    <item name="listeningGroup1A" type="id" /><item name="listeningGroup1B" type="id" /><item name="listeningGroup1C" type="id" /><item name="listeningGroup1D" type="id" />
+    <item name="listeningGroup2A" type="id" /><item name="listeningGroup2B" type="id" /><item name="listeningGroup2C" type="id" /><item name="listeningGroup2D" type="id" />
+    <item name="listeningGroup3A" type="id" /><item name="listeningGroup3B" type="id" /><item name="listeningGroup3C" type="id" /><item name="listeningGroup3D" type="id" />
+</resources>

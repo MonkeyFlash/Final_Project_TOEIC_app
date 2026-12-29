@@ -516,7 +516,7 @@ abstract class ListeningPartActivity extends AppCompatActivity {
         });
 
         TextView tvQuestion = block.findViewById(R.id.tvQuestion);
-        if (part == 2 || item.question == null || item.question.trim().isEmpty()) {
+        if (part <= 2 || item.question == null || item.question.trim().isEmpty()) {
             tvQuestion.setVisibility(View.GONE);
         } else {
             tvQuestion.setText(item.question);
@@ -533,6 +533,12 @@ abstract class ListeningPartActivity extends AppCompatActivity {
             tvC.setVisibility(View.GONE);
             tvD.setVisibility(View.GONE);
             block.findViewById(R.id.optionD).setVisibility(View.GONE);
+        } else if (part == 1) {
+            // Part 1 chỉ hiện ký hiệu A/B/C/D dưới hình, không hiện nội dung đáp án.
+            tvA.setVisibility(View.GONE);
+            tvB.setVisibility(View.GONE);
+            tvC.setVisibility(View.GONE);
+            tvD.setVisibility(View.GONE);
         } else {
             tvA.setText(item.optionA);
             tvB.setText(item.optionB);

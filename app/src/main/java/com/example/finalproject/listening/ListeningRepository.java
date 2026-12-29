@@ -87,12 +87,10 @@ public class ListeningRepository {
 
     public static final class Catalog {
         public final List<ListeningCatalogEntry> entries;
-        public final boolean serverEmpty;
         private final int part;
 
         private Catalog(int part, QuerySnapshot result) {
             this.part = part;
-            serverEmpty = result.isEmpty();
             List<ListeningCatalogEntry> validParents = new ArrayList<>();
             for (DocumentSnapshot document : result.getDocuments()) {
                 ListeningCatalogEntry entry = ListeningCatalogEntry.read(
@@ -104,7 +102,6 @@ public class ListeningRepository {
 
         Catalog(int part, List<ListeningCatalogEntry> entries) {
             this.part = part;
-            serverEmpty = entries.isEmpty();
             this.entries = ybmEntries(entries);
         }
 
@@ -132,6 +129,7 @@ public class ListeningRepository {
             "Không kết nối được dữ liệu bài nghe. Hãy kiểm tra mạng và thử lại.";
 
     private Query catalogQuery(int part) {
+        // Đọc cả hai dải ID YBM đang tồn tại; Catalog sẽ giữ bản canonical khi chúng trùng nhóm câu.
         return FirebaseFirestore.getInstance().collection("questions_part" + part)
                 .orderBy(FieldPath.documentId()).startAt("t01_").endAt("t20_\uf8ff");
     }
@@ -156,6 +154,7 @@ public class ListeningRepository {
 
             @Override public void onEvent(QuerySnapshot result, FirebaseFirestoreException error) {
                 if (finished) return;
+                // Không báo thành công từ cache: lần retry này cần xác nhận dữ liệu mới từ server.
                 if (error == null && (result == null || result.getMetadata().isFromCache())) return;
                 cancel();
                 if (error != null) callback.failed(loadErrorResource(error));
@@ -197,56 +196,7 @@ public class ListeningRepository {
         }
         List<ListeningCatalogEntry> candidates = new ArrayList<>(catalog.entries);
         Collections.shuffle(candidates, random);
-        fillAttempt(catalog.part, count, candidates, 0, new ArrayList<>(), new HashSet<>(), callback);
-    }
-
-    void loadMulti(int[] counts, Random random, AttemptCallback callback) {
-        int parts = 0;
-        for (int part = 1; part <= 4; part++) {
-            if (counts[part] < 0 || counts[part] > ListeningAttempt.catalogLimit(part)) {
-                callback.failed(R.string.listening_invalid_count);
-                return;
-            }
-            if (counts[part] > 0) parts++;
-        }
-        if (parts < 2) {
-            callback.failed(R.string.listening_invalid_parts);
-            return;
-        }
-        loadMultiPart(counts.clone(), 1, random, new ArrayList<>(), new HashSet<>(), callback);
-    }
-
-    private void loadMultiPart(int[] counts, int from, Random random, List<ListeningSession> units,
-                               Set<String> audioPaths, AttemptCallback callback) {
-        int next = from;
-        while (next <= 4 && counts[next] == 0) next++;
-        if (next > 4) {
-            ListeningAttempt attempt = new ListeningAttempt(0, units);
-            if (attempt.isValid()) callback.loaded(attempt);
-            else callback.failed(R.string.listening_invalid_unit);
-            return;
-        }
-        final int part = next;
-        loadCatalog(part, new CatalogCallback() {
-            public void loaded(Catalog catalog) {
-                List<ListeningCatalogEntry> candidates = new ArrayList<>(catalog.entries);
-                Collections.shuffle(candidates, random);
-                fillAttempt(part, counts[part], candidates, 0, new ArrayList<>(), audioPaths,
-                        new AttemptCallback() {
-                            public void loaded(ListeningAttempt attempt) {
-                                for (int i = 0; i < attempt.unitCount(); i++) units.add(attempt.unit(i));
-                                loadMultiPart(counts, part + 1, random, units, audioPaths, callback);
-                            }
-
-                            public void failed(int reason, int ignoredPart) { fail(reason); }
-                        });
-            }
-
-            public void failed(int reason) { fail(reason); }
-            public void timedOut(int reason) { fail(reason); }
-
-            private void fail(int reason) { callback.failed(reason, part); }
-        });
+        fillAttempt(catalog.part, count, candidates, 0, new ArrayList<>(), new HashSet<>(), true, callback);
     }
 
     public void loadTest(Catalog catalog, int ybmNumber, AttemptCallback callback) {
@@ -267,15 +217,17 @@ public class ListeningRepository {
                 return;
             }
         }
-        fillAttempt(catalog.part, count, selected, 0, new ArrayList<>(), null, callback);
+        fillAttempt(catalog.part, count, selected, 0, new ArrayList<>(), null, false, callback);
     }
 
     private void fillAttempt(int part, int count, List<ListeningCatalogEntry> candidates, int offset,
-                            List<ListeningSession> units, Set<String> audioPaths, AttemptCallback callback) {
+                            List<ListeningSession> units, Set<String> audioPaths, boolean allowPartial,
+                            AttemptCallback callback) {
         int remaining = count - units.size();
         if (remaining == 0 || offset == candidates.size()) {
-            if (remaining > 0) callback.failed(R.string.listening_insufficient_questions);
-            else {
+            if (remaining > 0 && (!allowPartial || units.isEmpty())) {
+                callback.failed(R.string.listening_insufficient_questions);
+            } else {
                 ListeningAttempt attempt = new ListeningAttempt(part, units);
                 if (attempt.isValid()) callback.loaded(attempt);
                 else callback.failed(R.string.listening_invalid_unit);
@@ -294,7 +246,7 @@ public class ListeningRepository {
                     units.add(unit);
                 }
             }
-            fillAttempt(part, count, candidates, end, units, audioPaths, callback);
+            fillAttempt(part, count, candidates, end, units, audioPaths, allowPartial, callback);
         }).addOnFailureListener(error -> callback.failed(loadErrorResource(error)));
     }
 
@@ -304,6 +256,7 @@ public class ListeningRepository {
 
     Task<ListeningSession> resolve(ListeningCatalogEntry entry) {
         if (entry.part <= 2) return Tasks.forResult(entry.resolve(Collections.emptyMap()));
+        // P3–P4 tối đa có ba câu con; giới hạn 4 để còn phát hiện dữ liệu thừa/bất thường.
         return FirebaseFirestore.getInstance().collection("questions_part" + entry.part)
                 .document(entry.documentId).collection("questions").limit(4).get(Source.SERVER)
                 .onSuccessTask(result -> {

@@ -26,7 +26,7 @@ import androidx.fragment.app.Fragment;
 import com.bumptech.glide.Glide;
 import com.example.finalproject.R;
 import com.example.finalproject.grammar.GrammarTopic;
-import com.example.finalproject.listening.ListeningList;
+import com.example.finalproject.listening.ListeningParts;
 import com.example.finalproject.reading.ReadingList;
 import com.example.finalproject.test.TestList;
 import com.example.finalproject.vocab.VocabTopic;
@@ -240,7 +240,7 @@ public class HomeFragment extends Fragment {
         }));
 
         cardListening.setOnClickListener(v -> animateClick(v, () -> {
-            startActivity(new Intent(requireActivity(), ListeningList.class));
+            startActivity(new Intent(requireActivity(), ListeningParts.class));
         }));
 
         cardReading.setOnClickListener(v -> animateClick(v, () -> {

@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:id="@+id/main"
-    android:background="@color/b5_bg">
+    android:background="@color/listening_surface">
     <include layout="@layout/practice_header" />
 
     <ScrollView
@@ -13,7 +13,6 @@
         android:layout_height="0dp"
         android:id="@+id/b5Scroll"
         android:layout_weight="1"
-        android:clipToPadding="false"
         android:fillViewport="true">
         <LinearLayout
             android:layout_width="match_parent"
@@ -22,9 +21,47 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:paddingTop="16dp"
-            android:paddingBottom="22dp"
+            android:paddingBottom="4dp"
             android:focusableInTouchMode="true"
             android:id="@+id/b5Body">
+            <LinearLayout
+                android:id="@+id/b5Stats"
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:background="@drawable/bg_white_card"
+                android:elevation="3dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:padding="8dp">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <TextView android:id="@+id/tvTotalQuestions" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#2585F7" android:textSize="25sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Questions" android:textColor="#596783" android:textSize="14sp" />
+                </LinearLayout>
+                <View android:layout_width="1dp" android:layout_height="60dp" android:background="#DCE5F2" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <TextView android:id="@+id/tvAccuracy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#2585F7" android:textSize="25sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Accuracy" android:textColor="#596783" android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="14dp"
+                android:text="@string/listening_choose_part"
+                android:textColor="@color/b5_text"
+                android:textSize="22sp"
+                android:textStyle="bold" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

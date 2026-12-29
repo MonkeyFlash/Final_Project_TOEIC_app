@@ -5,7 +5,5 @@
     <item type="id" name="itemPart3" />
     <item type="id" name="itemPart4" />
     <item type="id" name="listeningByPart" />
-    <item type="id" name="listeningCombined" />
-    <item type="id" name="listeningFull" />
     <item type="id" name="listeningCount" />
 </resources>

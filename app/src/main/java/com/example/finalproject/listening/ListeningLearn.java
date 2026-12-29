@@ -34,19 +34,15 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Locale;
-import java.util.Objects;
-import java.util.UUID;
 
 public class ListeningLearn extends AppCompatActivity {
     private static final int READ_MS = 10_000;
     private final Handler clock = new Handler(Looper.getMainLooper());
     private ListeningAttempt attempt;
     private String attemptId;
-    private String statsAttemptId, statsOwner;
     private ArrayList<String> answers;
     private int index;
     private int breakTarget = -1;
-    private int filter;
     private int[] positions;
     private int[] readingLeft;
     private boolean[] started;
@@ -80,6 +76,7 @@ public class ListeningLearn extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        // Khi khôi phục Activity, dùng Bundle đã lưu thay vì Intent ban đầu để giữ tiến độ mới nhất.
         Bundle input = state == null ? getIntent().getExtras() : state;
         attempt = ListeningAttempt.read(this, input);
         if (attempt == null || !attempt.isValid()) {
@@ -88,8 +85,6 @@ public class ListeningLearn extends AppCompatActivity {
             return;
         }
         attemptId = input.getString(ListeningAttempt.EXTRA_ID);
-        statsAttemptId = attemptId != null ? attemptId : input.getString("statsAttemptId");
-        if (statsAttemptId == null) statsAttemptId = UUID.randomUUID().toString();
         answers = input.getStringArrayList("answers");
         if (answers == null || answers.size() != attempt.questionCount()) {
             answers = new ArrayList<>();
@@ -97,9 +92,7 @@ public class ListeningLearn extends AppCompatActivity {
         }
         index = Math.max(0, Math.min(input.getInt("index"), attempt.questionCount() - 1));
         breakTarget = input.getInt("breakTarget", -1);
-        filter = input.getInt("filter", -1);
         review = input.getBoolean("review");
-        if (!review) statsOwner = state == null ? ListeningStats.currentUid() : state.getString("statsOwner");
         replayAllowed = review || input.getBoolean(ListeningIntro.EXTRA_REPLAY, true);
         speed = input.getFloat("speed", 1f);
         int units = attempt.unitCount();
@@ -180,7 +173,11 @@ public class ListeningLearn extends AppCompatActivity {
         play.setOnClickListener(v -> {
             if (canPlay()) audio.toggle();
         });
+        findViewById(R.id.btnReviewPlayAudio).setOnClickListener(v -> {
+            if (review && canPlay()) audio.replay();
+        });
         findViewById(R.id.btnReplay).setVisibility(replayAllowed ? View.VISIBLE : View.GONE);
+        findViewById(R.id.listeningReplayControls).setVisibility(replayAllowed || review ? View.VISIBLE : View.GONE);
         findViewById(R.id.btnReplay).setOnClickListener(v -> {
             if (canPlay() && replayAllowed) audio.replay();
         });
@@ -227,6 +224,8 @@ public class ListeningLearn extends AppCompatActivity {
         });
         findViewById(R.id.btnSubmit).setOnClickListener(v -> confirmSubmit());
         findViewById(R.id.btnBack).setOnClickListener(v -> leave());
+        findViewById(R.id.btnBack).setContentDescription(getString(review
+                ? R.string.listening_back_to_results : R.string.listening_back));
         findViewById(R.id.btnTranscript).setOnClickListener(v -> {
             transcriptOpen = !transcriptOpen;
             displayReview();
@@ -240,6 +239,7 @@ public class ListeningLearn extends AppCompatActivity {
         });
     }
 
+    // P3–P4 có ba câu dùng chung một audio; trạng thái phát và thời gian đọc lưu theo nhóm này.
     private int unit() { return attempt.unitIndex(index); }
     private int currentPart() { return attempt.unit(unit()).part; }
 
@@ -254,6 +254,9 @@ public class ListeningLearn extends AppCompatActivity {
         play.setText(playing ? "Ⅱ" : "▶");
         play.setContentDescription(playing ? getString(R.string.listening_pause_audio) : getString(R.string.listening_play_audio));
         play.setEnabled(canPlay());
+        View reviewPlay = findViewById(R.id.btnReviewPlayAudio);
+        reviewPlay.setVisibility(review ? View.VISIBLE : View.GONE);
+        reviewPlay.setEnabled(canPlay());
         seek.setEnabled(canPlay() && replayAllowed);
         findViewById(R.id.btnReplay).setEnabled(canPlay() && replayAllowed);
         findViewById(R.id.btnSpeed).setEnabled(ready);
@@ -310,10 +313,8 @@ public class ListeningLearn extends AppCompatActivity {
     }
 
     private int adjacent(int direction) {
-        for (int next = index + direction; next >= 0 && next < attempt.questionCount(); next += direction) {
-            if (!review || filter < 0 || attempt.questionStatus(next, answers) == filter) return next;
-        }
-        return -1;
+        int target = index + direction;
+        return target >= 0 && target < attempt.questionCount() ? target : -1;
     }
 
     private void navigate(int direction) {
@@ -361,7 +362,9 @@ public class ListeningLearn extends AppCompatActivity {
         breakTarget = -1;
         renderBreak();
         if (newUnit) {
-            if ((newPart || currentPart() == 1) && !review) findViewById(R.id.listeningContent).scrollTo(0, 0);
+            if ((newPart || currentPart() == 1 || currentPart() >= 3) && !review) {
+                findViewById(R.id.listeningContent).scrollTo(0, 0);
+            }
             displayImage();
             prepareAudio();
             startReadingClock();
@@ -458,11 +461,17 @@ public class ListeningLearn extends AppCompatActivity {
     private void displayQuestion() {
         ((TextView) findViewById(R.id.practiceHeaderTitle)).setText(ListeningSetupUi.partTitle(this, currentPart()));
         ListeningSubQuestion q = attempt.questionAt(index);
-        int test = attempt.unitAt(index).testNumber();
         String position = getString(R.string.listening_question_position, index + 1, attempt.questionCount());
-        if (test > 0) position += getString(R.string.listening_with_test_number, test);
-        if (q.questionNumber > 0) position += getString(R.string.listening_original_number, q.questionNumber);
         ((TextView) findViewById(R.id.tvQuestionNumber)).setText(position);
+        findViewById(R.id.tvQuestionNumber).setVisibility(View.VISIBLE);
+        findViewById(R.id.tvListeningQuestion).setVisibility(View.VISIBLE);
+        findViewById(R.id.layoutAnswers).setVisibility(View.VISIBLE);
+        findViewById(R.id.listeningGroupQuestions).setVisibility(View.GONE);
+        TextView reviewPlay = findViewById(R.id.btnReviewPlayAudio);
+        reviewPlay.setText(currentPart() >= 3 ? R.string.listening_review_play_group
+                : R.string.listening_review_play_question);
+        reviewPlay.setContentDescription(getString(currentPart() >= 3
+                ? R.string.listening_review_play_group : R.string.listening_review_play_question));
         ((TextView) findViewById(R.id.tvListeningQuestion)).setText(currentPart() >= 3 ? q.question
                 : currentPart() == 1 ? getString(R.string.listening_prompt_p1) : getString(R.string.listening_prompt_p2));
         for (int i = 0; i < optionIds.length; i++) {
@@ -482,6 +491,8 @@ public class ListeningLearn extends AppCompatActivity {
         previous.setText(crossesPart(previousIndex) ? R.string.listening_previous_part
                 : crossesSegment(previousIndex) ? R.string.listening_previous_passage
                 : R.string.listening_previous_question);
+        previous.setTextColor(getColor(previous.isEnabled() ? R.color.listening_field_text
+                : R.color.listening_muted_text));
         int nextIndex = adjacent(1);
         boolean canAdvance = nextIndex >= 0;
         TextView next = findViewById(R.id.btnListeningNext);
@@ -491,12 +502,12 @@ public class ListeningLearn extends AppCompatActivity {
                 : crossesPart(nextIndex) ? R.string.listening_next_part
                 : crossesSegment(nextIndex) ? R.string.listening_next_passage
                 : R.string.listening_next_question);
-        next.setBackgroundResource(last ? R.drawable.bg_listening_button_blue : 0);
-        next.setTextColor(getColor(last ? R.color.listening_on_button
-                : next.isEnabled() ? R.color.listening_text : R.color.listening_muted_text));
+        next.setBackgroundResource(next.isEnabled() ? R.drawable.bg_button_blue : R.drawable.bg_white_card);
+        next.setTextColor(getColor(next.isEnabled() ? R.color.listening_on_button
+                : R.color.listening_muted_text));
         TextView submit = findViewById(R.id.btnSubmit);
         submit.setText(getString(R.string.listening_back_to_results));
-        submit.setVisibility(review ? View.VISIBLE : View.GONE);
+        submit.setVisibility(View.GONE);
         findViewById(R.id.listeningExplanation).setVisibility(review ? View.VISIBLE : View.GONE);
         if (review) displayReview();
     }
@@ -558,11 +569,7 @@ public class ListeningLearn extends AppCompatActivity {
 
     private void submit(int[] score) {
         if (submitted) return;
-        if (!Objects.equals(statsOwner, ListeningStats.currentUid())) {
-            Toast.makeText(this, getString(R.string.listening_submit_account), Toast.LENGTH_LONG).show();
-            return;
-        }
-        if (!ListeningStats.get(this).record(statsAttemptId, score[0], attempt.questionCount())) {
+        if (!ListeningStats.get(this).record(score[0], attempt.questionCount())) {
             Toast.makeText(this, getString(R.string.listening_stats_failed), Toast.LENGTH_LONG).show();
             return;
         }
@@ -637,6 +644,7 @@ public class ListeningLearn extends AppCompatActivity {
         if (active) {
             rememberPosition();
             rememberReading();
+            // Chỉ phát tiếp audio đã được người học bắt đầu; unit mới vẫn chờ thao tác Play.
             resumePlayback = !review && (resumePlayback || playing);
             active = false;
             audio.release();
@@ -648,14 +656,12 @@ public class ListeningLearn extends AppCompatActivity {
         super.onSaveInstanceState(out);
         if (attempt == null) return;
         rememberPosition();
+        // Activity mới đọc lại cùng snapshot của lượt làm, còn các mảng dưới giữ tiến độ từng nhóm.
         if (attemptId != null) out.putString(ListeningAttempt.EXTRA_ID, attemptId);
         else out.putSerializable("session", attempt.unitAt(0));
-        out.putString("statsAttemptId", statsAttemptId);
-        out.putString("statsOwner", statsOwner);
         out.putStringArrayList("answers", answers);
         out.putInt("index", index);
         out.putInt("breakTarget", breakTarget);
-        out.putInt("filter", filter);
         out.putBoolean("review", review);
         out.putBoolean(ListeningIntro.EXTRA_REPLAY, replayAllowed);
         out.putIntArray("positions", positions);
