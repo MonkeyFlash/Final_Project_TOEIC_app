@@ -239,6 +239,8 @@ public class HomeFragment extends Fragment {
             startActivity(new Intent(requireActivity(), GrammarTopic.class));
         }));
 
+        // Từ HomeFragment mở thẳng màn chọn Part, không đi qua ListeningList; Intent này
+        // chưa mang part hay attempt, các giá trị đó chỉ được tạo ở bước chọn Part tiếp theo.
         cardListening.setOnClickListener(v -> animateClick(v, () -> {
             startActivity(new Intent(requireActivity(), ListeningParts.class));
         }));
@@ -247,6 +249,7 @@ public class HomeFragment extends Fragment {
             startActivity(new Intent(requireActivity(), ReadingList.class));
         }));
 
+        // Nhánh Thi thử bắt đầu ở TestList với testId; TestPart mới tạo/đọc attempt và clock.
         btnStartMockTest.setOnClickListener(v -> animateClick(v, () -> {
             startActivity(new Intent(requireActivity(), TestList.class));
         }));

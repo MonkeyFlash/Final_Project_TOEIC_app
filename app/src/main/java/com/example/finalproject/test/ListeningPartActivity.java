@@ -92,6 +92,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         part = partNumber();
+        // TestPart1..4 cung cấp Part và layout resource qua hai method override; Activity
+        // chung bind ID từ layout đó rồi nhận extras do TestPart.openPart gửi ở phía hub.
         setContentView(layout());
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

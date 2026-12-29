@@ -38,6 +38,7 @@ public class TestList extends AppCompatActivity {
     private void goTest() {
         // Chọn bộ đề chỉ gửi testId tới màn danh sách Part; lượt thi và deadline chưa được
         // tạo ở đây mà chỉ khởi tạo khi người học vào một Part trong TestPart.
+        // Năm row dùng cùng một đích; chỉ giá trị testId thay đổi (1..5).
         itemTest1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

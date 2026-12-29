@@ -25,6 +25,8 @@ public class ListeningResult extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        // Nhận ID snapshot và answers từ ListeningLearn.submit(); Result chấm lượt hiện tại
+        // để trình bày đúng/sai/trống, không cộng lại thống kê đã ghi trước khi mở màn này.
         attempt = ListeningAttempt.read(this, getIntent().getExtras());
         attemptId = getIntent().getStringExtra(ListeningAttempt.EXTRA_ID);
         answers = getIntent().getStringArrayListExtra("answers");
@@ -79,8 +81,8 @@ public class ListeningResult extends AppCompatActivity {
     }
 
     private void review() {
-        // Chuyển nguyên snapshot ID và đáp án sang ListeningLearn ở chế độ chỉ xem;
-        // nút Home quay về app, còn nút Back đóng màn kết quả.
+        // Nút Xem lại mở cùng ListeningLearn, truyền review=true, index=0, answers và ID
+        // snapshot; Learn khóa chọn đáp án nhưng cho replay. Home về MainActivity, Back đóng Result.
         Intent intent = new Intent(this, ListeningLearn.class)
                 .putExtra("review", true)
                 .putExtra("index", 0)

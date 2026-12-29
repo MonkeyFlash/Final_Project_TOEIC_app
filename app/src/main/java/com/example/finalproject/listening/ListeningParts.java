@@ -33,6 +33,8 @@ public class ListeningParts extends AppCompatActivity {
             row.setBackgroundResource(R.drawable.bg_white_card);
             ui.arrow(row);
             ui.interaction(row);
+            // Row được tạo động từ PART_ITEMS; listener mở Intro và chỉ gửi part (1..4).
+            // Intro tải catalog theo số này; snapshot/replay chưa được tạo ở màn chọn Part.
             row.setOnClickListener(v -> startActivity(new Intent(this, ListeningIntro.class).putExtra("part", part)));
             LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(-1, -2);
             rowParams.bottomMargin = ui.dp(8);

@@ -49,10 +49,13 @@ public class ListeningIntro extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        // Nhận extra part từ row trong ListeningParts; kiểm tra trước khi dùng để chọn nội
+        // dung/layout theo Part. allowReplay là lựa chọn của phiên Activity, không là counter.
         part = getIntent().getIntExtra("part", 0);
         if (part < 1 || part > 4) { finish(); return; }
 
         WindowCompat.enableEdgeToEdge(getWindow());
+        // Layout XML khai báo ID cho Intro; các listener dưới đây nối retry/start với ViewModel.
         setContentView(R.layout.activity_listening_intro);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()

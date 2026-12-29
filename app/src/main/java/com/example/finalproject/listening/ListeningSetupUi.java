@@ -32,6 +32,8 @@ final class ListeningSetupUi {
     ListeningSetupUi(AppCompatActivity activity, int layout) {
         this.activity = activity;
         WindowCompat.enableEdgeToEdge(activity.getWindow());
+        // ListeningParts/ListeningList truyền layout vào đây; helper gắn layout lên chính
+        // Activity gọi nó rồi lấy ID dùng chung (header, Back, replay) để dựng phần khung.
         activity.setContentView(layout);
         View root = activity.findViewById(R.id.main);
         View header = activity.findViewById(R.id.practiceHeader);
