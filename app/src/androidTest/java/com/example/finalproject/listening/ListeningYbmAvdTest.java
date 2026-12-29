@@ -150,6 +150,12 @@ public class ListeningYbmAvdTest {
         }
         try (ActivityScenario<MainActivity> home = ActivityScenario.launch(MainActivity.class)) {
             int[] partRows = {R.id.itemPart1, R.id.itemPart2, R.id.itemPart3, R.id.itemPart4};
+            int[][] groupedAnswers = {
+                    {R.id.listeningGroup1A, R.id.listeningGroup2A, R.id.listeningGroup3A},
+                    {R.id.listeningGroup1B, R.id.listeningGroup2B, R.id.listeningGroup3B},
+                    {R.id.listeningGroup1C, R.id.listeningGroup2C, R.id.listeningGroup3C},
+                    {R.id.listeningGroup1D, R.id.listeningGroup2D, R.id.listeningGroup3D}
+            };
             int[] totals = {6, 25, 39, 30};
             for (int part = 1; part <= 4; part++) {
                 final int selectedPart = part;
@@ -209,12 +215,17 @@ public class ListeningYbmAvdTest {
                     if (part >= 3 && question % 3 == 2 && question + 1 < expectedQuestions) {
                         onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Passage")));
                     }
-                    onView(withId(R.id.optionA)).perform(scrollTo(), click());
-                    if (question + 1 < expectedQuestions) {
+                    int answerView = part >= 3 ? groupedAnswers[0][question % 3] : R.id.optionA;
+                    onView(withId(answerView)).perform(scrollTo(), click());
+                    if (question + 1 < expectedQuestions && (part < 3 || question % 3 == 2)) {
                         onView(withId(R.id.btnListeningNext)).perform(click());
-                        int next = question + 2;
-                        await(() -> onView(withId(R.id.tvQuestionNumber))
-                                .check(matches(withText(containsString(next + "/" + expectedQuestions)))));
+                        if (part >= 3) {
+                            await(() -> onView(withId(R.id.listeningGroupQuestions)).check(matches(isDisplayed())));
+                        } else {
+                            int next = question + 2;
+                            await(() -> onView(withId(R.id.tvQuestionNumber))
+                                    .check(matches(withText(containsString(next + "/" + expectedQuestions)))));
+                        }
                     }
                 }
                 onView(withId(R.id.btnListeningNext)).check(matches(withText("Submit"))).perform(click());
@@ -378,12 +389,12 @@ public class ListeningYbmAvdTest {
                 assertTrue("Part " + part + " answer should survive return to the hub", savedPartAnswer);
             }
             onView(withId(R.id.itemPart5)).perform(click());
+            onView(withText("Kết thúc và chuyển"))
+                    .inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
             await(15_000, () -> onView(withId(R.id.tvQuestionNumber))
                     .check(matches(withText("Question 1/30"))));
             onView(withId(R.id.tvTimer)).check(matches(not(withText("00:00"))));
             onView(withId(R.id.btnBack)).perform(click());
-            onView(withText("Tiếp tục làm bài"))
-                    .inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
         }
     }
 
@@ -575,37 +586,27 @@ public class ListeningYbmAvdTest {
         try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(learn)) {
             onView(withId(R.id.btnListenNow)).check(matches(isDisplayed()));
             screenshot("03-doc-truoc");
-            onView(withId(R.id.optionA)).perform(scrollTo(), click());
-            onView(withId(R.id.tvListeningQuestion)).perform(scrollTo(), swipeLeft());
-            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
-            onView(withId(R.id.btnListenNow)).check(matches(isDisplayed()));
-            onView(withId(R.id.optionB)).perform(scrollTo(), click());
+            onView(withId(R.id.listeningGroup1A)).perform(scrollTo(), click());
+            onView(withId(R.id.listeningGroup2B)).perform(scrollTo(), click());
             rotate(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
-            onView(withId(R.id.rbB)).check(matches(isChecked()));
+            onView(withId(R.id.listeningGroup2B)).check(matches(isChecked()));
             rotate(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
             scenario.onActivity(activity -> activity.findViewById(R.id.btnListenNow).performClick());
             onView(withId(R.id.btnListenNow)).check(matches(withEffectiveVisibility(Visibility.GONE)));
-            for (int i = 0; i < 4; i++) {
-                scenario.onActivity(activity -> activity.findViewById(R.id.btnListeningNext).performClick());
-                onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question " + (i + 3) + "/6"))));
-                if (i == 0) {
-                    onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Passage")));
-                    screenshot("fix-doan-tiep");
-                }
-                if (i == 1) {
-                    onView(withId(R.id.btnListeningPrevious)).check(matches(withText("Previous Passage")));
-                    screenshot("fix-doan-truoc");
-                }
-                if (i > 0) {
-                    onView(withId(R.id.optionA)).perform(scrollTo(), click());
-                    onView(withId(R.id.rbA)).check(matches(isChecked()));
-                }
-            }
+            onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Passage")));
+            screenshot("fix-doan-tiep");
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.listeningGroupQuestions)).check(matches(isDisplayed()));
+            onView(withId(R.id.btnListeningPrevious)).check(matches(withText("Previous Passage")));
+            screenshot("fix-doan-truoc");
+            onView(withId(R.id.listeningGroup1A)).perform(scrollTo(), click());
+            onView(withId(R.id.listeningGroup2A)).perform(scrollTo(), click());
+            onView(withId(R.id.listeningGroup3A)).perform(scrollTo(), click());
             onView(withId(R.id.btnListeningNext)).check(matches(withText("Submit"))).perform(click());
             onView(withText(containsString("Answered: 5"))).check(matches(withText(containsString("Blank: 1"))));
             screenshot("04-xac-nhan");
             onView(withText("Keep Practicing")).perform(click());
-            onView(withId(R.id.rbA)).check(matches(isChecked()));
+            onView(withId(R.id.listeningGroup1A)).check(matches(isChecked()));
             onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withText("Submit")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
         }
@@ -631,7 +632,6 @@ public class ListeningYbmAvdTest {
         assertEquals(totalBefore + 6, stats.getInt("total_questions", 0));
         assertEquals(correctBefore + 4, stats.getInt("total_correct", 0));
         onView(withId(R.id.btnBack)).perform(click());
-        onView(withText("Leave")).perform(click());
     }
 
     @Test public void p1ZoomAndP2Options() throws Exception {
@@ -729,14 +729,12 @@ public class ListeningYbmAvdTest {
             await(() -> onView(withId(R.id.btnPlayAudio))
                     .check(matches(withContentDescription("Pause audio"))));
             int position = readPosition(scenario);
-            onView(withId(R.id.tvListeningQuestion)).perform(scrollTo(), swipeLeft());
-            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
+            onView(withId(R.id.listeningGroup2A)).perform(scrollTo(), click());
             assertTrue(readPosition(scenario) > position);
             onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
             int paused = readPosition(scenario);
-            onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Passage"))).perform(click());
-            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 4/6"))));
+            onView(withId(R.id.listeningGroupQuestions)).check(matches(isDisplayed()));
             await(12000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
                     isEnabled(), withContentDescription("Play audio")))));
             assertEquals("A new passage must wait for a tap", 0, readPosition(scenario));
@@ -761,13 +759,11 @@ public class ListeningYbmAvdTest {
             screenshot("part3-cho-bam-play");
             onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
             await(() -> onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Pause audio"))));
-            onView(withId(R.id.tvListeningQuestion)).perform(scrollTo(), swipeLeft());
-            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
+            onView(withId(R.id.listeningGroup2A)).perform(scrollTo(), click());
             SystemClock.sleep(250);
             assertTrue("Moving within one conversation must keep its player running", readPosition(scenario) > 0);
-            onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Passage"))).perform(click());
-            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 4/6"))));
+            onView(withId(R.id.listeningGroupQuestions)).check(matches(isDisplayed()));
             onView(withId(R.id.btnListenNow)).check(matches(isDisplayed()));
             await(12000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
                     isEnabled(), withContentDescription("Play audio")))));
@@ -1038,15 +1034,15 @@ public class ListeningYbmAvdTest {
             onView(withId(R.id.rbA)).check(matches(isChecked()));
             onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withId(R.id.btnContinueListeningPart)).perform(click());
-            onView(withId(R.id.optionA)).perform(scrollTo(), click());
-            onView(withId(R.id.btnListeningNext)).check(matches(withText("Next"))).perform(click());
-            onView(withId(R.id.optionB)).perform(scrollTo(), click());
+            await(() -> onView(withId(R.id.listeningGroupQuestions)).check(matches(isDisplayed())));
+            onView(withId(R.id.listeningGroup1A)).perform(scrollTo(), click());
+            onView(withId(R.id.listeningGroup2B)).perform(scrollTo(), click());
             learn.onActivity(activity -> redirectAudio(activity, new File(activity.getFilesDir(),
                     "missing-b4-fixture.wav").getAbsolutePath()));
             onView(withId(R.id.btnListenNow)).perform(scrollTo(), click());
             await(() -> onView(withId(R.id.btnRetryAudio))
                     .check(matches(withEffectiveVisibility(Visibility.VISIBLE))));
-            onView(withId(R.id.rbB)).check(matches(isChecked()));
+            onView(withId(R.id.listeningGroup2B)).check(matches(isChecked()));
             String clip = InstrumentationRegistry.getArguments().getString("testSound");
             if (clip != null) {
                 learn.onActivity(activity -> replaceAudio(activity, clip));
@@ -1058,17 +1054,17 @@ public class ListeningYbmAvdTest {
                         .check(matches(withContentDescription("Pause audio"))));
             }
             onView(withId(R.id.btnListeningNext)).perform(click());
-            onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withId(R.id.listeningBreakTitle)).check(matches(withText(containsString("Part 4"))));
             onView(withId(R.id.btnContinueListeningPart)).perform(click());
-            for (int i = 0; i < 3; i++) {
-                onView(withId(R.id.optionA)).perform(scrollTo(), click());
-                onView(withId(R.id.btnListeningNext)).perform(click());
-            }
+            await(() -> onView(withId(R.id.listeningGroupQuestions)).check(matches(isDisplayed())));
+            onView(withId(R.id.listeningGroup1A)).perform(scrollTo(), click());
+            onView(withId(R.id.listeningGroup2A)).perform(scrollTo(), click());
+            onView(withId(R.id.listeningGroup3A)).perform(scrollTo(), click());
+            onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withText(containsString("Blank: 1"))).check(matches(isDisplayed()));
             screenshot("b43-xac-nhan-nop");
             onView(withText("Keep Practicing")).perform(click());
-            onView(withId(R.id.rbA)).check(matches(isChecked()));
+            onView(withId(R.id.listeningGroup1A)).check(matches(isChecked()));
             onView(withId(R.id.btnListeningNext)).perform(click());
             onView(withText("Submit")).inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).perform(click());
         }
@@ -1096,7 +1092,6 @@ public class ListeningYbmAvdTest {
                     assertTrue(ListeningStats.get(context()).record(attemptId, 5, 7)));
             assertServerCounters(user, 5, 7);
             onView(withId(R.id.btnBack)).perform(click());
-            onView(withText("Leave")).perform(click());
         } finally {
             auth.signOut();
         }

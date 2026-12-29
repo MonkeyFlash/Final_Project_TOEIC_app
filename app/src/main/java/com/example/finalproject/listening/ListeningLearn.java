@@ -321,8 +321,11 @@ public class ListeningLearn extends AppCompatActivity {
 
     private int adjacent(int direction) {
         if (!review && currentPart() >= 3) {
-            int target = unit() * attempt.questionsPerUnit() + direction * attempt.questionsPerUnit();
-            return target >= 0 && target < attempt.questionCount() ? target : -1;
+            int targetUnit = unit() + direction;
+            if (targetUnit < 0 || targetUnit >= attempt.unitCount()) return -1;
+            int target = 0;
+            for (int i = 0; i < targetUnit; i++) target += attempt.unit(i).questions.size();
+            return target;
         }
         for (int next = index + direction; next >= 0 && next < attempt.questionCount(); next += direction) {
             if (!review || filter < 0 || attempt.questionStatus(next, answers) == filter) return next;
@@ -530,8 +533,11 @@ public class ListeningLearn extends AppCompatActivity {
     private void renderGroupQuestions() {
         LinearLayout container = findViewById(R.id.listeningGroupQuestions);
         container.removeAllViews();
-        int first = unit() * attempt.questionsPerUnit();
-        for (int offset = 0; offset < attempt.questionsPerUnit(); offset++) {
+        int currentUnit = unit();
+        int first = index;
+        while (first > 0 && attempt.unitIndex(first - 1) == currentUnit) first--;
+        int groupSize = attempt.unit(currentUnit).questions.size();
+        for (int offset = 0; offset < groupSize; offset++) {
             int questionIndex = first + offset;
             ListeningSubQuestion question = attempt.questionAt(questionIndex);
             LinearLayout card = new LinearLayout(this);
