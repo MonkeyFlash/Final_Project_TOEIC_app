@@ -129,6 +129,7 @@ public class ListeningRepository {
             "Không kết nối được dữ liệu bài nghe. Hãy kiểm tra mạng và thử lại.";
 
     private Query catalogQuery(int part) {
+        // Đọc cả hai dải ID YBM đang tồn tại; Catalog sẽ giữ bản canonical khi chúng trùng nhóm câu.
         return FirebaseFirestore.getInstance().collection("questions_part" + part)
                 .orderBy(FieldPath.documentId()).startAt("t01_").endAt("t20_\uf8ff");
     }
@@ -153,6 +154,7 @@ public class ListeningRepository {
 
             @Override public void onEvent(QuerySnapshot result, FirebaseFirestoreException error) {
                 if (finished) return;
+                // Không báo thành công từ cache: lần retry này cần xác nhận dữ liệu mới từ server.
                 if (error == null && (result == null || result.getMetadata().isFromCache())) return;
                 cancel();
                 if (error != null) callback.failed(loadErrorResource(error));
@@ -254,6 +256,7 @@ public class ListeningRepository {
 
     Task<ListeningSession> resolve(ListeningCatalogEntry entry) {
         if (entry.part <= 2) return Tasks.forResult(entry.resolve(Collections.emptyMap()));
+        // P3–P4 tối đa có ba câu con; giới hạn 4 để còn phát hiện dữ liệu thừa/bất thường.
         return FirebaseFirestore.getInstance().collection("questions_part" + entry.part)
                 .document(entry.documentId).collection("questions").limit(4).get(Source.SERVER)
                 .onSuccessTask(result -> {

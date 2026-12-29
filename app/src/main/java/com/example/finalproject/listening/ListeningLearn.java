@@ -79,6 +79,7 @@ public class ListeningLearn extends AppCompatActivity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        // Khi khôi phục Activity, dùng Bundle đã lưu thay vì Intent ban đầu để giữ tiến độ mới nhất.
         Bundle input = state == null ? getIntent().getExtras() : state;
         attempt = ListeningAttempt.read(this, input);
         if (attempt == null || !attempt.isValid()) {
@@ -244,6 +245,7 @@ public class ListeningLearn extends AppCompatActivity {
         });
     }
 
+    // P3–P4 có ba câu dùng chung một audio; trạng thái phát và thời gian đọc lưu theo nhóm này.
     private int unit() { return attempt.unitIndex(index); }
     private int currentPart() { return attempt.unit(unit()).part; }
 
@@ -652,6 +654,7 @@ public class ListeningLearn extends AppCompatActivity {
         if (active) {
             rememberPosition();
             rememberReading();
+            // Chỉ phát tiếp audio đã được người học bắt đầu; unit mới vẫn chờ thao tác Play.
             resumePlayback = !review && (resumePlayback || playing);
             active = false;
             audio.release();
@@ -663,6 +666,7 @@ public class ListeningLearn extends AppCompatActivity {
         super.onSaveInstanceState(out);
         if (attempt == null) return;
         rememberPosition();
+        // Activity mới đọc lại cùng snapshot của lượt làm, còn các mảng dưới giữ tiến độ từng nhóm.
         if (attemptId != null) out.putString(ListeningAttempt.EXTRA_ID, attemptId);
         else out.putSerializable("session", attempt.unitAt(0));
         out.putString("statsAttemptId", statsAttemptId);

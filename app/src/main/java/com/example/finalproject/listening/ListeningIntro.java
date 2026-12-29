@@ -104,6 +104,7 @@ public class ListeningIntro extends AppCompatActivity {
         status.setText(model.message);
         status.setVisibility(model.message.isEmpty() ? View.GONE : View.VISIBLE);
         findViewById(R.id.btnRetryListening).setVisibility(model.retryAvailable ? View.VISIBLE : View.GONE);
+        // Chỉ mở bài khi màn hình đã RESUMED để tránh phát Intent trùng lúc xoay màn hình.
         if (model.pending != null && getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)
                 && !isFinishing()) launchAttempt();
     }
@@ -117,6 +118,7 @@ public class ListeningIntro extends AppCompatActivity {
         model.pending = null;
         render();
         try {
+            // Intent mang ID của snapshot đã lưu; ListeningLearn đọc lại toàn bộ các nhóm từ ID này.
             startActivity(new Intent(this, ListeningLearn.class)
                     .putExtra(ListeningAttempt.EXTRA_ID, attempt.save(this))
                     .putExtra(EXTRA_REPLAY, model.attemptReplay));
