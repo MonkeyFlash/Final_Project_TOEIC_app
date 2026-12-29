@@ -13,13 +13,11 @@ import com.google.firebase.firestore.SetOptions;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
+import java.util.List;
 
 // Lớp hỗ trợ lưu và đọc tiến độ học từ vựng (SharedPreferences + Firestore)
 public class VocabProgressHelper {
-
-    public static final String LEARNED_IDS = "learnedVocabularyIds";
 
     // Lấy SharedPreferences riêng theo tài khoản đang đăng nhập
     private static SharedPreferences getPref(Context context) {
@@ -95,13 +93,10 @@ public class VocabProgressHelper {
         return new ArrayList<>(savedSet);
     }
 
-    // Đọc danh sách ID các từ đã thuộc từ document user trên Firestore
-    public static Set<String> learnedIds(DocumentSnapshot profile) {
-        Set<String> result = new HashSet<>();
-        if (profile == null || !profile.exists()) {
-            return result;
-        }
+    public static final String LEARNED_IDS = "learnedVocabularyIds";
 
+    public static java.util.Set<String> learnedIds(com.google.firebase.firestore.DocumentSnapshot profile) {
+        java.util.Set<String> result = new HashSet<>();
         Object stored = profile.get(LEARNED_IDS);
         if (stored instanceof List) {
             List<?> list = (List<?>) stored;
@@ -115,7 +110,7 @@ public class VocabProgressHelper {
         return result;
     }
 
-    // Đếm số từ đã thuộc của 1 chủ đề
+    // Đếm số từ đã học của 1 chủ đề
     public static int getLearnedCountForTopic(Context context, int topicId) {
         if (context == null) {
             return 0;
