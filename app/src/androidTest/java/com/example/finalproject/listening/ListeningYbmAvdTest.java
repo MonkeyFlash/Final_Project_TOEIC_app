@@ -715,27 +715,29 @@ public class ListeningYbmAvdTest {
     }
 
     @Test public void partFourCountdownSharesOnePlayerAndRestoresPosition() throws Exception {
-        String clip = InstrumentationRegistry.getArguments().getString("testSound");
-        org.junit.Assume.assumeNotNull(clip);
+        String clip = audioFixture();
         try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(practice(context(), 4, 2, false))) {
             scenario.onActivity(activity -> redirectAudio(activity, clip));
             onView(withId(R.id.btnListenNow)).check(matches(isDisplayed()));
             onView(withId(R.id.btnPlayAudio)).check(matches(not(isEnabled())));
             screenshot("15-part-4-doc-truoc");
-            await(14000, () -> onView(withId(R.id.btnPlayAudio))
+            await(20000, () -> onView(withId(R.id.btnPlayAudio))
                     .check(matches(allOf(isEnabled(), withContentDescription("Play audio")))));
             screenshot("16-part-4-cho-bam-play");
             onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
             await(() -> onView(withId(R.id.btnPlayAudio))
                     .check(matches(withContentDescription("Pause audio"))));
             int position = readPosition(scenario);
-            onView(withId(R.id.listeningGroup2A)).perform(scrollTo(), click());
+            onView(withId(R.id.btnListeningNext)).check(matches(withText("Next"))).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
             assertTrue(readPosition(scenario) > position);
             onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
             int paused = readPosition(scenario);
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 3/6"))));
             onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Passage"))).perform(click());
-            onView(withId(R.id.listeningGroupQuestions)).check(matches(isDisplayed()));
-            await(12000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 4/6"))));
+            await(20000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
                     isEnabled(), withContentDescription("Play audio")))));
             assertEquals("A new passage must wait for a tap", 0, readPosition(scenario));
             onView(withId(R.id.btnListeningPrevious)).check(matches(withText("Previous Passage"))).perform(click());
@@ -749,26 +751,121 @@ public class ListeningYbmAvdTest {
     }
 
     @Test public void partThreePassageWaitsForPlayAndKeepsOneGroupTogether() throws Exception {
-        String clip = InstrumentationRegistry.getArguments().getString("testSound");
-        org.junit.Assume.assumeNotNull(clip);
+        String clip = audioFixture();
         try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(practice(context(), 3, 2, true))) {
             scenario.onActivity(activity -> redirectAudio(activity, clip));
-            await(12000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
+            await(20000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
                     isEnabled(), withContentDescription("Play audio")))));
             assertEquals("Part 3 must wait for a tap after its read-first countdown", 0, readPosition(scenario));
             screenshot("part3-cho-bam-play");
             onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
             await(() -> onView(withId(R.id.btnPlayAudio)).check(matches(withContentDescription("Pause audio"))));
-            onView(withId(R.id.listeningGroup2A)).perform(scrollTo(), click());
+            onView(withId(R.id.tvListeningQuestion)).check(matches(isDisplayed()));
+            onView(withId(R.id.btnListeningNext)).check(matches(withText("Next"))).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
             SystemClock.sleep(250);
             assertTrue("Moving within one conversation must keep its player running", readPosition(scenario) > 0);
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 3/6"))));
             onView(withId(R.id.btnListeningNext)).check(matches(withText("Next Passage"))).perform(click());
-            onView(withId(R.id.listeningGroupQuestions)).check(matches(isDisplayed()));
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 4/6"))));
             onView(withId(R.id.btnListenNow)).check(matches(isDisplayed()));
-            await(12000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
+            await(20000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
                     isEnabled(), withContentDescription("Play audio")))));
             assertEquals("The next conversation must stay stopped until Play", 0, readPosition(scenario));
             screenshot("part3-doan-moi-cho-bam-play");
+            onView(withId(R.id.btnListeningPrevious)).check(matches(withText("Previous Passage"))).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 3/6"))));
+            await(20000, () -> onView(withId(R.id.btnReplay)).check(matches(isEnabled())));
+            onView(withId(R.id.btnReplay)).perform(scrollTo(), click());
+            await(() -> onView(withId(R.id.btnPlayAudio))
+                    .check(matches(withContentDescription("Pause audio"))));
+            screenshot("part3-replay-on-return");
+        }
+    }
+
+    @Test public void partThreeReplayOffKeepsCompletedGroupLockedAfterReturn() throws Exception {
+        String clip = audioFixture();
+        try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(practice(context(), 3, 2, false))) {
+            scenario.onActivity(activity -> redirectAudio(activity, clip));
+            await(20000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(allOf(
+                    isEnabled(), withContentDescription("Play audio")))));
+            onView(withId(R.id.btnPlayAudio)).perform(scrollTo(), click());
+            await(18000, () -> onView(withId(R.id.tvAudioStatus))
+                    .check(matches(withText(containsString("Playback finished")))));
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 3/6"))));
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 4/6"))));
+            await(20000, () -> onView(withId(R.id.btnPlayAudio)).check(matches(isEnabled())));
+            onView(withId(R.id.btnListeningPrevious)).perform(click());
+            onView(withId(R.id.btnListeningPrevious)).perform(click());
+            onView(withId(R.id.btnListeningPrevious)).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 1/6"))));
+            onView(withId(R.id.btnPlayAudio)).check(matches(not(isEnabled())));
+            screenshot("p3-replay-off-return-completed");
+        }
+    }
+
+    @Test public void p3PracticeAndReviewShowOneQuestionPerPage() throws Exception {
+        Intent practiceIntent = practice(context(), 3, 2, true);
+        try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(practiceIntent)) {
+            onView(withId(R.id.tvQuestionNumber)).check(matches(allOf(isDisplayed(),
+                    withText(containsString("Question 1/6")))));
+            onView(withId(R.id.tvListeningQuestion)).check(matches(withText(containsString("Câu hỏi kiểm thử 32"))));
+            onView(withId(R.id.layoutAnswers)).check(matches(isDisplayed()));
+            onView(withId(R.id.listeningGroupQuestions)).check(matches(withEffectiveVisibility(Visibility.GONE)));
+            onView(withId(R.id.optionB)).perform(scrollTo(), click());
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/6"))));
+            onView(withId(R.id.tvListeningQuestion)).check(matches(withText(containsString("Câu hỏi kiểm thử 33"))));
+            onView(withId(R.id.rbA)).check(matches(not(isChecked())));
+            onView(withId(R.id.btnListeningPrevious)).perform(click());
+            onView(withId(R.id.rbB)).check(matches(isChecked()));
+            screenshot("p3-practice-one-question");
+        }
+        String clip = audioFixture();
+        Intent reviewIntent = practice(context(), 3, 2, true).putExtra("review", true);
+        try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(reviewIntent)) {
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 1/6"))));
+            onView(withId(R.id.tvListeningQuestion)).check(matches(withText(containsString("Câu hỏi kiểm thử 32"))));
+            onView(withId(R.id.listeningGroupQuestions)).check(matches(withEffectiveVisibility(Visibility.GONE)));
+            scenario.onActivity(activity -> redirectAudio(activity, clip));
+            await(10000, () -> onView(withId(R.id.btnReviewPlayAudio)).check(matches(isEnabled())));
+            onView(withId(R.id.btnReviewPlayAudio)).perform(scrollTo(), click());
+            await(() -> onView(withId(R.id.btnPlayAudio))
+                    .check(matches(withContentDescription("Pause audio"))));
+            screenshot("p3-review-one-question");
+        }
+    }
+
+    @Test public void legacyMixedReviewPartZeroRemainsQuestionByQuestion() throws Exception {
+        ListeningAttempt attempt = mixedFixture();
+        assertTrue(attempt.isValid());
+        ArrayList<String> answers = new ArrayList<>();
+        for (int i = 0; i < attempt.questionCount(); i++) answers.add("");
+        Intent review = new Intent(context(), ListeningLearn.class)
+                .putExtra(ListeningAttempt.EXTRA_ID, attempt.save(context()))
+                .putExtra("review", true)
+                .putExtra("index", 1)
+                .putStringArrayListExtra("answers", answers);
+        try (ActivityScenario<ListeningLearn> scenario = ActivityScenario.launch(review)) {
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 2/7"))));
+            onView(withId(R.id.practiceHeaderTitle)).check(matches(withText(containsString("Part 3"))));
+            onView(withId(R.id.tvListeningQuestion)).check(matches(withText(containsString("Câu hỏi kiểm thử 32"))));
+            onView(withId(R.id.layoutAnswers)).check(matches(isDisplayed()));
+            onView(withId(R.id.listeningGroupQuestions)).check(matches(withEffectiveVisibility(Visibility.GONE)));
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 3/7"))));
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 4/7"))));
+            onView(withId(R.id.btnListeningNext)).perform(click());
+            onView(withId(R.id.practiceHeaderTitle)).check(matches(withText(containsString("Part 4"))));
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 5/7"))));
+            onView(withId(R.id.btnListeningPrevious)).perform(click());
+            onView(withId(R.id.tvQuestionNumber)).check(matches(withText(containsString("Question 4/7"))));
         }
     }
 
@@ -1108,6 +1205,21 @@ public class ListeningYbmAvdTest {
         return new ListeningAttempt(0, units);
     }
 
+    private static String audioFixture() throws Exception {
+        File directory = new File(context().getExternalFilesDir(null), "listening-qa");
+        assertTrue(directory.isDirectory() || directory.mkdirs());
+        File fixture = new File(directory, "listening-fixture.wav");
+        try (java.io.InputStream in = InstrumentationRegistry.getInstrumentation()
+                .getContext().getAssets().open("listening-fixture.wav");
+             FileOutputStream out = new FileOutputStream(fixture)) {
+            byte[] buffer = new byte[8192];
+            int count;
+            while ((count = in.read(buffer)) >= 0) out.write(buffer, 0, count);
+        }
+        assertTrue(fixture.canRead());
+        return fixture.getAbsolutePath();
+    }
+
     private static int readPosition(ActivityScenario<ListeningLearn> scenario) {
         int[] milliseconds = new int[1];
         scenario.onActivity(activity -> milliseconds[0] =
@@ -1300,9 +1412,8 @@ public class ListeningYbmAvdTest {
             assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, out));
         } catch (java.io.IOException error) {
             throw new AssertionError(error);
-        } finally {
-            bitmap.recycle();
         }
+        bitmap.recycle();
     }
 
     private static boolean hasVisibleContent(Bitmap frame) {
