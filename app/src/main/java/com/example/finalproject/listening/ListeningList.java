@@ -87,10 +87,6 @@ public class ListeningList extends AppCompatActivity {
         ui.addSpaced(parent, row);
     }
 
-    private void openMulti(boolean full) {
-        startActivity(new Intent(this, ListeningMultiIntro.class).putExtra(ListeningMultiIntro.EXTRA_FULL, full));
-    }
-
     @Override protected void onStart() {
         super.onStart();
         stats.observe(renderStats);

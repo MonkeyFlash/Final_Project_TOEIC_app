@@ -200,55 +200,6 @@ public class ListeningRepository {
         fillAttempt(catalog.part, count, candidates, 0, new ArrayList<>(), new HashSet<>(), true, callback);
     }
 
-    void loadMulti(int[] counts, Random random, AttemptCallback callback) {
-        int parts = 0;
-        for (int part = 1; part <= 4; part++) {
-            if (counts[part] < 0 || counts[part] > ListeningAttempt.catalogLimit(part)) {
-                callback.failed(R.string.listening_invalid_count);
-                return;
-            }
-            if (counts[part] > 0) parts++;
-        }
-        if (parts < 2) {
-            callback.failed(R.string.listening_invalid_parts);
-            return;
-        }
-        loadMultiPart(counts.clone(), 1, random, new ArrayList<>(), new HashSet<>(), callback);
-    }
-
-    private void loadMultiPart(int[] counts, int from, Random random, List<ListeningSession> units,
-                               Set<String> audioPaths, AttemptCallback callback) {
-        int next = from;
-        while (next <= 4 && counts[next] == 0) next++;
-        if (next > 4) {
-            ListeningAttempt attempt = new ListeningAttempt(0, units);
-            if (attempt.isValid()) callback.loaded(attempt);
-            else callback.failed(R.string.listening_invalid_unit);
-            return;
-        }
-        final int part = next;
-        loadCatalog(part, new CatalogCallback() {
-            public void loaded(Catalog catalog) {
-                List<ListeningCatalogEntry> candidates = new ArrayList<>(catalog.entries);
-                Collections.shuffle(candidates, random);
-                fillAttempt(part, counts[part], candidates, 0, new ArrayList<>(), audioPaths, false,
-                        new AttemptCallback() {
-                            public void loaded(ListeningAttempt attempt) {
-                                for (int i = 0; i < attempt.unitCount(); i++) units.add(attempt.unit(i));
-                                loadMultiPart(counts, part + 1, random, units, audioPaths, callback);
-                            }
-
-                            public void failed(int reason, int ignoredPart) { fail(reason); }
-                        });
-            }
-
-            public void failed(int reason) { fail(reason); }
-            public void timedOut(int reason) { fail(reason); }
-
-            private void fail(int reason) { callback.failed(reason, part); }
-        });
-    }
-
     public void loadTest(Catalog catalog, int ybmNumber, AttemptCallback callback) {
         List<ListeningCatalogEntry> selected = new ArrayList<>();
         for (ListeningCatalogEntry entry : catalog.entries) {

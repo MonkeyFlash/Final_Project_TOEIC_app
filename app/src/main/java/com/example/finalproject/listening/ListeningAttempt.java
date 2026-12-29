@@ -129,14 +129,6 @@ public class ListeningAttempt implements Serializable {
         return score;
     }
 
-    int[][] scoreByPart(List<String> answers) {
-        int[][] scores = new int[5][3];
-        for (int i = 0; i < questionCount(); i++) {
-            scores[unitAt(i).part][questionStatus(i, answers)]++;
-        }
-        return scores;
-    }
-
     public String save(Context context) throws IOException {
         String id = UUID.randomUUID().toString();
         File file = file(context, id);
