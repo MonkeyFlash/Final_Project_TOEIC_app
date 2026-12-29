@@ -58,20 +58,6 @@
 
                 </LinearLayout>
 
-                <!-- SEARCH -->
-                <EditText
-                    android:id="@+id/edtSearch"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_search"
-                    android:hint="Search vocabulary topics..."
-                    android:padding="12dp"
-                    android:textColor="@color/white"
-                    android:textColorHint="@color/white"
-                    android:textSize="14sp"
-                    android:singleLine="true" />
-
             </LinearLayout>
 
             <!-- TOPIC LIST -->
@@ -401,23 +387,266 @@
 
                 </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tvEmptySearch"
+                <!-- FAMILY & FRIENDS -->
+                <LinearLayout
+                    android:id="@+id/cardTopic6"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:gravity="center"
-                    android:text="No matching topics found"
-                    android:textColor="#596783"
-                    android:textSize="15sp"
-                    android:visibility="gone" />
+                    android:layout_height="85dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_white_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_card_blue"
+                        android:gravity="center"
+                        android:text="👪"
+                        android:textSize="27sp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Family &amp; Friends"
+                            android:textColor="#101B42"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <ProgressBar
+                            android:id="@+id/progressTopic6"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:layout_marginTop="8dp"
+                            android:max="100"
+                            android:progress="0"
+                            android:progressTint="#2585F7"
+                            android:progressBackgroundTint="#E4ECF7" />
+
+                        <TextView
+                            android:id="@+id/tvCountTopic6"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 words"
+                            android:textColor="#596783"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="#2585F7"
+                        android:textSize="28sp" />
+
+                </LinearLayout>
+
+                <!-- FOOD & DRINK -->
+                <LinearLayout
+                    android:id="@+id/cardTopic7"
+                    android:layout_width="match_parent"
+                    android:layout_height="85dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_white_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_card_blue"
+                        android:gravity="center"
+                        android:text="🍽️"
+                        android:textSize="27sp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Food &amp; Drink"
+                            android:textColor="#101B42"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <ProgressBar
+                            android:id="@+id/progressTopic7"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:layout_marginTop="8dp"
+                            android:max="100"
+                            android:progress="0"
+                            android:progressTint="#2585F7"
+                            android:progressBackgroundTint="#E4ECF7" />
+
+                        <TextView
+                            android:id="@+id/tvCountTopic7"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 words"
+                            android:textColor="#596783"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="#2585F7"
+                        android:textSize="28sp" />
+
+                </LinearLayout>
+
+                <!-- APPEARANCE & PERSONALITY -->
+                <LinearLayout
+                    android:id="@+id/cardTopic8"
+                    android:layout_width="match_parent"
+                    android:layout_height="85dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_white_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_card_blue"
+                        android:gravity="center"
+                        android:text="😊"
+                        android:textSize="27sp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Appearance &amp; Personality"
+                            android:textColor="#101B42"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <ProgressBar
+                            android:id="@+id/progressTopic8"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:layout_marginTop="8dp"
+                            android:max="100"
+                            android:progress="0"
+                            android:progressTint="#2585F7"
+                            android:progressBackgroundTint="#E4ECF7" />
+
+                        <TextView
+                            android:id="@+id/tvCountTopic8"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 words"
+                            android:textColor="#596783"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="#2585F7"
+                        android:textSize="28sp" />
+
+                </LinearLayout>
+
+                <!-- TRAVEL & TRANSPORTATION -->
+                <LinearLayout
+                    android:id="@+id/cardTopic9"
+                    android:layout_width="match_parent"
+                    android:layout_height="85dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_white_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/bg_card_blue"
+                        android:gravity="center"
+                        android:text="🚗"
+                        android:textSize="27sp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Travel &amp; Transportation"
+                            android:textColor="#101B42"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <ProgressBar
+                            android:id="@+id/progressTopic9"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:layout_marginTop="8dp"
+                            android:max="100"
+                            android:progress="0"
+                            android:progressTint="#2585F7"
+                            android:progressBackgroundTint="#E4ECF7" />
+
+                        <TextView
+                            android:id="@+id/tvCountTopic9"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 words"
+                            android:textColor="#596783"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="#2585F7"
+                        android:textSize="28sp" />
+
+                </LinearLayout>
 
             </LinearLayout>
 
         </LinearLayout>
 
     </ScrollView>
-
-    <!-- BOTTOM NAVIGATION -->
 
 </LinearLayout>

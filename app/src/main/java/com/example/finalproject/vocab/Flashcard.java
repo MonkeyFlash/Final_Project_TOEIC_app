@@ -1,5 +1,6 @@
 package com.example.finalproject.vocab;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.view.View;
@@ -19,15 +20,18 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Locale;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.Collections;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.SetOptions;
 
 public class Flashcard extends AppCompatActivity {
 
-    // Thời gian ôn lại (tính bằng mili-giây)
-    long THREE_DAYS_MS = 3L * 24 * 60 * 60 * 1000;
-    long FIFTEEN_MINUTES_MS = 15L * 60 * 1000;
-    long THREE_MINUTES_MS = 3L * 60 * 1000;
+    // Hiển thị tối đa 40 từ vựng theo thứ tự từ 1 đến 40
+    int MAX_WORDS = 40;
 
     // 1. Khai báo các view trên giao diện
     TextView btnBack, tvTopicTitle, tvWordProgress;
@@ -35,12 +39,15 @@ public class Flashcard extends AppCompatActivity {
     TextView btnSpeaker, tvWord, tvPronunciation, tvWordType;
     View dividerLine;
     TextView tvMeaning, tvExample, tvFlip;
-    Button btnEasy, btnHard, btnForgot;
+    private Button btnMarkLearned;
+    private final Set<String> learned = new HashSet<>();
+    private final Set<String> saving = new HashSet<>();
+    private String uid;
+    Button btnPrev, btnNext, btnPracticeNow;
 
     // 2. Dữ liệu và Firestore
     FirebaseFirestore db;
     ArrayList<VocabularyItem> listWords = new ArrayList<>();
-    ArrayList<String> repeatedIds = new ArrayList<>(); // Lưu ID các từ đã được nhắc lại 1 lần
     int currentIndex = 0;
     int topicId = 1;
     String topicName = "";
@@ -72,6 +79,13 @@ public class Flashcard extends AppCompatActivity {
 
         initViews();
         setupEvents();
+        uid = FirebaseAuth.getInstance().getUid();
+        if (uid != null) {
+            db.collection("users").document(uid).get().addOnSuccessListener(this, profile -> {
+                learned.addAll(VocabProgressHelper.learnedIds(profile));
+                refreshLearnedButton();
+            });
+        }
 
         // Tải danh sách từ vựng từ Firebase
         loadWordsFromDatabase();
@@ -93,9 +107,10 @@ public class Flashcard extends AppCompatActivity {
         tvExample = findViewById(R.id.tvExample);
         tvFlip = findViewById(R.id.tvFlip);
 
-        btnEasy = findViewById(R.id.btnEasy);
-        btnHard = findViewById(R.id.btnHard);
-        btnForgot = findViewById(R.id.btnForgot);
+        btnMarkLearned = findViewById(R.id.btnMarkLearned);
+        btnPrev = findViewById(R.id.btnPrev);
+        btnNext = findViewById(R.id.btnNext);
+        btnPracticeNow = findViewById(R.id.btnPracticeNow);
 
         if (topicName != null && !topicName.isEmpty()) {
             tvTopicTitle.setText(topicName);
@@ -113,64 +128,34 @@ public class Flashcard extends AppCompatActivity {
 
     private void setupEvents() {
         // Nút quay lại
+        btnMarkLearned.setOnClickListener(v -> markCurrentWordLearned());
         btnBack.setOnClickListener(v -> finish());
 
-        // Bấm vào thẻ hoặc dòng chữ "Tap to flip" để lật thẻ
+        // Bấm vào thẻ hoặc dòng chữ "Chạm để xem nghĩa" để lật thẻ
         cardFlashcard.setOnClickListener(v -> flipCard());
         tvFlip.setOnClickListener(v -> flipCard());
 
         // Nút loa: phát âm từ hiện tại
         btnSpeaker.setOnClickListener(v -> speakCurrentWord());
 
-        // 3 nút đánh giá mức độ nhớ: lưu lên Firestore rồi chuyển thẻ
-        btnEasy.setOnClickListener(v -> saveRatingAndNext(true, "easy", THREE_DAYS_MS));
-        btnHard.setOnClickListener(v -> saveRatingAndNext(false, "hard", FIFTEEN_MINUTES_MS));
-        btnForgot.setOnClickListener(v -> saveRatingAndNext(false, "forgot", THREE_MINUTES_MS));
+        // Nút chuyển từ trước, từ sau và nút luyện tập Quiz
+        btnPrev.setOnClickListener(v -> showPrevWord());
+        btnNext.setOnClickListener(v -> showNextWord());
+        btnPracticeNow.setOnClickListener(v -> openQuiz());
     }
 
-    private void saveRatingAndNext(boolean learned, String status, long delayMs) {
-        if (listWords.isEmpty() || currentIndex >= listWords.size()) return;
-
-        VocabularyItem currentItem = listWords.get(currentIndex);
-        long nextReviewAt = System.currentTimeMillis() + delayMs;
-
-        // Nếu người dùng bấm Hard hoặc Can't Remember, chèn thẻ này lại phía sau để ôn lại 1 lần
-        if (!learned && currentItem.getId() != null && listWords.size() > 1) {
-            if (!repeatedIds.contains(currentItem.getId())) {
-                repeatedIds.add(currentItem.getId());
-                int insertPos = Math.min(currentIndex + 3, listWords.size());
-                listWords.add(insertPos, currentItem);
-            }
-        }
-
-        // Lưu tiến độ lên Firestore
-        VocabProgressHelper.saveWordProgress(
-                currentItem.getId(),
-                topicId,
-                currentItem.getWord(),
-                learned,
-                status,
-                nextReviewAt,
-                (success, errorMessage) -> {
-                    if (!success && errorMessage != null && !isFinishing()) {
-                        Toast.makeText(Flashcard.this, "Lỗi lưu tiến độ: " + errorMessage, Toast.LENGTH_SHORT).show();
-                    }
-                }
-        );
-
-        nextWord();
-    }
-
-    // Tải từ vựng từ Firestore theo topicId
+    // Tải từ vựng từ Firestore theo topicId (lần lượt từ 1 đến 40)
     private void loadWordsFromDatabase() {
         db.collection("vocabulary")
                 .whereEqualTo("topic", topicId)
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     listWords.clear();
-                    repeatedIds.clear();
 
                     for (DocumentSnapshot document : queryDocumentSnapshots) {
+                        if (listWords.size() >= MAX_WORDS) {
+                            break;
+                        }
                         VocabularyItem item = document.toObject(VocabularyItem.class);
                         if (item != null) {
                             item.setId(document.getId());
@@ -179,9 +164,6 @@ public class Flashcard extends AppCompatActivity {
                     }
 
                     if (!listWords.isEmpty()) {
-                        // Trộn ngẫu nhiên thứ tự từ vựng
-                        Collections.shuffle(listWords);
-
                         currentIndex = 0;
                         displayCurrentCard();
                     } else {
@@ -189,18 +171,19 @@ public class Flashcard extends AppCompatActivity {
                         finish();
                     }
                 })
-                .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Lỗi tải từ vựng: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                });
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "Lỗi tải từ vựng: " + e.getMessage(), Toast.LENGTH_SHORT).show()
+                );
     }
 
     // Hiển thị dữ liệu của từ vựng hiện tại lên thẻ
     private void displayCurrentCard() {
         if (listWords.isEmpty() || currentIndex >= listWords.size()) return;
 
+        refreshLearnedButton();
         VocabularyItem currentItem = listWords.get(currentIndex);
 
-        // Cập nhật số thứ tự: Ví dụ "1/5"
+        // Cập nhật số thứ tự: Ví dụ "1/40"
         tvWordProgress.setText((currentIndex + 1) + "/" + listWords.size());
 
         // Điền thông tin từ vựng
@@ -213,6 +196,81 @@ public class Flashcard extends AppCompatActivity {
         // Reset về mặt trước: Ẩn nghĩa và ví dụ
         isFlipped = false;
         hideMeaning();
+
+        // Cập nhật trạng thái các nút điều hướng
+        updateNavigationButtons();
+    }
+
+    // Bật/tắt nút Từ trước và đổi Từ sau thành Luyện tập ngay ở từ cuối cùng
+    private void updateNavigationButtons() {
+        boolean isFirst = (currentIndex == 0);
+        btnPrev.setEnabled(!isFirst);
+        btnPrev.setAlpha(isFirst ? 0.5f : 1.0f);
+
+        boolean isLast = (currentIndex == listWords.size() - 1);
+        if (isLast) {
+            btnNext.setVisibility(View.GONE);
+            btnPracticeNow.setVisibility(View.VISIBLE);
+        } else {
+            btnNext.setVisibility(View.VISIBLE);
+            btnPracticeNow.setVisibility(View.GONE);
+        }
+    }
+
+    // Quay lại từ trước
+    private void showPrevWord() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            displayCurrentCard();
+        }
+    }
+
+    // Chuyển sang từ sau
+    private void refreshLearnedButton() {
+        if (listWords.isEmpty()) return;
+        String id = listWords.get(currentIndex).getId();
+        boolean marked = learned.contains(id);
+        btnMarkLearned.setEnabled(uid != null && !marked && !saving.contains(id));
+        btnMarkLearned.setText(marked ? "Đã thuộc" : saving.contains(id) ? "Đang lưu…" : "Thuộc");
+    }
+
+    private void markCurrentWordLearned() {
+        if (listWords.isEmpty() || uid == null || !uid.equals(FirebaseAuth.getInstance().getUid())) return;
+        String id = listWords.get(currentIndex).getId();
+        if (id == null || learned.contains(id) || !saving.add(id)) return;
+        refreshLearnedButton();
+        db.collection("users").document(uid)
+                .set(Collections.singletonMap(VocabProgressHelper.LEARNED_IDS,
+                        FieldValue.arrayUnion(id)), SetOptions.merge())
+                .addOnCompleteListener(task -> {
+                    saving.remove(id);
+                    if (!uid.equals(FirebaseAuth.getInstance().getUid())) return;
+                    if (task.isSuccessful()) {
+                        learned.add(id);
+                        VocabProgressHelper.saveWordLearned(getApplicationContext(), topicId, id, true);
+                    }
+                    if (isFinishing() || isDestroyed()) return;
+                    refreshLearnedButton();
+                    if (!task.isSuccessful()) {
+                        Toast.makeText(this, "Chưa lưu được từ. Hãy thử lại.", Toast.LENGTH_SHORT).show();
+                    }
+                });
+    }
+
+    private void showNextWord() {
+        if (currentIndex < listWords.size() - 1) {
+            currentIndex++;
+            displayCurrentCard();
+        }
+    }
+
+    // Chuyển sang màn hình Quiz để luyện tập ngay
+    private void openQuiz() {
+        Intent intent = new Intent(Flashcard.this, VocabQuiz.class);
+        intent.putExtra("topicId", topicId);
+        intent.putExtra("topicName", topicName);
+        startActivity(intent);
+        finish();
     }
 
     // Lật thẻ qua lại giữa mặt trước (Từ vựng) và mặt sau (Nghĩa + Ví dụ)
@@ -228,7 +286,7 @@ public class Flashcard extends AppCompatActivity {
 
     // Ẩn nghĩa tiếng Việt (Mặt trước)
     private void hideMeaning() {
-        if (dividerLine != null) dividerLine.setVisibility(View.GONE);
+        dividerLine.setVisibility(View.GONE);
         tvMeaning.setVisibility(View.GONE);
         tvExample.setVisibility(View.GONE);
         tvFlip.setText("↻ Chạm để xem nghĩa");
@@ -236,7 +294,7 @@ public class Flashcard extends AppCompatActivity {
 
     // Hiện nghĩa tiếng Việt (Mặt sau)
     private void showMeaning() {
-        if (dividerLine != null) dividerLine.setVisibility(View.VISIBLE);
+        dividerLine.setVisibility(View.VISIBLE);
         tvMeaning.setVisibility(View.VISIBLE);
         tvExample.setVisibility(View.VISIBLE);
         tvFlip.setText("↻ Chạm để ẩn nghĩa");
@@ -248,17 +306,6 @@ public class Flashcard extends AppCompatActivity {
         String word = listWords.get(currentIndex).getWord();
         if (tts != null && word != null && !word.isEmpty()) {
             tts.speak(word, TextToSpeech.QUEUE_FLUSH, null, null);
-        }
-    }
-
-    // Chuyển sang thẻ từ tiếp theo
-    private void nextWord() {
-        currentIndex++;
-        if (currentIndex < listWords.size()) {
-            displayCurrentCard();
-        } else {
-            Toast.makeText(this, "🎉 Bạn đã hoàn thành các thẻ từ vựng này!", Toast.LENGTH_LONG).show();
-            finish();
         }
     }
 

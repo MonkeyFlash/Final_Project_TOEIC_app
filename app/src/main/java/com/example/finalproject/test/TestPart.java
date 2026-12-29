@@ -403,17 +403,7 @@ public class TestPart extends AppCompatActivity {
                     }
                     DocumentSnapshot doc = snapshot.getDocuments().get(0);
                     ReadingDraft local = new ReadingDraft(this, uid, doc.getId());
-                    if (ReadingDraft.blocksSubmission(local.hasListeningData(), doc.getData())) {
-                        new AlertDialog.Builder(this)
-                                .setTitle("Chưa thể nộp bài")
-                                .setMessage("Listening Part 1–4 chưa được chấm trong bản này. "
-                                        + "Bài làm Listening của bạn vẫn được lưu trên thiết bị; "
-                                        + "vui lòng chưa nộp cho đến khi tính năng chấm Listening được bổ sung.")
-                                .setPositiveButton("Đã hiểu", null)
-                                .show();
-                        return;
-                    }
-                    ReadingSubmission submission = new ReadingSubmission(doc, testId, local);
+                    MockSubmission submission = new MockSubmission(doc, testId, local);
                     new AlertDialog.Builder(this)
                             .setTitle("Nộp bài chung?")
                             .setMessage(submission.summary())
@@ -424,7 +414,7 @@ public class TestPart extends AppCompatActivity {
                 .addOnFailureListener(this::submissionFailed);
     }
 
-    private void submitAttempt(ReadingSubmission submission, ReadingDraft local) {
+    private void submitAttempt(MockSubmission submission, ReadingDraft local) {
         if (isLoading) return;
         isLoading = true;
         TextView button = findViewById(R.id.btnSubmit);
