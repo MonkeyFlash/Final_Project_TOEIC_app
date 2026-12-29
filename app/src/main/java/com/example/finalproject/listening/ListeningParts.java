@@ -8,6 +8,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.finalproject.R;
 
+/**
+ * Chọn Part 1–4 của Luyện Listening. Mỗi dòng bấm vào mở {@link ListeningIntro}
+ * với tham số Intent "part" (giá trị 1..4); không có Part trộn trong luồng này.
+ */
 public class ListeningParts extends AppCompatActivity {
     private static final int[] PART_ITEMS = {R.id.itemPart1, R.id.itemPart2, R.id.itemPart3, R.id.itemPart4};
     private ListeningStats stats;

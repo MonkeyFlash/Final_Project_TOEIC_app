@@ -32,6 +32,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Mock Listening độc lập: nạp các window theo cấu hình, phát mỗi unit một lần và chấm khi
+ * audio cuối kết thúc. Checkpoint chỉ dùng cho full draft debug; luồng này không dùng deadline
+ * hay bản nháp của màn Listening trong Thi thử.
+ */
 public class ListeningMock extends AppCompatActivity {
     public static final String EXTRA_FULL_DRAFT = "fullListeningMockDraft";
     private List<ListeningMockWindow> windows = ListeningMockWindow.SAMPLE;
@@ -60,6 +65,7 @@ public class ListeningMock extends AppCompatActivity {
             return insets;
         });
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
+        // Chỉ bản debug mới nhận full draft để QA; bản sample vẫn là lựa chọn mặc định.
         fullDraft = getIntent().getBooleanExtra(EXTRA_FULL_DRAFT, false)
                 && (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
         if (fullDraft) checkpoint = new ListeningMockCheckpoint(this);
@@ -104,6 +110,8 @@ public class ListeningMock extends AppCompatActivity {
     }
 
     private void load() {
+        // Nếu đang ở kết quả, nút chính dọn checkpoint rồi quay lại setup; nếu bắt đầu,
+        // tải dữ liệu window và phục hồi đáp án từ checkpoint (khi đang chạy full draft).
         if (result != null) {
             if (checkpoint != null && !checkpoint.clear()) {
                 status.setText(R.string.listening_mock_save_error);
@@ -164,6 +172,8 @@ public class ListeningMock extends AppCompatActivity {
     }
 
     private void openUnit() {
+        // Một unit là một ảnh/audio và một hoặc ba câu tùy Part; P3–P4 dựng cùng nhóm câu,
+        // nhưng chỉ bật lựa chọn của câu mà vị trí audio đang phát tới.
         ListeningSession unit = units.get(unitIndex);
         ListeningMockWindow window = windows.get(unitIndex);
         int openedIndex = unitIndex;
@@ -249,6 +259,8 @@ public class ListeningMock extends AppCompatActivity {
     }
 
     private void startAudio() {
+        // Chờ ảnh và duration hợp lệ trước khi lộ câu hỏi; checkpoint ghi mốc unit kế tiếp
+        // để lần tiếp tục không phát lại đoạn đã nghe.
         if (playing || player == null || duration == 0 || !imageReady) return;
         playing = true;
         body.setVisibility(View.VISIBLE);
@@ -260,6 +272,7 @@ public class ListeningMock extends AppCompatActivity {
     }
 
     private void addQuestion(ListeningSession unit, int questionIndex) {
+        // P1/P2 chỉ chọn ký hiệu A–D/A–C; P3/P4 cần hiện text lựa chọn trong nhóm passage.
         ListeningSubQuestion question = unit.questions.get(questionIndex);
         String prompt = unit.part >= 3 ? question.question : getString(unit.part == 1
                 ? R.string.listening_mock_photo_instruction : R.string.listening_mock_response_instruction);
@@ -303,6 +316,8 @@ public class ListeningMock extends AppCompatActivity {
     }
 
     private void updateActive(int next, ListeningSession unit) {
+        // Timestamp audio điều khiển câu đang mở; các nhóm khác khóa để không chọn đáp án
+        // trước khi phần tương ứng trong đoạn nghe xuất hiện.
         if (activeQuestion == next) return;
         activeQuestion = next;
         for (int q = 0; q < choices.size(); q++) {
@@ -329,6 +344,7 @@ public class ListeningMock extends AppCompatActivity {
     }
 
     private int[] score() {
+        // Ba ô đầu là tổng toàn bài; các nhóm ba ô sau lưu đúng/sai/bỏ trống cho từng Part.
         int[] totals = new int[15];
         for (int i = 0; i < units.size(); i++) {
             int[] part = units.get(i).score(answers.get(i));
@@ -360,6 +376,7 @@ public class ListeningMock extends AppCompatActivity {
     }
 
     private void interrupt(int message) {
+        // Lỗi audio/ảnh/focus kết thúc mock độc lập và đưa về setup; không nộp một lượt thi.
         running = false;
         playing = false;
         if (player != null) player.release();

@@ -11,7 +11,10 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** One catalog row. Parts 3 and 4 keep their questions in a separate collection. */
+/**
+ * Một dòng catalog Practice. Part 1–2 tự chứa một câu; Part 3–4 lưu metadata audio ở parent
+ * và đọc ba câu từ collection con khi resolve.
+ */
 public final class ListeningCatalogEntry {
     private static final Pattern DOCUMENT_ID = Pattern.compile("(t(?:0[1-9]|[1-9][0-9]))_([0-9]{3})");
     public final String documentId;
@@ -47,6 +50,8 @@ public final class ListeningCatalogEntry {
     }
 
     static ListeningCatalogEntry read(int part, String id, Map<String, Object> fields) {
+        // Kiểm tra ID và metadata cơ bản trước khi đưa entry vào danh sách chọn; dữ liệu câu
+        // con chưa tải ở bước catalog này.
         if (part < 1 || part > 4 || id == null || fields == null) return null;
         Matcher match = DOCUMENT_ID.matcher(id);
         if (!match.matches() || integer(fields.get("part")) != part) return null;
@@ -70,6 +75,7 @@ public final class ListeningCatalogEntry {
     }
 
     ListeningSession resolve(Map<String, Map<String, Object>> children) {
+        // Ghép parent với câu con theo questionNumber để snapshot giữ nguyên nhóm audio và thứ tự.
         if (part <= 2) return singleQuestion;
         if (children.size() != 3) return null;
         List<ListeningSubQuestion> questions = new ArrayList<>(3);

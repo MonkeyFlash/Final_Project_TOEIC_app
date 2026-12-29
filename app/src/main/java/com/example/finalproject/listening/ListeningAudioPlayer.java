@@ -10,7 +10,10 @@ import android.os.Handler;
 import android.os.Looper;
 import java.io.IOException;
 
-/** One player per exercise: changing a question within a set preserves playback. */
+/**
+ * Player của Practice. Activity giữ vị trí theo unit, lớp này quản lý MediaPlayer, audio focus,
+ * timeout và tốc độ; đổi câu trong cùng nhóm không tạo một audio mới.
+ */
 public class ListeningAudioPlayer {
     public interface Listener {
         void state(String message, boolean ready, boolean playing, boolean error);
@@ -66,6 +69,8 @@ public class ListeningAudioPlayer {
     }
 
     public void prepare(String url, int position, float speed, boolean waitForSeek) {
+        // Nạp URL rồi khôi phục vị trí đã lưu trước khi báo sẵn sàng; waitForSeek chờ callback
+        // seek để không phát nhầm từ đầu khi Android chưa hoàn tất khôi phục.
         release();
         lastPosition = Math.max(0, position); this.speed = speed;
         MediaPlayer next = new MediaPlayer(); player = next;
@@ -125,6 +130,7 @@ public class ListeningAudioPlayer {
     }
 
     public boolean playOnce() {
+        // Chỉ báo thành công sau khi đã lấy audio focus và start; caller dùng false để hiện lỗi.
         if (!ready || player == null) return false;
         if (audioManager.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC,
                 AudioManager.AUDIOFOCUS_GAIN_TRANSIENT) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
@@ -184,6 +190,7 @@ public class ListeningAudioPlayer {
         listener.state(message, false, false, true);
     }
     public void release() {
+        // Giải phóng player/focus khi đổi unit hoặc Activity rời foreground; Activity lưu vị trí.
         handler.removeCallbacksAndMessages(null); ready = false;
         if (player != null) { player.release(); player = null; }
         audioManager.abandonAudioFocus(focusListener);

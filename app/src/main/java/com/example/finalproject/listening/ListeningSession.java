@@ -4,7 +4,10 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Small snapshot of one exercise, retained for rotation and independent answer review. */
+/**
+ * Snapshot một bài nghe của Practice/Mock. Part 1–2 chứa một câu, Part 3–4 chứa đúng ba câu
+ * dùng chung audio; result và review đọc lại cùng model thay vì tải bộ đề khác.
+ */
 public class ListeningSession implements Serializable {
     public int part;
     public long order;
@@ -36,6 +39,7 @@ public class ListeningSession implements Serializable {
     }
 
     public boolean isValid() {
+        // Ràng buộc số câu theo Part để mọi màn đều có cùng quy ước unit khi phát/chuyển câu.
         if (part < 1 || part > 4 || audioUrl == null || !audioUrl.startsWith("https://")
                 || questions == null || questions.isEmpty() || questions.size() > 30) return false;
         // The local catalog may have audio without a verified transcript.
@@ -58,6 +62,7 @@ public class ListeningSession implements Serializable {
 
     /** correct, wrong, skipped. Only a valid selected letter can count as correct. */
     public int[] score(List<String> answers) {
+        // Trả về [đúng, sai, bỏ trống]; chỉ chữ cái được phép mới được tính là đáp án chọn.
         int correct = 0, wrong = 0, skipped = 0;
         String allowed = part == 2 ? "ABC" : "ABCD";
         for (int i = 0; i < questions.size(); i++) {

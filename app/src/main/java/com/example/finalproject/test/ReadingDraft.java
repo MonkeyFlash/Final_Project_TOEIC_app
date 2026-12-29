@@ -48,7 +48,7 @@ final class ReadingDraft {
         return prefs.getInt("position" + part, 0);
     }
 
-    /** Đánh dấu unit/câu đã bắt đầu phát audio (một lượt, không nghe lại). */
+    /** Đánh dấu unit Listening đã bắt đầu phát; cờ bền qua điều hướng để khóa nghe lại. */
     void markAudioPlayed(int part, String unitKey) {
         prefs.edit().putBoolean("played:" + part + ":" + unitKey, true).apply();
     }

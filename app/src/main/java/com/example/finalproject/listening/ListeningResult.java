@@ -17,6 +17,7 @@ import com.example.finalproject.ui.MainActivity;
 
 import java.util.ArrayList;
 
+/** Kết quả một lượt Practice; answer key vẫn nằm trong snapshot để màn này chỉ đọc/chấm tại chỗ. */
 public class ListeningResult extends AppCompatActivity {
     private ListeningAttempt attempt;
     private String attemptId;
@@ -78,6 +79,8 @@ public class ListeningResult extends AppCompatActivity {
     }
 
     private void review() {
+        // Chuyển nguyên snapshot ID và đáp án sang ListeningLearn ở chế độ chỉ xem;
+        // nút Home quay về app, còn nút Back đóng màn kết quả.
         Intent intent = new Intent(this, ListeningLearn.class)
                 .putExtra("review", true)
                 .putExtra("index", 0)

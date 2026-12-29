@@ -13,7 +13,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/** Chỉ đọc đáp án đúng để chấm khi người dùng xác nhận nộp chung. */
+/**
+ * Chỉ đọc answer key lúc xác nhận nộp chung; Part 1–4 cộng thành điểm Listening, Part 5–7
+ * cộng thành Reading rồi được ghi trong cùng transaction của attempt.
+ */
 final class MockSubmission {
     private final DocumentSnapshot attempt;
     private final int testId;
@@ -80,6 +83,7 @@ final class MockSubmission {
                         ? previous.intValue() : AttemptProgress.score(answers, key);
                 updates.put("part" + part, correct);
                 updates.put("answers.part" + part, answers);
+                // Ranh giới Listening/Reading theo Part là cố định trong đề thi TOEIC.
                 if (part <= 4) listeningCorrect += correct;
                 else readingCorrect += correct;
                 result.append("Part ").append(part).append(": ").append(correct)

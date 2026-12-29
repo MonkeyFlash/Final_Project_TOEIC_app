@@ -35,6 +35,11 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Locale;
 
+/**
+ * Màn làm và xem lại một snapshot Luyện Listening. Intent/Bundle cung cấp snapshot ID,
+ * đáp án, câu hiện tại và cờ replay; câu trả lời cùng trạng thái audio/đếm giờ được giữ
+ * theo unit để ba câu Part 3–4 luôn dùng chung passage và tiến độ phát.
+ */
 public class ListeningLearn extends AppCompatActivity {
     private static final int READ_MS = 10_000;
     private final Handler clock = new Handler(Looper.getMainLooper());
@@ -78,6 +83,7 @@ public class ListeningLearn extends AppCompatActivity {
         super.onCreate(state);
         // Khi khôi phục Activity, dùng Bundle đã lưu thay vì Intent ban đầu để giữ tiến độ mới nhất.
         Bundle input = state == null ? getIntent().getExtras() : state;
+        // Ưu tiên Bundle khi Activity được dựng lại; nếu không có thì đọc snapshot từ Intent.
         attempt = ListeningAttempt.read(this, input);
         if (attempt == null || !attempt.isValid()) {
             Toast.makeText(this, getString(R.string.listening_restore_attempt_failed), Toast.LENGTH_LONG).show();
@@ -85,6 +91,8 @@ public class ListeningLearn extends AppCompatActivity {
             return;
         }
         attemptId = input.getString(ListeningAttempt.EXTRA_ID);
+        // Mỗi phần tử ứng với một câu hỏi đã bung phẳng từ các unit; thiếu/sai kích thước
+        // thì khởi tạo câu trống để không gắn nhầm đáp án vào unit kế tiếp.
         answers = input.getStringArrayList("answers");
         if (answers == null || answers.size() != attempt.questionCount()) {
             answers = new ArrayList<>();
@@ -95,6 +103,7 @@ public class ListeningLearn extends AppCompatActivity {
         review = input.getBoolean("review");
         replayAllowed = review || input.getBoolean(ListeningIntro.EXTRA_REPLAY, true);
         speed = input.getFloat("speed", 1f);
+        // Các mảng trạng thái có một ô cho mỗi audio/unit, không phải mỗi câu hỏi.
         int units = attempt.unitCount();
         positions = input.getIntArray("positions");
         started = input.getBooleanArray("started");
@@ -123,6 +132,8 @@ public class ListeningLearn extends AppCompatActivity {
         renderBreak();
     }
 
+    // Nối điều khiển màn hình với đáp án, player và điều hướng; review khóa chọn đáp án,
+    // còn replayAllowed quyết định seek/replay trong lúc làm chứ không thay đổi đáp án.
     private void setupViews() {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.listening_activity_learn);
@@ -244,6 +255,8 @@ public class ListeningLearn extends AppCompatActivity {
     private int currentPart() { return attempt.unit(unit()).part; }
 
     private boolean canPlay() {
+        // Chỉ phát khi unit đã sẵn sàng: Part 1 cần ảnh trước, Part 3–4 cần hết thời gian đọc,
+        // và lượt bị khóa replay không cho phát lại sau khi audio đã chạy hết.
         return breakTarget < 0 && ready && (currentPart() != 1 || imageReady)
                 && readingLeft[unit()] == 0 && (replayAllowed || !completed[unit()]);
     }
@@ -321,6 +334,8 @@ public class ListeningLearn extends AppCompatActivity {
         int next = adjacent(direction);
         if (next < 0) return;
         if (!review && direction > 0 && crossesPart(next)) {
+            // Ranh giới Part có màn nghỉ để người học chủ động tiếp tục; lưu audio/đồng hồ
+            // của unit cũ trước khi nhả player, rồi giữ đích trong breakTarget.
             rememberPosition();
             rememberReading();
             resumePlayback = resumePlayback || playing;
@@ -349,6 +364,8 @@ public class ListeningLearn extends AppCompatActivity {
     private void moveTo(int next) {
         boolean newUnit = attempt.unitIndex(next) != unit();
         if (newUnit) {
+            // Cùng unit (ví dụ câu 1→2 trong P3/P4) chỉ đổi câu; sang unit mới mới reset
+            // trạng thái phát/đọc, nạp ảnh và audio tương ứng.
             if (breakTarget < 0) {
                 rememberPosition();
                 rememberReading();
@@ -459,6 +476,8 @@ public class ListeningLearn extends AppCompatActivity {
     }
 
     private void displayQuestion() {
+        // Hiển thị câu hiện tại trên danh sách phẳng; metadata nhóm trong attempt ánh xạ
+        // câu về unit để nhãn, loại lựa chọn và nút điều hướng theo đúng Part.
         ((TextView) findViewById(R.id.practiceHeaderTitle)).setText(ListeningSetupUi.partTitle(this, currentPart()));
         ListeningSubQuestion q = attempt.questionAt(index);
         String position = getString(R.string.listening_question_position, index + 1, attempt.questionCount());
@@ -558,6 +577,8 @@ public class ListeningLearn extends AppCompatActivity {
     }
 
     private void confirmSubmit() {
+        // Điểm được tính từ snapshot và đáp án hiện có; chỉ ghi thống kê sau khi người học
+        // xác nhận, còn chế độ review chỉ đóng màn xem lại.
         if (submitted || breakTarget >= 0) return;
         if (review) { finish(); return; }
         int[] score = attempt.score(answers);
@@ -569,6 +590,8 @@ public class ListeningLearn extends AppCompatActivity {
 
     private void submit(int[] score) {
         if (submitted) return;
+        // Hai bộ đếm Practice là tổng câu đúng và tổng câu đã làm; lượt Thi thử không đi qua
+        // màn này nên không cộng vào SharedPreferences của Luyện Listening.
         if (!ListeningStats.get(this).record(score[0], attempt.questionCount())) {
             Toast.makeText(this, getString(R.string.listening_stats_failed), Toast.LENGTH_LONG).show();
             return;
@@ -613,6 +636,8 @@ public class ListeningLearn extends AppCompatActivity {
         playing = false;
         seek.setMax(0);
         audioTime.setText(getString(R.string.listening_audio_time_initial));
+        // Khi không cho nghe lại, audio đã hết hoặc mất vị trí sau lỗi không được tải lại;
+        // tránh biến thao tác đổi câu/khôi phục Activity thành một lượt nghe thứ hai.
         if (!replayAllowed && (completed[unit()] || positionLost[unit()])) {
             audio.release();
             findViewById(R.id.btnRetryAudio).setVisibility(View.GONE);
@@ -636,6 +661,8 @@ public class ListeningLearn extends AppCompatActivity {
         if (audio == null) return;
         active = true;
         if (breakTarget >= 0) return;
+        // Player được tạo lại theo lifecycle; prepareAudio nhận vị trí đã nhớ và callback
+        // resumePlayback chỉ tiếp tục đoạn người học đã chủ động bắt đầu trước đó.
         prepareAudio();
         startReadingClock();
     }

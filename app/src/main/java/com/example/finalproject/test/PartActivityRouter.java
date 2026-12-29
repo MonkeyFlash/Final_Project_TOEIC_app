@@ -1,6 +1,6 @@
 package com.example.finalproject.test;
 
-/** Activity mapping for the seven sections shown by the mock test hub. */
+/** Ánh xạ Part trên hub; Part 1–4 chuyển vào ListeningPartActivity, Part 5–7 có flow riêng. */
 final class PartActivityRouter {
     private PartActivityRouter() { }
 

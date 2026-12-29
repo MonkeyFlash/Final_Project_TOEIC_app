@@ -40,6 +40,8 @@ public class ListeningRepository {
     }
 
     public void loadMock(List<ListeningMockWindow> windows, MockCallback callback) {
+        // Mock độc lập tải các window đã khai báo và giữ nguyên thứ tự đề; Practice thì
+        // tải catalog theo Part rồi chọn các unit ngẫu nhiên khi người học bấm Bắt đầu.
         List<Task<ListeningSession>> reads = new ArrayList<>();
         for (ListeningMockWindow window : windows) {
             Task<ListeningSession> read = FirebaseFirestore.getInstance()
@@ -135,6 +137,8 @@ public class ListeningRepository {
     }
 
     public void loadCatalog(int part, CatalogCallback callback) {
+        // Catalog chỉ lấy metadata để dựng màn chọn nhanh; dữ liệu câu con được resolve
+        // sau khi bắt đầu, thay vì tải toàn bộ ngân hàng câu hỏi ngay từ màn intro.
         if (part < 1 || part > 4) { callback.failed(R.string.listening_invalid_part); return; }
         catalogQuery(part).get(Source.SERVER)
                 .addOnSuccessListener(result -> callback.loaded(new Catalog(part, result)))
@@ -190,6 +194,8 @@ public class ListeningRepository {
     }
 
     public void loadRandom(Catalog catalog, int count, Random random, AttemptCallback callback) {
+        // Lấy số unit giới hạn theo Part, resolve dữ liệu chi tiết rồi mới trả snapshot;
+        // Part 3–4 được chọn theo unit nên không cắt rời ba câu của cùng passage.
         if (count < 1 || count > ListeningAttempt.catalogLimit(catalog.part)) {
             callback.failed(R.string.listening_invalid_count);
             return;
@@ -223,6 +229,8 @@ public class ListeningRepository {
     private void fillAttempt(int part, int count, List<ListeningCatalogEntry> candidates, int offset,
                             List<ListeningSession> units, Set<String> audioPaths, boolean allowPartial,
                             AttemptCallback callback) {
+        // Đọc theo lô nhưng ráp theo thứ tự đã xáo; unit không hợp lệ hoặc trùng audio bị
+        // bỏ qua, sau đó tiếp tục candidate kế tiếp cho tới đủ số lượng hoặc hết catalog.
         int remaining = count - units.size();
         if (remaining == 0 || offset == candidates.size()) {
             if (remaining > 0 && (!allowPartial || units.isEmpty())) {
@@ -324,6 +332,8 @@ public class ListeningRepository {
     }
 
     private ListeningSession map(int part, DocumentSnapshot document) {
+        // Chuyển document Firestore thành model theo Part tại một điểm; model được kiểm tra
+        // trước khi đưa ra màn hình để UI không phải tự đoán schema còn thiếu.
         switch (part) {
             case 1: {
                 ListeningPart1Question q = document.toObject(ListeningPart1Question.class);

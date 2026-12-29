@@ -13,8 +13,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Dữ liệu Mock Listening Part 1–4 đã chuẩn hoá từ mock_tests/testNN/part01–04.
- * Không phụ thuộc Android để kiểm thử offline được.
+ * Dữ liệu Listening Thi thử Part 1–4 chuẩn hóa từ mock_tests/testNN/partNN.
+ * Unit là một audio: P1/P2 có một Item, P3/P4 gom ba Item con. Không phụ thuộc Android.
  */
 final class ListeningMockData {
     private ListeningMockData() {}
@@ -73,6 +73,7 @@ final class ListeningMockData {
     }
 
     static Unit flatUnit(int part, String path, Map<String, ?> fields) {
+        // P1/P2 mỗi document vừa là unit vừa là câu; wrap một Item để renderer dùng chung API.
         if (fields == null) return null;
         String id = tail(path);
         Item item = item(path, fields);
@@ -82,6 +83,7 @@ final class ListeningMockData {
     }
 
     static Unit groupedUnit(int part, String path, Map<String, ?> fields, List<Item> children) {
+        // P3/P4 lấy metadata/audio từ parent và danh sách câu đã sort từ collection questions.
         if (fields == null) return null;
         String id = tail(path);
         return new Unit(part, id, path, integer(fields, "part"),
@@ -156,6 +158,7 @@ final class ListeningMockData {
      * Ảnh của Part 3–4 là tuỳ chọn (không bắt buộc để tránh crash khi thiếu).
      */
     static String validate(int part, List<Unit> units) {
+        // Chốt số unit/câu và các field bắt buộc trước render: 6+25 câu đơn, 13+10 nhóm ba câu.
         if (part < 1 || part > 4) return "Part Listening không hợp lệ: " + part;
         if (units == null || units.isEmpty()) return "Thiếu dữ liệu Part " + part + ".";
         int expectedUnits;

@@ -12,6 +12,8 @@ final class ListeningAudioPolicy {
 
     /** Chỉ cho phép Thử lại khi audio lỗi/mất focus trước khi bắt đầu phát. */
     static boolean canRetryAfterFailure(boolean audioAlreadyPlayed) {
+        // Trạng thái played được lưu bền qua đổi unit/lifecycle, vì vậy lỗi sau khi bắt đầu
+        // không thể mở lại lượt nghe bằng nút retry.
         return !audioAlreadyPlayed;
     }
 

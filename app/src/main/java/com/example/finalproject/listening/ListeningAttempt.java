@@ -18,7 +18,10 @@ import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
-/** Ordered snapshot of a practice attempt. Each unit owns its media and transcript. */
+/**
+ * Snapshot có thứ tự của một lượt Luyện Listening. Unit giữ media và transcript; Part 1–2
+ * có một câu/unit, Part 3–4 có ba câu/unit, vì vậy chỉ số câu được ánh xạ qua starts().
+ */
 public class ListeningAttempt implements Serializable {
     private static final long serialVersionUID = 1L;
     public static final String EXTRA_ID = "listeningAttemptId";
@@ -33,6 +36,8 @@ public class ListeningAttempt implements Serializable {
     }
 
     public static ListeningAttempt random(int part, List<ListeningSession> catalog, Random random) {
+        // Bỏ bản nháp, dữ liệu lỗi và ID trùng trước khi xáo trộn; giới hạn được tính theo
+        // unit nghe nên Part 3–4 vẫn lấy đủ nhóm ba câu thay vì cắt giữa passage.
         ArrayList<ListeningSession> eligible = new ArrayList<>();
         HashSet<String> seen = new HashSet<>();
         for (ListeningSession unit : catalog) {
@@ -55,6 +60,8 @@ public class ListeningAttempt implements Serializable {
 
     // Derive the index from the snapshot so older saved attempts use the same format.
     private int[] starts() {
+        // Mảng prefix sum giúp chuyển chỉ số câu sang unit và chỉ số câu con mà không lưu
+        // thêm định dạng khác trong snapshot cũ.
         if (starts == null) {
             starts = new int[units.size() + 1];
             for (int i = 0; i < units.size(); i++) {

@@ -8,9 +8,9 @@ import android.os.Handler;
 import android.os.Looper;
 
 /**
- * Phát audio Mock Listening đúng một lượt: tự tải và tự phát, không pause/seek/tua/đổi tốc độ.
- * Mọi lỗi kỹ thuật (mạng, timeout, focus) đều dừng player và báo cho UI; UI chỉ cho thử lại
- * khi audio chưa từng bắt đầu phát (xem {@link ListeningAudioPolicy}).
+ * Player cho Listening trong Thi thử: tự tải và phát một lượt, không pause/seek/tua/đổi tốc độ.
+ * Lỗi mạng, timeout hoặc audio focus dừng player và báo UI; UI chỉ cho thử lại nếu unit chưa
+ * từng bắt đầu phát (xem {@link ListeningAudioPolicy}).
  */
 final class MockListeningAudioPlayer {
     enum State { IDLE, LOADING, PREPARED, PLAYING, COMPLETED, ERROR, FOCUS_LOST }
@@ -76,6 +76,7 @@ final class MockListeningAudioPlayer {
 
     /** Bắt đầu tải và tự phát một lần. Gọi lại chỉ khi người dùng bấm "Thử lại" hoặc sang unit mới. */
     void play(String url) {
+        // Mỗi lần gọi tạo generation mới; callback của player cũ bị bỏ qua khi đổi unit/retry.
         release();
         final int token = generation;
         state = State.LOADING;

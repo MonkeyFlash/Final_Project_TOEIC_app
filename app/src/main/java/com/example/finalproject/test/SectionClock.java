@@ -1,6 +1,9 @@
 package com.example.finalproject.test;
 
-/** Mỗi phần có một hạn chót trong lượt thi. Giá trị 0 nghĩa là chưa bắt đầu. */
+/**
+ * Hai deadline của một lượt thi: Part 1–4 chia sẻ đồng hồ Listening, Part 5–7 chia sẻ Reading.
+ * Giá trị 0 nghĩa là section đó chưa bắt đầu.
+ */
 final class SectionClock {
     static final long LISTENING_MS = 45 * 60_000L;
     static final long READING_MS = 75 * 60_000L;
@@ -40,6 +43,8 @@ final class SectionClock {
     }
 
     SectionClock enter(int part, long now, boolean finishOther) {
+        // Mỗi section bắt đầu tối đa một lần; chuyển section có thể chốt đồng hồ cũ tại now,
+        // nhưng không gia hạn section đã chạy trước đó.
         if (expired(part, now)) throw new IllegalStateException("Phần thi này đã kết thúc.");
         if (otherRunning(part, now) && !finishOther) {
             throw new IllegalStateException("Bạn đang làm phần thi khác.");

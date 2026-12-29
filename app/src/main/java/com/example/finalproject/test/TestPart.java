@@ -94,6 +94,8 @@ public class TestPart extends AppCompatActivity {
     }
 
     private void renderSections() {
+        // Part 1–4 cùng dùng deadline Listening; Part 5–7 dùng Reading. Hai đồng hồ độc lập,
+        // nhưng khi một section đang chạy thì section còn lại bị khóa.
         long now = System.currentTimeMillis();
         tvListeningTimer.setText(formatTime(clock.remaining(1, now)));
         tvReadingTimer.setText(formatTime(clock.remaining(5, now)));
@@ -157,6 +159,9 @@ public class TestPart extends AppCompatActivity {
     }
 
     private void checkAttempt(int part) {
+
+        // Entry cho cả bảy Part: router chọn Activity, clock chặn Part hết hạn hoặc section
+        // kia còn chạy; Listening Part 1–4 sau đó nhận cùng attemptId và deadline của nhóm.
 
         if (isLoading) return;
 
@@ -236,6 +241,8 @@ public class TestPart extends AppCompatActivity {
     }
 
     private void enterSection(DocumentSnapshot doc, int part, String uid, boolean finishOther) {
+        // Khi chuyển sang Listening sau Reading (hoặc ngược lại), transaction chốt deadline
+        // section cũ trước khi cấp sectionEndMs cho màn Part; đáp án vẫn thuộc một attempt.
         isLoading = true;
         db.runTransaction(tx -> {
             DocumentSnapshot latest = tx.get(doc.getReference());
@@ -261,6 +268,9 @@ public class TestPart extends AppCompatActivity {
     }
 
     private void createAttempt(String uid, int part) {
+
+        // Lượt thi chung bắt đầu khi vào Part đầu tiên; nếu là Part 1–4 thì clock mở hạn
+        // Listening 45 phút, còn nội dung đáp án được giữ local cho đến lúc nộp chung.
 
         Map<String, Object> data = new HashMap<>();
 
@@ -320,6 +330,7 @@ public class TestPart extends AppCompatActivity {
         intent.putExtra("testId", testId);
         intent.putExtra("attemptId", attemptId);
         intent.putExtra("part", part);
+        // Activity Listening cần deadline cụ thể để tự khóa thao tác ngay cả khi hub nằm nền.
         intent.putExtra("sectionEndMs", clock.deadline(part));
         intent.putExtra("draft", draft);
 
@@ -386,6 +397,7 @@ public class TestPart extends AppCompatActivity {
     }
 
     private void confirmSubmission() {
+        // Nộp một lần cho cả bảy Part; MockSubmission gộp đáp án Listening 1–4 và Reading 5–7.
         if (isLoading) return;
         String uid = FirebaseAuth.getInstance().getUid();
         if (uid == null) {
@@ -420,6 +432,8 @@ public class TestPart extends AppCompatActivity {
         TextView button = findViewById(R.id.btnSubmit);
         button.setEnabled(false);
         button.setText("Đang chấm bài…");
+        // Chỉ khi chấm Firestore thành công mới xóa bản nháp, reset cả hai đồng hồ và hiện
+        // một kết quả chung; lỗi giữ lại draft để người học thử nộp lại.
         submission.submit().addOnSuccessListener(message -> {
             local.clear();
             ReadingTimer.resetTimer(getApplicationContext(), testId);

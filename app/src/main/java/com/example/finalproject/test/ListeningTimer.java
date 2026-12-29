@@ -10,7 +10,9 @@ public class ListeningTimer {
         return context.getSharedPreferences("ListeningTimer", Context.MODE_PRIVATE);
     }
 
+    /** Helper cũ tương thích dữ liệu local; flow Thi thử hiện lấy deadline từ SectionClock. */
     public static void startTimer(Context context, int testId) {
+        // Tạo một deadline cố định cho test khi bắt đầu; gọi lại khi quay về hub không reset giờ.
         SharedPreferences pref = storage(context);
         String key = "endTime_" + testId;
         if (!pref.contains(key)) {
@@ -24,13 +26,14 @@ public class ListeningTimer {
         return Math.max(0, endTime - System.currentTimeMillis());
     }
 
-    /** Exact persisted deadline shared with the attempt guard on ListeningPartActivity. */
+    /** Deadline legacy lưu cục bộ; ListeningPartActivity hiện nhận mốc từ attempt trên hub. */
     public static long getEndTime(Context context, int testId) {
         return storage(context).getLong("endTime_" + testId,
                 System.currentTimeMillis() + TOTAL_TIME);
     }
 
     public static void resetTimer(Context context, int testId) {
+        // Chỉ dọn timer cục bộ sau khi lượt thi nộp thành công.
         storage(context).edit().remove("endTime_" + testId).apply();
     }
 }

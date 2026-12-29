@@ -5,7 +5,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeSet;
 
-/** Bản nháp dùng đường dẫn tài liệu để phân biệt các câu trùng ID ở hai passage. */
+/**
+ * Quy đổi tiến độ bản nháp sang số câu của từng Part; Listening P3/P4 dùng full document path
+ * để phân biệt câu con trùng ID nằm trong hai passage khác nhau.
+ */
 final class AttemptProgress {
     private static final int[] TOTAL = {0, 6, 25, 39, 30, 30, 16, 54};
 

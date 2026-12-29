@@ -22,7 +22,18 @@ import com.example.finalproject.R;
 import java.io.IOException;
 import java.util.Random;
 
+/**
+ * Màn giới thiệu Part của Luyện Listening.
+ *
+ * Luồng: Intent "part" (1..4, sai thì tự đóng) → tải catalog của Part → người học bật/tắt
+ * "nghe lại" và bấm Bắt đầu → chuẩn bị một {@link ListeningAttempt} ngẫu nhiên → mở
+ * {@link ListeningLearn} bằng ID snapshot đã lưu (không truyền dữ liệu bài qua Intent).
+ *
+ * Trạng thái (catalog, đang tải, đang chuẩn bị, thông báo lỗi) nằm trong {@link IntroState}
+ * để xoay màn hình không tải lại từ đầu.
+ */
 public class ListeningIntro extends AppCompatActivity {
+    // Khóa trong Intent/Bundle: giá trị replay của lượt làm, true = được nghe lại audio.
     static final String EXTRA_REPLAY = "allowReplay";
 
     private IntroState model;
@@ -105,10 +116,13 @@ public class ListeningIntro extends AppCompatActivity {
         status.setVisibility(model.message.isEmpty() ? View.GONE : View.VISIBLE);
         findViewById(R.id.btnRetryListening).setVisibility(model.retryAvailable ? View.VISIBLE : View.GONE);
         // Chỉ mở bài khi màn hình đã RESUMED để tránh phát Intent trùng lúc xoay màn hình.
+        // render() được gọi từ cả LiveData lẫn onPostResume nên phải tự chặn mở trùng.
         if (model.pending != null && getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)
                 && !isFinishing()) launchAttempt();
     }
 
+    // Từ lựa chọn Part và checkbox trên màn giới thiệu, ViewModel tạo lượt làm; Activity
+    // không tự tải câu hỏi để trạng thái tải/nhấn Bắt đầu không mất khi xoay màn hình.
     private void prepare() {
         if (start.isEnabled()) model.prepare(part, replay.isChecked());
     }
@@ -154,6 +168,10 @@ public class ListeningIntro extends AppCompatActivity {
         String message = "";
         Runnable cancelRetry;
 
+        /**
+         * Tải danh sách unit hợp lệ cho Part. Callback chỉ cập nhật state của ViewModel;
+         * render() quyết định bật nút, hiện lỗi hoặc cho phép bắt đầu sau khi dữ liệu về.
+         */
         void load(int part, boolean retry) {
             if (loading || preparing) return;
             requested = true;
@@ -179,6 +197,11 @@ public class ListeningIntro extends AppCompatActivity {
             else repository.loadCatalog(part, callback);
         }
 
+        /**
+         * Input là Part và quyền nghe lại; repository chọn ngẫu nhiên số unit giới hạn của
+         * Part rồi trả về snapshot. Đặt snapshot vào pending để render() mở màn đúng lúc,
+         * còn preparing khóa thao tác lặp trong thời gian tải.
+         */
         void prepare(int part, boolean replay) {
             if (loading || preparing || catalog == null || catalog.entries.isEmpty() || pending != null) return;
             preparing = true;

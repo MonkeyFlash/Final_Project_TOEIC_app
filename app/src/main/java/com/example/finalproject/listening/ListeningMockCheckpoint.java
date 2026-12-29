@@ -10,7 +10,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** Keeps answers even if Android stops the app in the middle of the full draft. */
+/** Giữ đáp án và unit tiếp theo của full draft Mock nếu Android dừng app giữa chừng. */
 public final class ListeningMockCheckpoint {
     private final String bookmark;
     private final SharedPreferences preferences;
@@ -32,6 +32,8 @@ public final class ListeningMockCheckpoint {
     }
 
     public State restore(List<ListeningSession> units) throws JSONException {
+        // Shape của cấu hình phải còn khớp snapshot; mismatch bị từ chối để không gắn đáp án
+        // cũ vào unit/câu khác sau khi định nghĩa full draft được sửa.
         String raw = preferences.getString(bookmark, null);
         JSONObject stored = raw == null ? null : new JSONObject(raw);
         JSONArray values = stored == null ? null : stored.getJSONArray("units");
@@ -58,6 +60,7 @@ public final class ListeningMockCheckpoint {
     public boolean hasSaved() { return preferences.contains(bookmark); }
 
     public boolean save(int nextUnit, List<List<String>> answers) {
+        // Lưu theo nhóm unit rồi commit đồng bộ trước khi lượt chuyển sang audio tiếp theo.
         JSONArray units = new JSONArray();
         for (List<String> group : answers) units.put(new JSONArray(group));
         try {

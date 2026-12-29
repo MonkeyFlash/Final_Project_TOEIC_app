@@ -5,7 +5,10 @@ import android.content.SharedPreferences;
 
 import java.util.ArrayList;
 
-/** Device-wide Listening Practice counters stored in the dedicated local preference file. */
+/**
+ * Hai bộ đếm Luyện Listening trên thiết bị: tổng câu đúng và tổng câu đã nộp.
+ * Preference riêng giúp Practice không trộn số liệu với Mock/Thi thử.
+ */
 public final class ListeningStats {
     private static final String TOTAL = "total_questions";
     private static final String CORRECT = "total_correct";
@@ -37,6 +40,7 @@ public final class ListeningStats {
     }
 
     boolean record(int correct, int total) {
+        // Ghi cả hai giá trị trong cùng một transaction để màn thống kê luôn đọc cặp số đồng bộ.
         if (total <= 0 || correct < 0 || correct > total) return false;
         boolean written = preferences.edit()
                 .putInt(CORRECT, preferences.getInt(CORRECT, 0) + correct)

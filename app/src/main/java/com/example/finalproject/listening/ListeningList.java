@@ -10,9 +10,15 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.finalproject.R;
 
+/**
+ * Màn hình chính của Luyện Listening: chỉ còn một lối vào "Luyện theo Part".
+ * Hai ô số liệu đọc từ {@link ListeningStats} (số câu đúng/tổng số câu và phần trăm),
+ * tự cập nhật khi màn hình sống nhờ observer, không cần tải lại từ máy chủ.
+ */
 public class ListeningList extends AppCompatActivity {
     private ListeningStats stats;
     private TextView performance, accuracy;
+    // Render hai bộ đếm đúng/tổng và độ chính xác ngay khi số liệu đổi.
     private final ListeningStats.Observer renderStats = (correct, total) -> {
         long percent = total == 0 ? 0 : (long) (100.0 * correct / total);
         performance.setText(getString(R.string.listening_correct_total, correct, total));

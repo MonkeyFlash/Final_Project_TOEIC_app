@@ -84,6 +84,7 @@ final class ListeningSetupUi {
         return Math.round(n * activity.getResources().getDisplayMetrics().density);
     }
 
+    // Một unit Part 1–2 chỉ có 1 câu, còn Part 3–4 có 3 câu hỏi chung một bài nghe.
     static int questions(int part, int count) {
         return count * (part < 3 ? 1 : 3);
     }
@@ -92,6 +93,7 @@ final class ListeningSetupUi {
         return activity.getResources().getQuantityString(R.plurals.listening_question_count, count, count);
     }
 
+    // Nhãn đếm trên thẻ Part: Part 3–4 ghi "n bộ câu (m câu)" để thấy rõ 1 unit = 3 câu.
     String countLabel(int part, int count) {
         if (part < 3) return questionCount(count);
         String passages = activity.getResources().getQuantityString(R.plurals.listening_passage_count, count, count);
@@ -183,6 +185,7 @@ final class ListeningSetupUi {
         return row;
     }
 
+    // Thẻ Part dùng chung cho màn chọn Part: badge PART + icon + tiêu đề + số câu tối đa.
     LinearLayout partCard(int part, int height) {
         return card(part - 1, PART_ICON[part - 1], activity.getString(R.string.listening_part_number, part),
                 activity.getString(NAMES[part - 1]),

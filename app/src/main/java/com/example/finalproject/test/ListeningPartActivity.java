@@ -46,8 +46,9 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Màn làm bài Mock Listening Part 1–4. Audio chỉ phát một lượt; đáp án/cờ/vị trí/audio đã phát
- * được lưu trong ReadingDraft (SharedPreferences local), chưa ghi Firestore.
+ * Màn làm Listening trong Thi thử cho Part 1–4. Subclass chỉ cung cấp Part và layout;
+ * activity tải dữ liệu, dựng unit/câu, điều phối audio và deadline. Audio chỉ phát một lượt;
+ * đáp án/cờ/vị trí/trạng thái đã phát nằm trong ReadingDraft local đến khi nộp cả bài.
  */
 abstract class ListeningPartActivity extends AppCompatActivity {
     protected abstract int partNumber();
@@ -98,6 +99,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
             return insets;
         });
 
+        // Intent đến từ TestPart mang testId, attemptId, deadline và draft remote; local draft
+        // được gộp sau đó để phục hồi cả lựa chọn mới chưa kịp ghi Firestore.
         testId = getIntent().getIntExtra("testId", -1);
         sectionEndMs = getIntent().getLongExtra("sectionEndMs", 0);
         attemptId = getIntent().getStringExtra("attemptId");
@@ -120,6 +123,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
                 if (value != null) answers.put(key, value);
             }
         }
+        // Ưu tiên lựa chọn local mới hơn bản sao remote; Bundle chỉ là ảnh chụp trạng thái
+        // khi xoay màn hình và được áp dụng cuối cùng nếu có.
         answers.putAll(localDraft.localChoices(part));
         currentIndex = localDraft.position(part);
         if (savedInstanceState != null) {
@@ -250,6 +255,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     }
 
     private void loadData() {
+        // P1/P2 đọc document phẳng; P3/P4 đọc parent unit rồi tải collection questions.
+        // Token bỏ callback cũ khi người học thử tải lại hoặc Activity đã rời màn.
         if (handleIfTimeUp()) return;
         final int token = ++loadToken;
         releaseAudio();
@@ -301,6 +308,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     }
 
     private void loadGrouped(QuerySnapshot snapshot, int token) {
+        // Mỗi parent là một audio; các câu con được tải song song nhưng gắn lại đúng parent
+        // trước khi sort/validate để không ghép câu của hai conversation/talk khác nhau.
         final List<DocumentSnapshot> parents = snapshot.getDocuments();
         List<Task<QuerySnapshot>> tasks = new ArrayList<>();
         for (DocumentSnapshot parent : parents) {
@@ -354,6 +363,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     }
 
     private void finishLoad(List<ListeningMockData.Unit> sorted) {
+        // Validation chốt cấu trúc/đủ số câu trước khi bật UI; questionOrder ánh xạ path ổn định
+        // sang số câu TOEIC kể cả khi nhiều passage có cùng ID câu con.
         if (handleIfTimeUp()) return;
         String error = ListeningMockData.validate(part, sorted);
         if (error != null) {
@@ -412,6 +423,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     }
 
     private void renderCurrent() {
+        // Hiển thị một unit tại index: P1/P2 là một câu, P3/P4 là nhóm ba câu chung audio.
+        // Đổi unit sẽ release player cũ; renderToken khiến callback ảnh/audio cũ không cập nhật UI.
         if (handleIfTimeUp()) return;
         int token = ++renderToken;
         releaseAudio();
@@ -449,6 +462,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
             imageReady = true;
         }
 
+        // Mốc played được ghi lúc playback thực sự bắt đầu; sau đó không cho replay dù người
+        // thi quay lại unit, nhưng vẫn cho sửa lựa chọn trong câu.
         if (localDraft.isAudioPlayed(part, key)) {
             audioProgress.setProgress(100);
             setAudioStatus("Audio đã phát (không nghe lại). Bạn vẫn có thể chọn hoặc sửa đáp án.", false);
@@ -501,6 +516,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     }
 
     private void addQuestionBlock(ListeningMockData.Item item) {
+        // P1/P2 hiển thị lựa chọn dạng chữ cái theo đề; P3/P4 hiển thị text A–D và từng block
+        // mang path riêng để draft không nhầm câu trùng ID trong hai unit.
         View block = getLayoutInflater().inflate(
                 R.layout.item_listening_mock_question, questionContainer, false);
         int order = questionOrder.containsKey(item.path) ? questionOrder.get(item.path) : 0;
@@ -587,6 +604,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
     }
 
     private void move(int delta) {
+        // Previous/Next đi theo unit (không theo câu con trong P3/P4); qua cuối Part quay lại
+        // hub để người học chọn section tiếp theo hoặc nộp toàn bộ bài.
         if (handleIfTimeUp()) return;
         if (locked || !loaded || units.isEmpty()) return;
         int next = currentIndex + delta;
@@ -668,6 +687,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
 
     /** Chặn hành động sau deadline: hết giờ thì kết thúc màn và trả về true. */
     private boolean handleIfTimeUp() {
+        // Mọi thao tác gọi guard này trước khi sửa đáp án/phát audio/đổi câu; deadline trong
+        // Intent là nguồn chặn tức thời, snapshot listener ở hub còn phát hiện lượt thi kết thúc.
         if (remainingTime() <= 0) {
             timeUp();
             return true;
@@ -682,6 +703,8 @@ abstract class ListeningPartActivity extends AppCompatActivity {
 
     private void timeUp() {
         if (locked || isFinishing() || isDestroyed()) return;
+        // Hết deadline đóng section, dừng audio và trả người học về hub; đáp án/cờ vẫn nằm local
+        // để phần nộp chung có thể đọc lại.
         locked = true;
         releaseAudio();
         if (localDraft != null) localDraft.rememberPosition(part, currentIndex);
@@ -709,6 +732,7 @@ abstract class ListeningPartActivity extends AppCompatActivity {
         super.onStart();
         if (testId <= 0 || attemptId == null || uid == null || isFinishing()) return;
         started = true;
+        // Theo dõi đúng attempt để nếu lượt bị nộp/kết thúc ở nơi khác, màn Listening tự khóa.
         sectionListener = FirebaseFirestore.getInstance().collection("users").document(uid)
                 .collection("mock_test_results").document(attemptId)
                 .addSnapshotListener((doc, error) -> {
